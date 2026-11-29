@@ -134,6 +134,9 @@ if TYPE_CHECKING:
         CreatePayrollProvisionParams,
         CreatePayrollReceiptParams,
         CreatePayrollVacancyParams,
+        CreatePosGiftCardParams,
+        CreatePosKdsOrderParams,
+        CreatePosLoyaltyAccountParams,
         CreatePriceListParams,
         CreateProductParams,
         CreateProductionOrderParams,
@@ -257,6 +260,7 @@ if TYPE_CHECKING:
         GetPayrollOrgChartParams,
         GetPayrollProvisionParams,
         GetPayrollTaxParams,
+        GetPosReportParams,
         GetPrepaidExpenseParams,
         GetRepseProfileParams,
         GetRepseReturnParams,
@@ -348,6 +352,11 @@ if TYPE_CHECKING:
         ListPayrollApprovalsParams,
         ListPayrollBatchesParams,
         ListPortalSuppliersParams,
+        ListPosGiftCardsParams,
+        ListPosKdsOrdersParams,
+        ListPosLoyaltyAccountsParams,
+        ListPosRegistersParams,
+        ListPosSessionsParams,
         ListPriceListsParams,
         ListProductionOrdersParams,
         ListProductsParams,
@@ -426,6 +435,15 @@ if TYPE_CHECKING:
         PayrollTaxSettings,
         PermissionList,
         PortalSupplier,
+        PosGiftCard,
+        PosGiftCardList,
+        PosKdsOrder,
+        PosKdsOrderList,
+        PosLoyaltyAccount,
+        PosLoyaltyAccountList,
+        PosRegisterList,
+        PosReport,
+        PosSessionList,
         PostBankMovementParams,
         PrepaidExpense,
         PreviewExtraordinaryPayrollReceiptParams,
@@ -445,6 +463,7 @@ if TYPE_CHECKING:
         RefreshSatDeclarationsParams,
         RejectQuoteParams,
         RejectVacationRequestParams,
+        ReloadPosGiftCardParams,
         RemovePayrollDepartmentParams,
         RemovePrepaidExpenseParams,
         RenumberAccountsParams,
@@ -584,6 +603,7 @@ if TYPE_CHECKING:
         UpdateMemberParams,
         UpdatePayrollTaxSettingsParams,
         UpdatePayrollVacancyParams,
+        UpdatePosKdsOrderParams,
         UpdatePrepaidExpenseParams,
         UpdatePriceListParams,
         UpdateProductParams,
@@ -1434,7 +1454,7 @@ class SettingChangesResource:
     ) -> ListObject[SettingChange]:
         """Listar los cambios a los ajustes
 
-        Como Ajustes › Cambios en la app: cada ajuste de la empresa que alguien cambió (por ahora la cobranza automática y los horarios), de qué a qué, quién, por dónde y cuándo, del más reciente al más antiguo. Valen para toda la empresa: cualquiera de sus emisores lee los mismos.
+        Como Ajustes › Cambios en la app: cada ajuste de la empresa que alguien cambió (la cobranza automática, los horarios, cuándo se piden aprobaciones, los pasos de aprobación de cada flujo, el flujo de compras y cada factura recurrente), de qué a qué, quién, por dónde y cuándo, del más reciente al más antiguo. Valen para toda la empresa: cualquiera de sus emisores lee los mismos.
 
         GET /v1/setting_changes
         https://fiscalisto.com/docs/api/referencia/emisores/list-setting-changes
@@ -3451,7 +3471,7 @@ class PayrollBankFilesResource:
     ) -> PayrollBankFile:
         """Archivo para pagar la nómina en el banco
 
-        El archivo de dispersión que paga el neto de cada empleado desde el portal de su banco: BBVA (Net Cash), Banamex (BancaNet, layout D), Banorte (Banorte en su Empresa), Santander (Enlace) o un CSV de SPEI para cualquier banco. Toma los recibos de nómina timbrados (y no cancelados) con esa fecha de pago, los suma por empleado y le paga a la CLABE de su ficha (clabe en el empleado): a la misma institución por cuenta, a otra por SPEI. No cobra ni mueve dinero: usted lo sube al banco y lo autoriza ahí. Quien no se puede pagar (sin CLABE, otro banco en Santander) va en excluded con su razón. Suba el primero como prueba: cada portal lo valida antes de cargar nada.
+        El archivo de dispersión que paga el neto de cada empleado desde el portal de su banco: BBVA (Net Cash), Banamex (BancaNet, layout D), Banorte (Banorte en su Empresa), Santander (Enlace), HSBC (HSBCnet), Scotiabank (ScotiaWeb), Inbursa (Inbursa en la Red), BanBajío (BajíoNet), Afirme (AfirmeNet) o un CSV de SPEI para cualquier banco. Toma los recibos de nómina timbrados (y no cancelados) con esa fecha de pago, los suma por empleado y le paga a la CLABE de su ficha (clabe en el empleado): a la misma institución por cuenta, a otra por SPEI. No cobra ni mueve dinero: usted lo sube al banco y lo autoriza ahí. Quien no se puede pagar (sin CLABE, otro banco en Santander) va en excluded con su razón. Suba el primero como prueba: cada portal lo valida antes de cargar nada.
 
         POST /v1/payroll_bank_files
         https://fiscalisto.com/docs/api/referencia/nomina/create-payroll-bank-file
@@ -9794,6 +9814,240 @@ class TicketsResource:
         return result
 
 
+class PosResource:
+    """Punto de venta: fiscalisto.pos."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def list_registers(
+        self,
+        params: ListPosRegistersParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosRegisterList:
+        """Listar cajas de Punto de venta
+
+        Las cajas registradoras configuradas del emisor, con su giro, modo de corte y banderas de KDS y lealtad.
+
+        GET /v1/pos/registers
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/list-pos-registers
+        """
+        result: PosRegisterList = self._client.request(
+            "GET", "/v1/pos/registers", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list_sessions(
+        self,
+        params: ListPosSessionsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosSessionList:
+        """Listar turnos y cortes de caja
+
+        Los turnos abiertos y cerrados de las cajas del emisor, con ventas brutas, fondo inicial y diferencias de Corte Z.
+
+        GET /v1/pos/sessions
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/list-pos-sessions
+        """
+        result: PosSessionList = self._client.request(
+            "GET", "/v1/pos/sessions", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get_report(
+        self,
+        params: GetPosReportParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosReport:
+        """Consultar reporte operativo de Punto de venta
+
+        Resumen de ventas brutas, ventas netas, devoluciones, descuentos, propinas, ticket promedio y alertas antifraude del periodo.
+
+        GET /v1/pos/reports
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/get-pos-report
+        """
+        result: PosReport = self._client.request(
+            "GET", "/v1/pos/reports", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list_kds_orders(
+        self,
+        params: ListPosKdsOrdersParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosKdsOrderList:
+        """Listar comandas activas en cocina y barra (KDS)
+
+        Las comandas pendientes, en preparación o listas en la pantalla de cocina y barra (KDS), filtrables por estación.
+
+        GET /v1/pos/kds
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/list-pos-kds-orders
+        """
+        result: PosKdsOrderList = self._client.request(
+            "GET", "/v1/pos/kds", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def create_kds_order(
+        self,
+        params: CreatePosKdsOrderParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosKdsOrder:
+        """Enviar comanda a la pantalla de cocina o barra (KDS)
+
+        Crea una nueva comanda en el tablero KDS y clasifica automáticamente cada platillo entre cocina y barra.
+
+        POST /v1/pos/kds
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/create-pos-kds-order
+        """
+        result: PosKdsOrder = self._client.request(
+            "POST", "/v1/pos/kds", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update_kds_order(
+        self,
+        id: str,
+        params: UpdatePosKdsOrderParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosKdsOrder:
+        """Actualizar estado o prioridad de una comanda KDS
+
+        Cambia el estado de la comanda (`pending`, `preparing`, `ready`, `bumped`, `cancelled`), su prioridad o marca un artículo individual.
+
+        POST /v1/pos/kds/{id}/status
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/update-pos-kds-order
+        """
+        result: PosKdsOrder = self._client.request(
+            "POST", f"/v1/pos/kds/{_path(id)}/status", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list_gift_cards(
+        self,
+        params: ListPosGiftCardsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosGiftCardList:
+        """Listar tarjetas de regalo y monederos
+
+        Devuelve las tarjetas de regalo recargables (`GC-…`) o monederos de tienda (`SC-…`) del emisor con su saldo e historial.
+
+        GET /v1/pos/gift_cards
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/list-pos-gift-cards
+        """
+        result: PosGiftCardList = self._client.request(
+            "GET", "/v1/pos/gift_cards", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def create_gift_card(
+        self,
+        params: CreatePosGiftCardParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosGiftCard:
+        """Emitir una tarjeta de regalo recargable
+
+        Genera una tarjeta de regalo recargable (`GC-XXXXXX`) con saldo inicial e historial inmutable de movimientos.
+
+        POST /v1/pos/gift_cards
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/create-pos-gift-card
+        """
+        result: PosGiftCard = self._client.request(
+            "POST", "/v1/pos/gift_cards", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def reload_gift_card(
+        self,
+        code: str,
+        params: ReloadPosGiftCardParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosGiftCard:
+        """Recargar saldo a una tarjeta de regalo
+
+        Suma saldo de forma atómica a una tarjeta de regalo existente (`GC-XXXXXX`) y registra la recarga en su historial.
+
+        POST /v1/pos/gift_cards/{code}/reload
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/reload-pos-gift-card
+        """
+        result: PosGiftCard = self._client.request(
+            "POST", f"/v1/pos/gift_cards/{_path(code)}/reload", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list_loyalty_accounts(
+        self,
+        params: ListPosLoyaltyAccountsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosLoyaltyAccountList:
+        """Listar cuentas de puntos de lealtad
+
+        Consulta los clientes frecuentes inscritos al programa de puntos de Punto de venta (`LY-XXXXXX`).
+
+        GET /v1/pos/loyalty
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/list-pos-loyalty-accounts
+        """
+        result: PosLoyaltyAccountList = self._client.request(
+            "GET", "/v1/pos/loyalty", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def create_loyalty_account(
+        self,
+        params: CreatePosLoyaltyAccountParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosLoyaltyAccount:
+        """Inscribir un cliente al programa de lealtad
+
+        Registra una cuenta de puntos de lealtad (`LY-XXXXXX`) de forma idempotente por correo, teléfono o RFC.
+
+        POST /v1/pos/loyalty
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/create-pos-loyalty-account
+        """
+        result: PosLoyaltyAccount = self._client.request(
+            "POST", "/v1/pos/loyalty", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
 class AccountingResource:
     """Contabilidad: fiscalisto.accounting."""
 
@@ -13482,6 +13736,11 @@ class FiscalistoApi(Core):
     def tickets(self) -> TicketsResource:
         """Autofactura."""
         return TicketsResource(self)
+
+    @cached_property
+    def pos(self) -> PosResource:
+        """Punto de venta."""
+        return PosResource(self)
 
     @cached_property
     def accounting(self) -> AccountingResource:

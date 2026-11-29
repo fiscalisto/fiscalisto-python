@@ -35,6 +35,7 @@ __all__ = [
     "AnnualReturnCarryForward",
     "AnnualReturnCarryForwardLossesItem",
     "AnnualReturnCarryForwardPendingDeductionsItem",
+    "AnnualReturnInterestLimit",
     "AnnualReturnItemsItem",
     "AnnualReturnLimit78b",
     "AnnualReturnLimit78bPendingDeductionsItem",
@@ -334,6 +335,10 @@ __all__ = [
     "CreatePayrollReceiptParamsIncidentsRetroactive",
     "CreatePayrollReceiptParamsPeriod",
     "CreatePayrollVacancyParams",
+    "CreatePosGiftCardParams",
+    "CreatePosKdsOrderParams",
+    "CreatePosKdsOrderParamsItemsItem",
+    "CreatePosLoyaltyAccountParams",
     "CreatePriceListParams",
     "CreatePriceListParamsItemsItem",
     "CreateProductParams",
@@ -642,6 +647,7 @@ __all__ = [
     "GetPayrollOrgChartParams",
     "GetPayrollProvisionParams",
     "GetPayrollTaxParams",
+    "GetPosReportParams",
     "GetPrepaidExpenseParams",
     "GetRepseProfileParams",
     "GetRepseReturnParams",
@@ -698,6 +704,8 @@ __all__ = [
     "InvoiceConceptsGroupsItem",
     "InvoiceCreate",
     "InvoiceCreateAddenda",
+    "InvoiceCreateAerolineas",
+    "InvoiceCreateAerolineasOtherChargesItem",
     "InvoiceCreateCartaPorte",
     "InvoiceCreateCartaPorteAir",
     "InvoiceCreateCartaPorteAirShipper",
@@ -743,6 +751,8 @@ __all__ = [
     "InvoiceCreateComercioExteriorRecipientAddress",
     "InvoiceCreateCustomer",
     "InvoiceCreateCustomerForeign",
+    "InvoiceCreateDetallista",
+    "InvoiceCreateDivisas",
     "InvoiceCreateDonation",
     "InvoiceCreateGlobal",
     "InvoiceCreateIne",
@@ -755,7 +765,19 @@ __all__ = [
     "InvoiceCreateItemsItemUsedVehicleCustomsItem",
     "InvoiceCreateLeyendasItem",
     "InvoiceCreateLocalTaxesItem",
+    "InvoiceCreateNotarios",
+    "InvoiceCreateNotariosBuyer",
+    "InvoiceCreateNotariosBuyerPartiesItem",
+    "InvoiceCreateNotariosNotary",
+    "InvoiceCreateNotariosOperation",
+    "InvoiceCreateNotariosPropertiesItem",
+    "InvoiceCreateNotariosSeller",
+    "InvoiceCreateNotariosSellerPartiesItem",
+    "InvoiceCreateObrasArte",
+    "InvoiceCreatePagoEnEspecie",
     "InvoiceCreateRelated",
+    "InvoiceCreateServicioParcial",
+    "InvoiceCreateServicioParcialProperty",
     "InvoiceCustomer",
     "InvoiceDraft",
     "InvoiceDraftCreatedEvent",
@@ -868,6 +890,11 @@ __all__ = [
     "ListPayrollApprovalsParams",
     "ListPayrollBatchesParams",
     "ListPortalSuppliersParams",
+    "ListPosGiftCardsParams",
+    "ListPosKdsOrdersParams",
+    "ListPosLoyaltyAccountsParams",
+    "ListPosRegistersParams",
+    "ListPosSessionsParams",
     "ListPriceListsParams",
     "ListProductionOrdersParams",
     "ListProductsParams",
@@ -1036,6 +1063,19 @@ __all__ = [
     "PortalSupplierList",
     "PortalSupplierScore",
     "PortalSupplierScorePartsItem",
+    "PosGiftCard",
+    "PosGiftCardList",
+    "PosGiftCardTransactionsItem",
+    "PosKdsOrder",
+    "PosKdsOrderItemsItem",
+    "PosKdsOrderList",
+    "PosLoyaltyAccount",
+    "PosLoyaltyAccountList",
+    "PosRegister",
+    "PosRegisterList",
+    "PosReport",
+    "PosSession",
+    "PosSessionList",
     "PostBankMovementParams",
     "PrepaidExpense",
     "PrepaidExpenseScheduleItem",
@@ -1095,6 +1135,7 @@ __all__ = [
     "RefreshSatDeclarationsParams",
     "RejectQuoteParams",
     "RejectVacationRequestParams",
+    "ReloadPosGiftCardParams",
     "RemovePayrollDepartmentParams",
     "RemovePrepaidExpenseParams",
     "RenumberAccountsParams",
@@ -1414,6 +1455,8 @@ __all__ = [
     "UpdateImssMovementParams",
     "UpdateInvoiceParams",
     "UpdateInvoiceParamsAddenda",
+    "UpdateInvoiceParamsAerolineas",
+    "UpdateInvoiceParamsAerolineasOtherChargesItem",
     "UpdateInvoiceParamsCartaPorte",
     "UpdateInvoiceParamsCartaPorteAir",
     "UpdateInvoiceParamsCartaPorteAirShipper",
@@ -1459,6 +1502,8 @@ __all__ = [
     "UpdateInvoiceParamsComercioExteriorRecipientAddress",
     "UpdateInvoiceParamsCustomer",
     "UpdateInvoiceParamsCustomerForeign",
+    "UpdateInvoiceParamsDetallista",
+    "UpdateInvoiceParamsDivisas",
     "UpdateInvoiceParamsDonation",
     "UpdateInvoiceParamsGlobal",
     "UpdateInvoiceParamsIne",
@@ -1471,7 +1516,19 @@ __all__ = [
     "UpdateInvoiceParamsItemsItemUsedVehicleCustomsItem",
     "UpdateInvoiceParamsLeyendasItem",
     "UpdateInvoiceParamsLocalTaxesItem",
+    "UpdateInvoiceParamsNotarios",
+    "UpdateInvoiceParamsNotariosBuyer",
+    "UpdateInvoiceParamsNotariosBuyerPartiesItem",
+    "UpdateInvoiceParamsNotariosNotary",
+    "UpdateInvoiceParamsNotariosOperation",
+    "UpdateInvoiceParamsNotariosPropertiesItem",
+    "UpdateInvoiceParamsNotariosSeller",
+    "UpdateInvoiceParamsNotariosSellerPartiesItem",
+    "UpdateInvoiceParamsObrasArte",
+    "UpdateInvoiceParamsPagoEnEspecie",
     "UpdateInvoiceParamsRelated",
+    "UpdateInvoiceParamsServicioParcial",
+    "UpdateInvoiceParamsServicioParcialProperty",
     "UpdateIssuerBrandingParams",
     "UpdateIssuerParams",
     "UpdateIssuerParamsDonationAuthorization",
@@ -1485,6 +1542,7 @@ __all__ = [
     "UpdateMemberParams",
     "UpdatePayrollTaxSettingsParams",
     "UpdatePayrollVacancyParams",
+    "UpdatePosKdsOrderParams",
     "UpdatePrepaidExpenseParams",
     "UpdatePriceListParams",
     "UpdatePriceListParamsItemsItem",
@@ -2902,7 +2960,7 @@ class Customer(TypedDict):
     quote_valid_days: int | None
     """Días que vale una cotización nueva (1 a 366). En un cliente o grupo, null usa los de su grupo o los de la empresa (Ajustes › Horarios)."""
     payment_terms: str | None
-    """Condiciones de pago (CondicionesDePago), hasta 1,000 caracteres sin «|»: «Crédito a 30 días», «50 % anticipo». Van en el XML y en el PDF; solo en ingresos y egresos. No cambian cuándo vence (due_date usa los días de crédito del cliente)."""
+    """Condiciones de pago (CondicionesDePago), hasta 1,000 caracteres sin «|»: «Crédito a 30 días», «50 % anticipo». Van en el XML y en el PDF; solo en ingresos y egresos. No cambian cuándo vence (due_date)."""
     group: str | None
     """Su grupo de clientes (cgr_…), o null si no está en ninguno."""
     price_list: str | None
@@ -3935,7 +3993,7 @@ class PayrollBankFile(TypedDict):
     issuer: str
     """El emisor (iss_…)."""
     layout: Literal["bbva", "banamex", "banorte", "santander", "spei"]
-    """El formato del banco: bbva, banamex, banorte, santander o spei (CSV)."""
+    """El formato del banco: bbva, banamex, banorte, santander, hsbc, scotiabank, inbursa, banbajio, afirme o spei (CSV)."""
     payment_date: str
     """Fecha de pago (FechaPago), AAAA-MM-DD. Por omisión el último día del periodo."""
     account: str | None
@@ -9108,8 +9166,8 @@ class RecurringInvoice(TypedDict):
     """Por qué no se pudo timbrar la última vez (sin timbres, el cliente borrado, el SAT la rechazó…), o null. Se vuelve a intentar a la siguiente hora del día siguiente; también llega recurring_invoice.failed."""
     send_email: bool
     """Si cada factura se manda al correo del cliente."""
-    catch_up: Literal["all", "latest"]
-    """Si quedaron periodos sin timbrar: all los timbra todos, latest solo el más reciente."""
+    catch_up: Literal["all", "latest", "review"]
+    """Si quedaron periodos sin timbrar: all los timbra todos, latest solo el más reciente, review deja los atrasados en Por revisar y timbra solo el más reciente."""
     customer: RecurringInvoiceCustomer
     """A quién se factura."""
     currency: str
@@ -9147,7 +9205,7 @@ class JournalEntry(TypedDict):
     """Qué tipo de objeto es («invoice», «customer»…)."""
     issuer: str
     """El emisor."""
-    type: Literal["invoice", "payment_received", "payment_made", "payroll", "employee_expenses", "depreciation", "manual", "asset_disposal", "bank_identification", "foreign_supplier_operations", "prepaid_amortization"]
+    type: Literal["invoice", "payment_received", "payment_made", "payroll", "employee_expenses", "depreciation", "manual", "asset_disposal", "bank_identification", "foreign_supplier_operations", "prepaid_amortization", "pos_shift_close"]
     """De qué es: invoice (un CFDI de ingreso o egreso), payment_received o payment_made (un pago de un complemento), payroll (un recibo de nómina), employee_expenses (un anticipo, reembolso, devolución o comprobación de viáticos, contra 107.01 «Funcionarios y empleados»), depreciation (la depreciación del mes de los activos fijos), manual (una póliza capturada a mano, o la reversión de una provisión) o asset_disposal (la venta o baja de un activo fijo)."""
     manual_entry: str | None
     """Con type manual: la póliza capturada (mje_…), también en su reversión; null en las demás."""
@@ -10222,6 +10280,23 @@ class AnnualReturnLimit78b(TypedDict):
     """Lo de este año que pasa a los 20 ejercicios siguientes."""
 
 
+class AnnualReturnInterestLimit(TypedDict):
+    rate: float
+    """La parte de la utilidad fiscal ajustada que pueden llegar a ser los intereses netos: 0.3, o 0.2 desde 2027."""
+    interest_expense: float
+    """Los intereses a cargo de sus libros (cuentas 701.04 a 701.09)."""
+    interest_income: float
+    """Los intereses a favor de sus libros (cuentas 702.04 a 702.09)."""
+    adjusted_tax_profit: float
+    """La utilidad fiscal ajustada: la utilidad fiscal (menos la pérdida) más los intereses a cargo y la deducción de inversiones."""
+    net_interest: float
+    """Los intereses a cargo menos los a favor y los $20 millones."""
+    limit: float
+    """Los intereses netos que sí se deducen."""
+    not_deductible: float
+    """Lo que no sería deducible: estimado, para capturarlo como partida (el grupo comparte los $20 millones)."""
+
+
 class AnnualReturnNewLoss(TypedDict):
     year: int
     """El ejercicio en que nació."""
@@ -10506,6 +10581,8 @@ class AnnualReturn(TypedDict):
     """true si le aplican los límites del Capítulo X (desde 2027: más de $50 millones de ingresos, con utilidad fiscal y sin excepción del artículo 78-E)."""
     limit_78b: AnnualReturnLimit78b | None
     """El límite del artículo 78-B; null si no aplica."""
+    interest_limit: AnnualReturnInterestLimit | None
+    """El límite de intereses del artículo 28, fracción XXXII, estimado con sus libros; null si sus intereses a cargo no pasan de $20 millones."""
     ptu_paid: float
     """La PTU pagada en el ejercicio (artículo 9)."""
     tax_profit: float
@@ -11423,7 +11500,7 @@ class FinancialRatiosRatiosItem(TypedDict):
     name: str
     """Su nombre."""
     value: float | None
-    """Su valor (null cuando no hay con qué dividir)."""
+    """Su valor (null si el denominador es cero, o si la razón necesita activo o capital positivo y no lo hay)."""
     unit: Literal["times", "percent", "days"]
     """Veces, porcentaje o días."""
     description: str
@@ -11654,7 +11731,7 @@ class GeneralLedgerAccountsItemMovementsItem(TypedDict):
     """Fecha de emisión (Fecha), hora de la Ciudad de México."""
     journal_entry: str
     """La póliza (el mismo id de GET /v1/accounting/journal_entries)."""
-    type: Literal["invoice", "payment_received", "payment_made", "payroll", "employee_expenses", "depreciation", "manual", "asset_disposal", "bank_identification", "foreign_supplier_operations", "prepaid_amortization"]
+    type: Literal["invoice", "payment_received", "payment_made", "payroll", "employee_expenses", "depreciation", "manual", "asset_disposal", "bank_identification", "foreign_supplier_operations", "prepaid_amortization", "pos_shift_close"]
     """Tipo de comprobante (TipoDeComprobante): I ingreso, E egreso, P pago, T traslado, N nómina."""
     description: str
     """Descripción."""
@@ -13732,7 +13809,7 @@ class IssuerBranding(TypedDict):
     pdf_style: Literal["clasico", "moderno", "compacto", "minimalista"] | None
     """Estilo del PDF: clasico, moderno, compacto o minimalista; null: clasico."""
     pdf_color: str | None
-    """Color del PDF (#RRGGBB); null: el de Fiscalisto (#5B48EE)."""
+    """Color del PDF (#RRGGBB); null: el de Fiscalisto (#0B7C77)."""
     logo_url: str | None
     """Dirección pública del logo; null si no tiene."""
 
@@ -13770,7 +13847,7 @@ class SettingChange(TypedDict):
     livemode: bool
     """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
     setting: str
-    """El ajuste que cambió, por su id (cobranza.dias-credito, horarios.vigencia-cotizaciones…)."""
+    """El ajuste que cambió, por su id (cobranza.dias-credito, horarios.vigencia-cotizaciones…; el de una factura recurrente, recurring_invoice.rin_….mode)."""
     name: str
     """Nombre."""
     before: str
@@ -15153,6 +15230,240 @@ Event = Union[
 """Un evento: según su type, data.object es la factura, la constancia o el lote."""
 
 
+class PosRegister(TypedDict):
+    """Una caja registradora configurada en Punto de venta."""
+    id: str
+    """Identificador único de la caja."""
+    object: Literal["pos_register"]
+    """Tipo de objeto (`pos_register`)."""
+    livemode: bool
+    """true en producción, false en pruebas."""
+    issuer: str
+    """El emisor (iss_…) dueño de la caja."""
+    name: str
+    """Nombre visible de la caja."""
+    preset: str
+    """Giro preconfigurado (retail, restaurant, etc.)."""
+    close_mode: str
+    """Modo de corte (`open`, `blind_reveal`, `blind_strict`)."""
+    kds_enabled: bool
+    """Si envía comandas a la pantalla de cocina (KDS)."""
+    loyalty_enabled: bool
+    """Si acumula y canjea puntos de lealtad."""
+    active: bool
+    """Si la caja está activa para abrir turnos."""
+    created_at: str
+    """Fecha de creación de la caja."""
+
+
+class PosSession(TypedDict):
+    """Un turno de caja con su apertura, ventas y resultado de Corte Z."""
+    id: str
+    """Identificador del turno o corte de caja."""
+    object: Literal["pos_session"]
+    """Tipo de objeto (`pos_session`)."""
+    livemode: bool
+    """true en producción, false en pruebas."""
+    issuer: str
+    """El emisor (iss_…) dueño del turno."""
+    register_id: str | None
+    """Identificador de la caja asociada."""
+    register_name: str
+    """Nombre de la caja del turno."""
+    status: Literal["open", "closed"]
+    """Estado del turno (`open` o `closed`)."""
+    close_mode: str
+    """Modo de cierre del turno."""
+    opening_cash: float
+    """Fondo inicial en efectivo al abrir el turno."""
+    expected_cash: float | None
+    """Efectivo esperado al cierre."""
+    counted_cash: float | None
+    """Efectivo contado en el arqueo final."""
+    cash_difference: float | None
+    """Diferencia de caja (sobrante o faltante)."""
+    ticket_count: int
+    """Cantidad de tickets vendidos en el turno."""
+    gross_sales: float
+    """Ventas brutas acumuladas en el turno."""
+    opened_at: str
+    """Fecha y hora de apertura del turno."""
+    closed_at: str | None
+    """Fecha y hora de cierre (null si sigue abierto)."""
+
+
+class PosReport(TypedDict):
+    """Resumen de ventas y control operativo de Punto de venta."""
+    object: Literal["pos_report"]
+    """Tipo de objeto (`pos_report`)."""
+    livemode: bool
+    """true en producción, false en pruebas."""
+    issuer: str
+    """El emisor (iss_…) consultado."""
+    period: Literal["today", "7d", "30d", "month"]
+    """Periodo consultado."""
+    from_date: str
+    """Fecha inicial del reporte (AAAA-MM-DD)."""
+    to_date: str
+    """Fecha final del reporte (AAAA-MM-DD)."""
+    gross_sales: float
+    """Ventas brutas del periodo."""
+    net_sales: float
+    """Ventas netas después de devoluciones."""
+    returns_total: float
+    """Monto total devuelto en el periodo."""
+    discounts_total: float
+    """Monto total otorgado en descuentos."""
+    tips_total: float
+    """Propinas registradas en el periodo."""
+    ticket_count: int
+    """Número de tickets emitidos."""
+    average_ticket: float
+    """Ticket promedio del periodo."""
+    cash_variance_abs: float
+    """Suma absoluta de diferencias de caja."""
+    void_count: int
+    """Tickets cancelados en el periodo."""
+    alert_count: int
+    """Alertas operativas o antifraude activas."""
+
+
+class PosKdsOrderItemsItem(TypedDict):
+    description: str
+    """Nombre del platillo o bebida."""
+    quantity: float
+    """Cantidad solicitada."""
+    station: Literal["cocina", "barra"]
+    """Estación del artículo."""
+    note: str | None
+    """Nota o modificador."""
+    done: bool
+    """Si ya fue marcado como preparado."""
+
+
+class PosKdsOrder(TypedDict):
+    """Una comanda activa o entregada en la pantalla de cocina y barra (KDS)."""
+    id: str
+    """Identificador de la comanda en pantalla."""
+    object: Literal["pos_kds_order"]
+    """Tipo de objeto (`pos_kds_order`)."""
+    livemode: bool
+    """true en producción, false en pruebas."""
+    issuer: str
+    """El emisor (iss_…) dueño de la comanda."""
+    order_number: int
+    """Folio consecutivo diario de la comanda."""
+    label: str
+    """Nombre de la mesa, barra o pedido."""
+    station: Literal["all", "cocina", "barra"]
+    """Estación asignada."""
+    status: Literal["pending", "preparing", "ready", "bumped", "cancelled"]
+    """Estado actual en pantalla."""
+    priority: Literal["normal", "rush"]
+    """Prioridad (`normal` o `rush`)."""
+    register_name: str | None
+    """Caja que envió la comanda."""
+    note: str | None
+    """Nota general de la comanda."""
+    items: list[PosKdsOrderItemsItem]
+    """Artículos de la comanda."""
+    started_at: str | None
+    """Hora en que pasó a preparación."""
+    ready_at: str | None
+    """Hora en que quedó lista."""
+    bumped_at: str | None
+    """Hora en que se entregó y retiró."""
+    created_at: str
+    """Hora de recepción en pantalla."""
+
+
+class PosGiftCardTransactionsItem(TypedDict):
+    id: str
+    """Identificador del movimiento."""
+    kind: Literal["issue", "reload", "redeem", "refund"]
+    """Tipo de movimiento."""
+    amount: float
+    """Monto del movimiento en MXN."""
+    balance_after: float
+    """Saldo restante tras el movimiento."""
+    method: str | None
+    """Clave SAT de forma de pago."""
+    note: str | None
+    """Nota del movimiento."""
+    at: str
+    """Fecha y hora del movimiento."""
+
+
+class PosGiftCard(TypedDict):
+    """Una tarjeta de regalo recargable (GC-…) o monedero electrónico."""
+    id: str
+    """Identificador de la tarjeta de regalo."""
+    object: Literal["pos_gift_card"]
+    """Tipo de objeto (`pos_gift_card`)."""
+    livemode: bool
+    """true en producción, false en pruebas."""
+    issuer: str
+    """El emisor (iss_…) dueño de la tarjeta."""
+    code: str
+    """Código canjeable (`GC-XXXXXX` o `SC-XXXXXX`)."""
+    kind: Literal["gift_card", "store_credit"]
+    """Tipo (`gift_card` o `store_credit`)."""
+    status: Literal["active", "redeemed", "expired", "cancelled"]
+    """Estado actual de la tarjeta."""
+    customer_name: str | None
+    """Nombre del titular."""
+    customer_email: str | None
+    """Correo del titular."""
+    customer_phone: str | None
+    """Teléfono del titular."""
+    initial_amount: float
+    """Monto inicial al emitirla."""
+    balance: float
+    """Saldo disponible actual en MXN."""
+    expires_at: str | None
+    """Fecha de vigencia (si aplica)."""
+    transactions: list[PosGiftCardTransactionsItem]
+    """Historial inmutable de emisiones, recargas y canjes."""
+    created_at: str
+    """Fecha de emisión de la tarjeta."""
+
+
+class PosLoyaltyAccount(TypedDict):
+    """Cuenta de puntos de lealtad de un cliente frecuente en Punto de venta."""
+    id: str
+    """Identificador de la cuenta de lealtad."""
+    object: Literal["pos_loyalty_account"]
+    """Tipo de objeto (`pos_loyalty_account`)."""
+    livemode: bool
+    """true en producción, false en pruebas."""
+    issuer: str
+    """El emisor (iss_…) dueño del programa."""
+    code: str
+    """Código de cliente frecuente (`LY-XXXXXX`)."""
+    customer_name: str
+    """Nombre del cliente."""
+    customer_email: str | None
+    """Correo del cliente."""
+    customer_phone: str | None
+    """Teléfono del cliente."""
+    customer_tax_id: str | None
+    """RFC del cliente."""
+    points_balance: int
+    """Saldo actual de puntos disponibles."""
+    lifetime_earned: int
+    """Total histórico de puntos acumulados."""
+    lifetime_redeemed: int
+    """Total histórico de puntos canjeados."""
+    visits: int
+    """Número de compras acumuladas."""
+    last_visit_at: str | None
+    """Fecha de la última compra con puntos."""
+    status: Literal["active", "suspended"]
+    """Estado de la cuenta."""
+    created_at: str
+    """Fecha de inscripción al programa."""
+
+
 class Deleted(TypedDict):
     """Confirmación de que se borró."""
     id: str
@@ -15991,6 +16302,61 @@ class TicketList(TypedDict):
     object: Literal["list"]
     """Qué tipo de objeto es («invoice», «customer»…)."""
     data: list[Ticket]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class PosRegisterList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[PosRegister]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class PosSessionList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[PosSession]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class PosKdsOrderList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[PosKdsOrder]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class PosGiftCardList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[PosGiftCard]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class PosLoyaltyAccountList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[PosLoyaltyAccount]
     """Los objetos de esta página."""
     has_more: bool
     """true si hay más: pida la siguiente con starting_after igual al id del último."""
@@ -16919,6 +17285,234 @@ class InvoiceCreateCartaPorte(TypedDict):
     """Otras figuras de transporte: 02 propietario, 03 arrendador, 04 notificado, 05 integrante de coordinados."""
 
 
+class InvoiceCreateNotariosPropertiesItem(TypedDict):
+    type: Literal["01", "02", "03", "04", "05"]
+    """Tipo de inmueble (TipoInmueble): 01 terreno, 02 terreno comercial, 03 construcción habitacional, 04 comercial, 05 otro."""
+    street: str
+    """Calle (Calle)."""
+    exterior: NotRequired[str]
+    """Número exterior (NumeroExterior)."""
+    interior: NotRequired[str]
+    """Número interior (NumeroInterior)."""
+    colony: NotRequired[str]
+    """Colonia (Colonia), en el extranjero como texto."""
+    locality: NotRequired[str]
+    """Localidad (Localidad), en el extranjero como texto."""
+    reference: NotRequired[str]
+    """Referencia de ubicación del inmueble (Referencia)."""
+    municipality: str
+    """Municipio (Municipio), en el extranjero como texto."""
+    state: str
+    """Entidad federativa donde trabaja (ClaveEntFed): JAL, CMX, NLE…"""
+    country: NotRequired[str]
+    """Clave de país del inmueble (Pais), 3 letras de c_Pais (por omisión MEX)."""
+    zip: str
+    """Código postal del domicilio fiscal, 5 dígitos, como en la constancia de situación fiscal. El de un emisor es el lugar de expedición (LugarExpedicion) de sus comprobantes."""
+
+
+class InvoiceCreateNotariosOperation(TypedDict):
+    """Datos de la operación notarial (DatosOperacion)."""
+    instrument_number: int
+    """Número de instrumento notarial (NumInstrumentoNotarial)."""
+    date: str
+    """Fecha de emisión (Fecha), hora de la Ciudad de México."""
+    amount: float
+    """Importe."""
+    subtotal: float
+    """Suma de los importes antes de impuestos y descuentos (SubTotal)."""
+    iva: float
+    """IVA trasladado en la operación inmobiliaria (IVA), importe en pesos."""
+
+
+class InvoiceCreateNotariosNotary(TypedDict):
+    """Datos del notario público (DatosNotario)."""
+    curp: str
+    """CURP, 18 caracteres."""
+    notary_number: int
+    """Número de notaría (NumNotaria)."""
+    state: str
+    """Entidad federativa donde trabaja (ClaveEntFed): JAL, CMX, NLE…"""
+    adscription: NotRequired[str]
+    """Adscripción del notario (Adscripcion)."""
+
+
+class InvoiceCreateNotariosSellerPartiesItem(TypedDict):
+    name: str
+    """Nombre."""
+    paternal_surname: NotRequired[str]
+    """Apellido paterno (ApellidoPaterno)."""
+    maternal_surname: NotRequired[str]
+    """Apellido materno (ApellidoMaterno)."""
+    tax_id: str
+    """RFC (Rfc), 12 caracteres una persona moral y 13 una física."""
+    curp: NotRequired[str]
+    """CURP, 18 caracteres."""
+    percentage: NotRequired[float]
+    """Porcentaje de participación en copropiedad o sociedad conyugal (Porcentaje)."""
+
+
+class InvoiceCreateNotariosSeller(TypedDict):
+    """Datos del enajenante o copropietarios enajenantes (DatosEnajenante)."""
+    co_ownership: bool
+    """true si hay copropiedad o sociedad conyugal (CoproSocConyugalE)."""
+    parties: list[InvoiceCreateNotariosSellerPartiesItem]
+    """Personas que intervienen como enajenantes o adquirentes."""
+
+
+class InvoiceCreateNotariosBuyerPartiesItem(TypedDict):
+    name: str
+    """Nombre."""
+    paternal_surname: NotRequired[str]
+    """Apellido paterno (ApellidoPaterno)."""
+    maternal_surname: NotRequired[str]
+    """Apellido materno (ApellidoMaterno)."""
+    tax_id: str
+    """RFC (Rfc), 12 caracteres una persona moral y 13 una física."""
+    curp: NotRequired[str]
+    """CURP, 18 caracteres."""
+    percentage: NotRequired[float]
+    """Porcentaje de participación en copropiedad o sociedad conyugal (Porcentaje)."""
+
+
+class InvoiceCreateNotariosBuyer(TypedDict):
+    """Datos del adquirente o copropietarios adquirentes (DatosAdquiriente)."""
+    co_ownership: bool
+    """true si hay copropiedad o sociedad conyugal (CoproSocConyugalE)."""
+    parties: list[InvoiceCreateNotariosBuyerPartiesItem]
+    """Personas que intervienen como enajenantes o adquirentes."""
+
+
+class InvoiceCreateNotarios(TypedDict):
+    """Complemento Notarios Públicos 1.0 (enajenación o adquisición de bienes inmuebles)."""
+    properties: list[InvoiceCreateNotariosPropertiesItem]
+    """Inmuebles objeto de la operación (DescInmuebles)."""
+    operation: InvoiceCreateNotariosOperation
+    """Datos de la operación notarial (DatosOperacion)."""
+    notary: InvoiceCreateNotariosNotary
+    """Datos del notario público (DatosNotario)."""
+    seller: InvoiceCreateNotariosSeller
+    """Datos del enajenante o copropietarios enajenantes (DatosEnajenante)."""
+    buyer: InvoiceCreateNotariosBuyer
+    """Datos del adquirente o copropietarios adquirentes (DatosAdquiriente)."""
+
+
+class InvoiceCreateAerolineasOtherChargesItem(TypedDict):
+    code: str
+    """Clave de la retención (CveRetenc), c_CveRetenc: 01 servicios profesionales, 05 arrendamiento, 14 dividendos, 16 intereses, 18 pagos al extranjero… Las claves 06, 14 a 24 llevan su complemento, como lo pide el catálogo del SAT (share_sale con 06 y 19, dividends con 14, distributable_remainder con 15, interest, trust_lease, foreign_payment, prize, trust, retirement_plan, mortgage_interest, financial_derivatives); 01, 02, 04 y 05 llevan foreign_payment cuando el receptor es extranjero; la 26 (plataformas tecnológicas) lleva platform, y sus totals y taxes se calculan de las operaciones. 27 y 28 no se pueden emitir aquí."""
+    amount: float
+    """Importe."""
+
+
+class InvoiceCreateAerolineas(TypedDict):
+    """Complemento Aerolíneas 1.0 (TUA y otros cargos de transporte aéreo)."""
+    tua: float
+    """Tarifa de Uso de Aeropuerto (TUA)."""
+    other_charges: NotRequired[list[InvoiceCreateAerolineasOtherChargesItem]]
+    """Otros cargos de la aerolínea (OtrosCargos / Cargo)."""
+
+
+class InvoiceCreateDivisas(TypedDict):
+    """Complemento Compra-Venta de Divisas 1.0 (centros cambiarios y casas de cambio)."""
+    operation_type: Literal["compra", "venta"]
+    """Tipo de operación cambiaria (tipoOperacion): compra o venta."""
+
+
+class InvoiceCreateDetallista(TypedDict):
+    """Complemento Detallista 1.3.1 (sector retail, esquema AMC 8.1)."""
+    document_status: NotRequired[Literal["ORIGINAL", "COPY", "REEMPLAZA", "DELETE"]]
+    """Estado del documento Detallista (documentStatus): ORIGINAL, COPY, REEMPLAZA o DELETE."""
+    order_number: str
+    """Número de orden de compra (orderIdentification / referenceIdentification ON)."""
+    order_date: NotRequired[str]
+    """Fecha de la orden de compra (ReferenceDate), AAAA-MM-DD."""
+    delivery_note: NotRequired[str]
+    """Folio de recepción o entrega (DeliveryNote / referenceIdentification)."""
+    delivery_date: NotRequired[str]
+    """Fecha de recepción o entrega (DeliveryNote / ReferenceDate), AAAA-MM-DD."""
+    buyer_gln: str
+    """GLN del comprador (buyer / gln), 13 dígitos GS1."""
+    buyer_contact: NotRequired[str]
+    """Departamento o contacto del comprador (buyer / contactInformation)."""
+    seller_gln: str
+    """GLN del proveedor (seller / gln), 13 dígitos GS1."""
+    seller_id: str
+    """Número de proveedor asignado por el comprador (alternatePartyIdentification)."""
+    ship_to_gln: NotRequired[str]
+    """GLN del lugar de entrega (shipTo / gln), 13 dígitos GS1."""
+    ship_to_name: NotRequired[str]
+    """Nombre del lugar de entrega (shipTo / nameAndAddress / name)."""
+    payment_days: NotRequired[int]
+    """Plazo de pago en días (paymentTerms)."""
+    line_gtins: NotRequired[list[str]]
+    """Códigos de barras GTIN (8 a 14 dígitos) por concepto, en el orden de items."""
+
+
+class InvoiceCreateObrasArte(TypedDict):
+    """Complemento Obras de Arte y Antigüedades 1.0."""
+    asset_type: Literal["01", "02", "03", "04"]
+    """Tipo de bien (TipoBien): 01 pintura, 02 grabado, 03 escultura, 04 otros."""
+    other_asset_type: NotRequired[str]
+    """Descripción cuando TipoBien es 04 otros (OtrosTipoBien)."""
+    title_acquired: Literal["01", "02", "03", "04", "05"]
+    """Título adquirido (TituloAdquirido): 01 compra, 02 herencia, 03 legado, 04 donación, 05 otros."""
+    other_title_acquired: NotRequired[str]
+    """Descripción cuando TituloAdquirido es 05 otros (OtrosTituloAdquirido)."""
+    subtotal: NotRequired[float]
+    """Suma de los importes antes de impuestos y descuentos (SubTotal)."""
+    iva: NotRequired[float]
+    """IVA trasladado en la enajenación de la obra de arte (IVA), importe en pesos."""
+    acquisition_date: str
+    """Fecha de adquisición de la obra (FechaAdquisicion), AAAA-MM-DD."""
+    characteristics: Literal["01", "02", "03", "04", "05", "06", "07"]
+    """Características de la obra o pieza (CaracterísticasDeObraoPieza): 01 original a 07 sin fecha."""
+
+
+class InvoiceCreatePagoEnEspecie(TypedDict):
+    """Complemento Pago en Especie 1.0 (donación de obras de artistas plásticos)."""
+    cve_pic: str
+    """Clave de inscripción al Padrón de Artistas Plásticos (CvePIC)."""
+    folio_sol_don: str
+    """Folio de solicitud de donación (FolioSolDon), formato PE-00-00000."""
+    art_piece_name: str
+    """Nombre de la pieza de arte (PzaArtNombre)."""
+    art_piece_technique: str
+    """Técnica de producción de la pieza (PzaArtTecn)."""
+    art_piece_year: str
+    """Año de producción de la pieza (PzaArtAProd), 4 dígitos."""
+    art_piece_dimensions: str
+    """Dimensiones de la pieza (PzaArtDim)."""
+
+
+class InvoiceCreateServicioParcialProperty(TypedDict):
+    """Domicilio del inmueble en construcción (Inmueble)."""
+    street: str
+    """Calle (Calle)."""
+    exterior: NotRequired[str]
+    """Número exterior (NumeroExterior)."""
+    interior: NotRequired[str]
+    """Número interior (NumeroInterior)."""
+    colony: NotRequired[str]
+    """Colonia (Colonia), en el extranjero como texto."""
+    locality: NotRequired[str]
+    """Localidad (Localidad), en el extranjero como texto."""
+    reference: NotRequired[str]
+    """Referencia de ubicación del inmueble (Referencia)."""
+    municipality: str
+    """Municipio (Municipio), en el extranjero como texto."""
+    state: str
+    """Entidad federativa donde trabaja (ClaveEntFed): JAL, CMX, NLE…"""
+    zip: str
+    """Código postal del domicilio fiscal, 5 dígitos, como en la constancia de situación fiscal. El de un emisor es el lugar de expedición (LugarExpedicion) de sus comprobantes."""
+
+
+class InvoiceCreateServicioParcial(TypedDict):
+    """Complemento Servicios Parciales de Construcción 1.0 (inmuebles destinados a casa habitación)."""
+    permit_number: str
+    """Número de permiso, licencia o autorización de construcción (NumPerLicoAut)."""
+    property: InvoiceCreateServicioParcialProperty
+    """Domicilio del inmueble en construcción (Inmueble)."""
+
+
 class InvoiceCreateIneEntitiesItem(TypedDict):
     key: str
     """Clave de la entidad (ClaveEntidad): la del estado (JAL, QUE…), NAC (nacional) o la circunscripción CR1 a CR5; estas seis no van con ámbito Local."""
@@ -17094,7 +17688,7 @@ class InvoiceCreateGlobal(TypedDict):
 
 class InvoiceCreateAddenda(TypedDict):
     """Addenda del receptor (Walmart, Soriana…), con sus propios campos."""
-    type: Literal["walmart", "soriana", "liverpool", "homedepot", "chedraui", "generic"]
+    type: Literal["walmart", "soriana", "liverpool", "homedepot", "chedraui", "femsa", "coppel", "autozone", "bimbo", "mabe", "pemex", "cfe", "generic"]
     values: dict[str, str]
     customer: NotRequired[dict[str, str]]
 
@@ -17120,6 +17714,13 @@ InvoiceCreate = TypedDict(
         "type": "NotRequired[Literal[\"I\", \"T\"]]",
         "carta_porte": "NotRequired[InvoiceCreateCartaPorte]",
         "carta_porte_exemption": "NotRequired[Literal[\"2.7.7.2.1\", \"2.7.7.2.2\", \"2.7.7.2.3\"]]",
+        "notarios": "NotRequired[InvoiceCreateNotarios]",
+        "aerolineas": "NotRequired[InvoiceCreateAerolineas]",
+        "divisas": "NotRequired[InvoiceCreateDivisas]",
+        "detallista": "NotRequired[InvoiceCreateDetallista]",
+        "obras_arte": "NotRequired[InvoiceCreateObrasArte]",
+        "pago_en_especie": "NotRequired[InvoiceCreatePagoEnEspecie]",
+        "servicio_parcial": "NotRequired[InvoiceCreateServicioParcial]",
         "ine": "NotRequired[InvoiceCreateIne]",
         "leyendas": "NotRequired[list[InvoiceCreateLeyendasItem]]",
         "donation": "NotRequired[InvoiceCreateDonation]",
@@ -17131,6 +17732,7 @@ InvoiceCreate = TypedDict(
         "payment_form": "NotRequired[str]",
         "payment_method": "NotRequired[Literal[\"PUE\", \"PPD\"]]",
         "paid_later": "NotRequired[bool]",
+        "due_date": "NotRequired[str]",
         "currency": "NotRequired[str]",
         "series": "NotRequired[str]",
         "notes": "NotRequired[str]",
@@ -17538,7 +18140,7 @@ class UpdateIssuerBrandingParams(TypedDict):
     pdf_style: NotRequired[Literal["clasico", "moderno", "compacto", "minimalista"] | None]
     """Estilo del PDF: clasico (por omisión), moderno (encabezado y total con color, renglones alternados), compacto (letra chica, márgenes cortos) o minimalista (sin rellenos, el color solo en el total)."""
     pdf_color: NotRequired[str | None]
-    """Color del PDF, como #2563EB. null: el de Fiscalisto (#5B48EE)."""
+    """Color del PDF, como #2563EB. null: el de Fiscalisto (#0B7C77)."""
 
 
 class GetScheduleSettingsParams(TypedDict):
@@ -17571,7 +18173,7 @@ class ListSettingChangesParams(TypedDict):
     issuer: NotRequired[str]
     """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
     setting: NotRequired[str]
-    """Solo los de este ajuste, por ejemplo cobranza.dias-credito."""
+    """Solo los de este ajuste, por ejemplo cobranza.dias-credito; recurring_invoice.rin_… para todos los de una factura recurrente, o recurring_invoice.rin_….mode para uno."""
 
 
 class UploadIssuerLogoParams(TypedDict):
@@ -18376,6 +18978,234 @@ class UpdateInvoiceParamsCartaPorte(TypedDict):
     """Otras figuras de transporte: 02 propietario, 03 arrendador, 04 notificado, 05 integrante de coordinados."""
 
 
+class UpdateInvoiceParamsNotariosPropertiesItem(TypedDict):
+    type: Literal["01", "02", "03", "04", "05"]
+    """Tipo de inmueble (TipoInmueble): 01 terreno, 02 terreno comercial, 03 construcción habitacional, 04 comercial, 05 otro."""
+    street: str
+    """Calle (Calle)."""
+    exterior: NotRequired[str]
+    """Número exterior (NumeroExterior)."""
+    interior: NotRequired[str]
+    """Número interior (NumeroInterior)."""
+    colony: NotRequired[str]
+    """Colonia (Colonia), en el extranjero como texto."""
+    locality: NotRequired[str]
+    """Localidad (Localidad), en el extranjero como texto."""
+    reference: NotRequired[str]
+    """Referencia de ubicación del inmueble (Referencia)."""
+    municipality: str
+    """Municipio (Municipio), en el extranjero como texto."""
+    state: str
+    """Entidad federativa donde trabaja (ClaveEntFed): JAL, CMX, NLE…"""
+    country: NotRequired[str]
+    """Clave de país del inmueble (Pais), 3 letras de c_Pais (por omisión MEX)."""
+    zip: str
+    """Código postal del domicilio fiscal, 5 dígitos, como en la constancia de situación fiscal. El de un emisor es el lugar de expedición (LugarExpedicion) de sus comprobantes."""
+
+
+class UpdateInvoiceParamsNotariosOperation(TypedDict):
+    """Datos de la operación notarial (DatosOperacion)."""
+    instrument_number: int
+    """Número de instrumento notarial (NumInstrumentoNotarial)."""
+    date: str
+    """Fecha de emisión (Fecha), hora de la Ciudad de México."""
+    amount: float
+    """Importe."""
+    subtotal: float
+    """Suma de los importes antes de impuestos y descuentos (SubTotal)."""
+    iva: float
+    """IVA trasladado en la operación inmobiliaria (IVA), importe en pesos."""
+
+
+class UpdateInvoiceParamsNotariosNotary(TypedDict):
+    """Datos del notario público (DatosNotario)."""
+    curp: str
+    """CURP, 18 caracteres."""
+    notary_number: int
+    """Número de notaría (NumNotaria)."""
+    state: str
+    """Entidad federativa donde trabaja (ClaveEntFed): JAL, CMX, NLE…"""
+    adscription: NotRequired[str]
+    """Adscripción del notario (Adscripcion)."""
+
+
+class UpdateInvoiceParamsNotariosSellerPartiesItem(TypedDict):
+    name: str
+    """Nombre."""
+    paternal_surname: NotRequired[str]
+    """Apellido paterno (ApellidoPaterno)."""
+    maternal_surname: NotRequired[str]
+    """Apellido materno (ApellidoMaterno)."""
+    tax_id: str
+    """RFC (Rfc), 12 caracteres una persona moral y 13 una física."""
+    curp: NotRequired[str]
+    """CURP, 18 caracteres."""
+    percentage: NotRequired[float]
+    """Porcentaje de participación en copropiedad o sociedad conyugal (Porcentaje)."""
+
+
+class UpdateInvoiceParamsNotariosSeller(TypedDict):
+    """Datos del enajenante o copropietarios enajenantes (DatosEnajenante)."""
+    co_ownership: bool
+    """true si hay copropiedad o sociedad conyugal (CoproSocConyugalE)."""
+    parties: list[UpdateInvoiceParamsNotariosSellerPartiesItem]
+    """Personas que intervienen como enajenantes o adquirentes."""
+
+
+class UpdateInvoiceParamsNotariosBuyerPartiesItem(TypedDict):
+    name: str
+    """Nombre."""
+    paternal_surname: NotRequired[str]
+    """Apellido paterno (ApellidoPaterno)."""
+    maternal_surname: NotRequired[str]
+    """Apellido materno (ApellidoMaterno)."""
+    tax_id: str
+    """RFC (Rfc), 12 caracteres una persona moral y 13 una física."""
+    curp: NotRequired[str]
+    """CURP, 18 caracteres."""
+    percentage: NotRequired[float]
+    """Porcentaje de participación en copropiedad o sociedad conyugal (Porcentaje)."""
+
+
+class UpdateInvoiceParamsNotariosBuyer(TypedDict):
+    """Datos del adquirente o copropietarios adquirentes (DatosAdquiriente)."""
+    co_ownership: bool
+    """true si hay copropiedad o sociedad conyugal (CoproSocConyugalE)."""
+    parties: list[UpdateInvoiceParamsNotariosBuyerPartiesItem]
+    """Personas que intervienen como enajenantes o adquirentes."""
+
+
+class UpdateInvoiceParamsNotarios(TypedDict):
+    """Complemento Notarios Públicos 1.0 (enajenación o adquisición de bienes inmuebles)."""
+    properties: list[UpdateInvoiceParamsNotariosPropertiesItem]
+    """Inmuebles objeto de la operación (DescInmuebles)."""
+    operation: UpdateInvoiceParamsNotariosOperation
+    """Datos de la operación notarial (DatosOperacion)."""
+    notary: UpdateInvoiceParamsNotariosNotary
+    """Datos del notario público (DatosNotario)."""
+    seller: UpdateInvoiceParamsNotariosSeller
+    """Datos del enajenante o copropietarios enajenantes (DatosEnajenante)."""
+    buyer: UpdateInvoiceParamsNotariosBuyer
+    """Datos del adquirente o copropietarios adquirentes (DatosAdquiriente)."""
+
+
+class UpdateInvoiceParamsAerolineasOtherChargesItem(TypedDict):
+    code: str
+    """Clave de la retención (CveRetenc), c_CveRetenc: 01 servicios profesionales, 05 arrendamiento, 14 dividendos, 16 intereses, 18 pagos al extranjero… Las claves 06, 14 a 24 llevan su complemento, como lo pide el catálogo del SAT (share_sale con 06 y 19, dividends con 14, distributable_remainder con 15, interest, trust_lease, foreign_payment, prize, trust, retirement_plan, mortgage_interest, financial_derivatives); 01, 02, 04 y 05 llevan foreign_payment cuando el receptor es extranjero; la 26 (plataformas tecnológicas) lleva platform, y sus totals y taxes se calculan de las operaciones. 27 y 28 no se pueden emitir aquí."""
+    amount: float
+    """Importe."""
+
+
+class UpdateInvoiceParamsAerolineas(TypedDict):
+    """Complemento Aerolíneas 1.0 (TUA y otros cargos de transporte aéreo)."""
+    tua: float
+    """Tarifa de Uso de Aeropuerto (TUA)."""
+    other_charges: NotRequired[list[UpdateInvoiceParamsAerolineasOtherChargesItem]]
+    """Otros cargos de la aerolínea (OtrosCargos / Cargo)."""
+
+
+class UpdateInvoiceParamsDivisas(TypedDict):
+    """Complemento Compra-Venta de Divisas 1.0 (centros cambiarios y casas de cambio)."""
+    operation_type: Literal["compra", "venta"]
+    """Tipo de operación cambiaria (tipoOperacion): compra o venta."""
+
+
+class UpdateInvoiceParamsDetallista(TypedDict):
+    """Complemento Detallista 1.3.1 (sector retail, esquema AMC 8.1)."""
+    document_status: NotRequired[Literal["ORIGINAL", "COPY", "REEMPLAZA", "DELETE"]]
+    """Estado del documento Detallista (documentStatus): ORIGINAL, COPY, REEMPLAZA o DELETE."""
+    order_number: str
+    """Número de orden de compra (orderIdentification / referenceIdentification ON)."""
+    order_date: NotRequired[str]
+    """Fecha de la orden de compra (ReferenceDate), AAAA-MM-DD."""
+    delivery_note: NotRequired[str]
+    """Folio de recepción o entrega (DeliveryNote / referenceIdentification)."""
+    delivery_date: NotRequired[str]
+    """Fecha de recepción o entrega (DeliveryNote / ReferenceDate), AAAA-MM-DD."""
+    buyer_gln: str
+    """GLN del comprador (buyer / gln), 13 dígitos GS1."""
+    buyer_contact: NotRequired[str]
+    """Departamento o contacto del comprador (buyer / contactInformation)."""
+    seller_gln: str
+    """GLN del proveedor (seller / gln), 13 dígitos GS1."""
+    seller_id: str
+    """Número de proveedor asignado por el comprador (alternatePartyIdentification)."""
+    ship_to_gln: NotRequired[str]
+    """GLN del lugar de entrega (shipTo / gln), 13 dígitos GS1."""
+    ship_to_name: NotRequired[str]
+    """Nombre del lugar de entrega (shipTo / nameAndAddress / name)."""
+    payment_days: NotRequired[int]
+    """Plazo de pago en días (paymentTerms)."""
+    line_gtins: NotRequired[list[str]]
+    """Códigos de barras GTIN (8 a 14 dígitos) por concepto, en el orden de items."""
+
+
+class UpdateInvoiceParamsObrasArte(TypedDict):
+    """Complemento Obras de Arte y Antigüedades 1.0."""
+    asset_type: Literal["01", "02", "03", "04"]
+    """Tipo de bien (TipoBien): 01 pintura, 02 grabado, 03 escultura, 04 otros."""
+    other_asset_type: NotRequired[str]
+    """Descripción cuando TipoBien es 04 otros (OtrosTipoBien)."""
+    title_acquired: Literal["01", "02", "03", "04", "05"]
+    """Título adquirido (TituloAdquirido): 01 compra, 02 herencia, 03 legado, 04 donación, 05 otros."""
+    other_title_acquired: NotRequired[str]
+    """Descripción cuando TituloAdquirido es 05 otros (OtrosTituloAdquirido)."""
+    subtotal: NotRequired[float]
+    """Suma de los importes antes de impuestos y descuentos (SubTotal)."""
+    iva: NotRequired[float]
+    """IVA trasladado en la enajenación de la obra de arte (IVA), importe en pesos."""
+    acquisition_date: str
+    """Fecha de adquisición de la obra (FechaAdquisicion), AAAA-MM-DD."""
+    characteristics: Literal["01", "02", "03", "04", "05", "06", "07"]
+    """Características de la obra o pieza (CaracterísticasDeObraoPieza): 01 original a 07 sin fecha."""
+
+
+class UpdateInvoiceParamsPagoEnEspecie(TypedDict):
+    """Complemento Pago en Especie 1.0 (donación de obras de artistas plásticos)."""
+    cve_pic: str
+    """Clave de inscripción al Padrón de Artistas Plásticos (CvePIC)."""
+    folio_sol_don: str
+    """Folio de solicitud de donación (FolioSolDon), formato PE-00-00000."""
+    art_piece_name: str
+    """Nombre de la pieza de arte (PzaArtNombre)."""
+    art_piece_technique: str
+    """Técnica de producción de la pieza (PzaArtTecn)."""
+    art_piece_year: str
+    """Año de producción de la pieza (PzaArtAProd), 4 dígitos."""
+    art_piece_dimensions: str
+    """Dimensiones de la pieza (PzaArtDim)."""
+
+
+class UpdateInvoiceParamsServicioParcialProperty(TypedDict):
+    """Domicilio del inmueble en construcción (Inmueble)."""
+    street: str
+    """Calle (Calle)."""
+    exterior: NotRequired[str]
+    """Número exterior (NumeroExterior)."""
+    interior: NotRequired[str]
+    """Número interior (NumeroInterior)."""
+    colony: NotRequired[str]
+    """Colonia (Colonia), en el extranjero como texto."""
+    locality: NotRequired[str]
+    """Localidad (Localidad), en el extranjero como texto."""
+    reference: NotRequired[str]
+    """Referencia de ubicación del inmueble (Referencia)."""
+    municipality: str
+    """Municipio (Municipio), en el extranjero como texto."""
+    state: str
+    """Entidad federativa donde trabaja (ClaveEntFed): JAL, CMX, NLE…"""
+    zip: str
+    """Código postal del domicilio fiscal, 5 dígitos, como en la constancia de situación fiscal. El de un emisor es el lugar de expedición (LugarExpedicion) de sus comprobantes."""
+
+
+class UpdateInvoiceParamsServicioParcial(TypedDict):
+    """Complemento Servicios Parciales de Construcción 1.0 (inmuebles destinados a casa habitación)."""
+    permit_number: str
+    """Número de permiso, licencia o autorización de construcción (NumPerLicoAut)."""
+    property: UpdateInvoiceParamsServicioParcialProperty
+    """Domicilio del inmueble en construcción (Inmueble)."""
+
+
 class UpdateInvoiceParamsIneEntitiesItem(TypedDict):
     key: str
     """Clave de la entidad (ClaveEntidad): la del estado (JAL, QUE…), NAC (nacional) o la circunscripción CR1 a CR5; estas seis no van con ámbito Local."""
@@ -18551,7 +19381,7 @@ class UpdateInvoiceParamsGlobal(TypedDict):
 
 class UpdateInvoiceParamsAddenda(TypedDict):
     """Addenda del receptor (Walmart, Soriana…), con sus propios campos."""
-    type: Literal["walmart", "soriana", "liverpool", "homedepot", "chedraui", "generic"]
+    type: Literal["walmart", "soriana", "liverpool", "homedepot", "chedraui", "femsa", "coppel", "autozone", "bimbo", "mabe", "pemex", "cfe", "generic"]
     values: dict[str, str]
     customer: NotRequired[dict[str, str]]
 
@@ -18577,6 +19407,13 @@ UpdateInvoiceParams = TypedDict(
         "type": "NotRequired[Literal[\"I\", \"T\"]]",
         "carta_porte": "NotRequired[UpdateInvoiceParamsCartaPorte]",
         "carta_porte_exemption": "NotRequired[Literal[\"2.7.7.2.1\", \"2.7.7.2.2\", \"2.7.7.2.3\"]]",
+        "notarios": "NotRequired[UpdateInvoiceParamsNotarios]",
+        "aerolineas": "NotRequired[UpdateInvoiceParamsAerolineas]",
+        "divisas": "NotRequired[UpdateInvoiceParamsDivisas]",
+        "detallista": "NotRequired[UpdateInvoiceParamsDetallista]",
+        "obras_arte": "NotRequired[UpdateInvoiceParamsObrasArte]",
+        "pago_en_especie": "NotRequired[UpdateInvoiceParamsPagoEnEspecie]",
+        "servicio_parcial": "NotRequired[UpdateInvoiceParamsServicioParcial]",
         "ine": "NotRequired[UpdateInvoiceParamsIne]",
         "leyendas": "NotRequired[list[UpdateInvoiceParamsLeyendasItem]]",
         "donation": "NotRequired[UpdateInvoiceParamsDonation]",
@@ -18588,6 +19425,7 @@ UpdateInvoiceParams = TypedDict(
         "payment_form": "NotRequired[str]",
         "payment_method": "NotRequired[Literal[\"PUE\", \"PPD\"]]",
         "paid_later": "NotRequired[bool]",
+        "due_date": "NotRequired[str]",
         "currency": "NotRequired[str]",
         "series": "NotRequired[str]",
         "notes": "NotRequired[str]",
@@ -20113,8 +20951,8 @@ class CreatePayrollBankFileParams(TypedDict):
     """Emisor (iss_…). Si la llave tiene un solo emisor o la cuenta tiene uno solo, puede omitirse."""
     payment_date: str
     """La fecha de pago de los recibos (FechaPago): se pagan los recibos de nómina timbrados con esa fecha, sumados por empleado. También es el día en que el banco aplica el archivo."""
-    layout: NotRequired[Literal["bbva", "banamex", "banorte", "santander", "spei"]]
-    """El formato del banco: bbva (Net Cash), banamex (BancaNet, layout D), banorte (Banorte en su Empresa), santander (Enlace, solo cuentas Santander) o spei (CSV para cualquier banco). Por omisión, el del banco de account."""
+    layout: NotRequired[Literal["bbva", "banamex", "banorte", "santander", "hsbc", "scotiabank", "inbursa", "banbajio", "afirme", "spei"]]
+    """El formato del banco: bbva (Net Cash), banamex (BancaNet, layout D), banorte (Banorte en su Empresa), santander (Enlace, solo cuentas Santander), hsbc (HSBCnet), scotiabank (ScotiaWeb), inbursa (Inbursa en la Red), banbajio (BajíoNet), afirme (AfirmeNet) o spei (CSV para cualquier banco). Por omisión, el del banco de account."""
     account: NotRequired[str]
     """La CLABE de la cuenta de cargo del emisor. Por omisión, la que se usó la última vez en la app, o su primera cuenta bancaria."""
     sequence: NotRequired[int]
@@ -24537,6 +25375,166 @@ class UpdateSelfInvoicingParams(TypedDict):
     """Los conceptos de la factura global: `ticket` (por omisión), uno «Venta» por ticket con su folio como `NoIdentificacion`; `summary`, solo el monto total del periodo, uno por combinación de impuestos con `NoIdentificacion` «Resumen» (regla 2.7.1.21 de la RMF 2026). `summary` es solo para un emisor persona física en RESICO (626); otro contesta `invalid_request`."""
 
 
+# Los parámetros de GET /v1/pos/registers.
+ListPosRegistersParams = TypedDict(
+    "ListPosRegistersParams",
+    {
+        "issuer": "NotRequired[str]",
+        "limit": "NotRequired[int]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class ListPosSessionsParams(TypedDict):
+    """Los parámetros de GET /v1/pos/sessions."""
+    issuer: NotRequired[str]
+    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    limit: NotRequired[int]
+    """Cuántos turnos devolver, de 1 a 100. Por omisión 25."""
+
+
+class GetPosReportParams(TypedDict):
+    """Los parámetros de GET /v1/pos/reports."""
+    issuer: NotRequired[str]
+    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    period: NotRequired[Literal["today", "7d", "30d", "month"]]
+    """Periodo a consultar: `today`, `7d`, `30d` o `month`. Por omisión `today`."""
+    register_id: NotRequired[str]
+    """Limitar el reporte a una sola caja registradora."""
+
+
+# Los parámetros de GET /v1/pos/kds.
+ListPosKdsOrdersParams = TypedDict(
+    "ListPosKdsOrdersParams",
+    {
+        "issuer": "NotRequired[str]",
+        "station": "NotRequired[Literal[\"all\", \"cocina\", \"barra\"]]",
+        "include_bumped": "NotRequired[bool]",
+        "limit": "NotRequired[int]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class CreatePosKdsOrderParamsItemsItem(TypedDict):
+    description: str
+    """Descripción del platillo o bebida."""
+    quantity: float
+    """Cantidad solicitada."""
+    category: NotRequired[str]
+    """Categoría opcional para rutear cocina/barra."""
+    note: NotRequired[str]
+    """Modificador o nota del platillo."""
+
+
+class CreatePosKdsOrderParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    label: str
+    """Nombre de la mesa, barra o pedido (ej. «Mesa 4»)."""
+    station: NotRequired[Literal["all", "cocina", "barra"]]
+    """Estación destino: `all` (clasifica cada platillo), `cocina` o `barra`."""
+    priority: NotRequired[Literal["normal", "rush"]]
+    """Prioridad en pantalla: `normal` o `rush` (urgente)."""
+    register_name: NotRequired[str]
+    """Nombre opcional de la caja que envía la comanda."""
+    note: NotRequired[str]
+    """Nota general para cocina o barra."""
+    items: list[CreatePosKdsOrderParamsItemsItem]
+    """Artículos incluidos en la comanda."""
+
+
+class UpdatePosKdsOrderParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    status: NotRequired[Literal["pending", "preparing", "ready", "bumped", "cancelled"]]
+    """Nuevo estado de la comanda en pantalla."""
+    priority: NotRequired[Literal["normal", "rush"]]
+    """Cambiar prioridad (`normal` o `rush`)."""
+    toggle_item_index: NotRequired[int]
+    """Índice del artículo (base 0) a marcar o desmarcar como listo."""
+
+
+# Los parámetros de GET /v1/pos/gift_cards.
+ListPosGiftCardsParams = TypedDict(
+    "ListPosGiftCardsParams",
+    {
+        "issuer": "NotRequired[str]",
+        "kind": "NotRequired[Literal[\"gift_card\", \"store_credit\", \"all\"]]",
+        "limit": "NotRequired[int]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class CreatePosGiftCardParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    amount: float
+    """Saldo inicial en pesos MXN."""
+    method: NotRequired[str]
+    """Clave SAT de forma de pago del cobro (por omisión `01`)."""
+    customer_name: NotRequired[str]
+    """Nombre opcional del titular de la tarjeta."""
+    customer_email: NotRequired[str]
+    """Correo opcional del titular."""
+    customer_phone: NotRequired[str]
+    """Teléfono opcional del titular."""
+    note: NotRequired[str]
+    """Nota opcional de emisión."""
+
+
+class ReloadPosGiftCardParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    amount: float
+    """Monto a recargar en pesos MXN."""
+    method: NotRequired[str]
+    """Clave SAT de forma de pago de la recarga."""
+    note: NotRequired[str]
+    """Nota opcional de la recarga."""
+
+
+# Los parámetros de GET /v1/pos/loyalty.
+ListPosLoyaltyAccountsParams = TypedDict(
+    "ListPosLoyaltyAccountsParams",
+    {
+        "issuer": "NotRequired[str]",
+        "search": "NotRequired[str]",
+        "limit": "NotRequired[int]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class CreatePosLoyaltyAccountParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    customer_name: str
+    """Nombre completo del cliente frecuente."""
+    customer_email: NotRequired[str]
+    """Correo electrónico del cliente."""
+    customer_phone: NotRequired[str]
+    """Teléfono del cliente (mínimo 7 dígitos)."""
+    customer_tax_id: NotRequired[str]
+    """RFC opcional del cliente."""
+    initial_points: NotRequired[int]
+    """Puntos de bienvenida iniciales (por omisión 0)."""
+
+
 class ListJournalEntriesParams(TypedDict):
     """Los parámetros de GET /v1/accounting/journal_entries."""
     month: str
@@ -25643,8 +26641,8 @@ class CreateRecurringInvoiceParams(TypedDict):
     """La factura que se repite: el cuerpo de POST /v1/invoices, sin issuer, folio, date, global ni metadata. En description puede usar {mes}, {mes anterior}, {mes siguiente}, {año}, {año anterior}, {año siguiente} y {periodo}: cada factura los llena con su fecha. Como se escriben es como salen: {mes} «noviembre», {Mes} «Noviembre», {MES} «NOVIEMBRE»."""
     send_email: NotRequired[bool]
     """Mandar cada factura al correo del cliente (customer.email o el del catálogo). Por omisión true."""
-    catch_up: NotRequired[Literal["all", "latest"]]
-    """Si quedaron periodos sin timbrar (sin timbres, en pausa con su fecha pasada): all los timbra todos, cada uno con su mes; latest solo el más reciente. Por omisión all."""
+    catch_up: NotRequired[Literal["all", "latest", "review"]]
+    """Si quedaron periodos sin timbrar (sin timbres, el plan vencido): all los timbra todos, cada uno con su mes; latest solo el más reciente; review deja los atrasados como borrador en Recurrentes › Por revisar y timbra solo el más reciente. Pausarla no los acumula. Por omisión all."""
     metadata: NotRequired[dict[str, str]]
     """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
 
@@ -25691,8 +26689,8 @@ class UpdateRecurringInvoiceParams(TypedDict):
     """La factura completa que se repite desde la siguiente vez (reemplaza la anterior)."""
     send_email: NotRequired[bool]
     """true para mandar el PDF y el XML por correo al timbrar, con el diseño de Fiscalisto. Por omisión no se envía. A un cliente con «Enviar al timbrar: Nunca» no se le envía aunque sea true: warnings lo dice y POST /v1/invoices/{id}/send sí se la manda."""
-    catch_up: NotRequired[Literal["all", "latest"]]
-    """Si quedaron periodos sin timbrar: all los timbra todos, cada uno con su mes; latest solo el más reciente."""
+    catch_up: NotRequired[Literal["all", "latest", "review"]]
+    """Si quedaron periodos sin timbrar: all los timbra todos, cada uno con su mes; latest solo el más reciente; review deja los atrasados en Por revisar y timbra solo el más reciente."""
     active: NotRequired[bool]
     """false la pausa; true la reanuda desde hoy, sin timbrar las fechas que pasaron en pausa."""
     metadata: NotRequired[dict[str, str] | None]
