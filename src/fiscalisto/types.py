@@ -75,6 +75,7 @@ __all__ = [
     "ApprovalRequestList",
     "ApprovalRequestSteps",
     "ApproveApprovalRequestParams",
+    "ApproveAttendanceKioskParams",
     "ApproveAttendanceOvertimeParams",
     "ApproveExpenseReportParams",
     "ApprovePortalSupplierRequirementParams",
@@ -88,17 +89,27 @@ __all__ = [
     "AttendanceCalendarEmployeesItem",
     "AttendanceCalendarEmployeesItemDaysItem",
     "AttendanceCalendarEmployeesItemDaysItemSegmentsItem",
+    "AttendanceChange",
+    "AttendanceChangeList",
+    "AttendanceKiosk",
+    "AttendanceKioskList",
     "AttendanceMark",
     "AttendanceOvertime",
     "AttendancePerson",
+    "AttendancePersonRules",
     "AttendancePersonScheduleItem",
     "AttendancePersonScheduleItemSegmentsItem",
+    "AttendanceRefusal",
+    "AttendanceRefusalList",
     "AttendanceReport",
     "AttendanceReportEmployeesItem",
     "AttendanceReportEmployeesItemDaysItem",
     "AttendanceReportEmployeesItemDaysItemScheduled",
     "AttendanceReportEmployeesItemDaysItemScheduledSegmentsItem",
+    "AttendanceReportEmployeesItemDisabilityByType",
     "AttendanceReportEmployeesItemWeeksDisputedItem",
+    "AttendanceRequest",
+    "AttendanceRequestList",
     "AttendanceRotation",
     "AttendanceRotationList",
     "AttendanceSettings",
@@ -108,7 +119,9 @@ __all__ = [
     "AttendanceShiftList",
     "AttendanceShiftSegmentsItem",
     "AttendanceSite",
+    "AttendanceSiteCalculationRules",
     "AttendanceSiteList",
+    "AttendanceSiteRules",
     "AutomaticJournalEntry",
     "AutomaticJournalEntryLinesItem",
     "AutomaticJournalEntryOriginalLinesItem",
@@ -1005,6 +1018,10 @@ __all__ = [
     "ListAdvancesParams",
     "ListApiKeysParams",
     "ListApprovalRequestsParams",
+    "ListAttendanceAuditParams",
+    "ListAttendanceKiosksParams",
+    "ListAttendanceRefusalsParams",
+    "ListAttendanceRequestsParams",
     "ListAttendanceRotationsParams",
     "ListAttendanceShiftsParams",
     "ListAttendanceSitesParams",
@@ -1443,6 +1460,7 @@ __all__ = [
     "RequisitionOrdersResult",
     "ResendEventParams",
     "ResetTestDataParams",
+    "ResolveAttendanceRequestParams",
     "Retention",
     "RetentionCanceledEvent",
     "RetentionCancellation",
@@ -1740,6 +1758,7 @@ __all__ = [
     "UpdateAnnualAdjustmentParams",
     "UpdateApiKeyParams",
     "UpdateApprovalPolicyParams",
+    "UpdateAttendanceKioskParams",
     "UpdateAttendancePersonParams",
     "UpdateAttendancePersonParamsRotation",
     "UpdateAttendancePersonParamsScheduleItem",
@@ -2839,8 +2858,8 @@ class AttendanceMark(TypedDict):
     """El lugar donde marcó, o null."""
     distance_m: float | None
     """A cuántos metros del lugar estaba, si dio su ubicación; si no, null."""
-    flags: list[Literal["no_location", "far", "imprecise", "remote", "new_device", "offline", "code_time"]]
-    """Notas para revisar (la marca nunca se rechaza por ellas): no_location (no dio su ubicación), far (lejos del lugar), imprecise (ubicación imprecisa), remote (fuera de la sucursal), new_device (un celular nuevo), offline (se hizo sin conexión y llegó después; at es la hora en que se hizo, corregida por el reloj del celular), code_time (sin conexión, con un código del checador de otra hora)."""
+    flags: list[Literal["no_location", "far", "imprecise", "remote", "new_device", "offline", "code_time", "clock_skew", "no_photo"]]
+    """Notas para revisar (la marca nunca se rechaza por ellas): no_location (no dio su ubicación), far (lejos del lugar), imprecise (ubicación imprecisa), remote (fuera de la sucursal), new_device (un celular nuevo), offline (se hizo sin conexión y llegó después; at es la hora en que se hizo, corregida por el reloj del celular), code_time (sin conexión, con un código del checador de otra hora), clock_skew (sin conexión, y el reloj del celular o la tableta estaba más de 5 minutos desfasado al enviarla: revise su hora), no_photo (la foto era opcional y no la tomó)."""
     reason: str | None
     """Por qué se agregó, en una corrección o desde la API (el empleado lo ve); null si la hizo él."""
     created_by: str | None
@@ -2853,6 +2872,24 @@ class AttendanceMark(TypedDict):
     """Quién la quitó, o null."""
     voided_at: str | None
     """Cuándo se quitó, o null."""
+    photo: bool
+    """true si tiene una foto tomada al checar que aún se guarda (se ve en la app; la API no la entrega)."""
+    photo_taken_at: str | None
+    """Cuándo se tomó su foto (queda aunque la foto ya se haya borrado), o null."""
+    kiosk: str | None
+    """El checador aprobado (akc_…) en el que se hizo, o null."""
+
+
+# Esos días por tipo de incapacidad del IMSS (01 a 04); los que no tienen tipo no aparecen.
+AttendanceReportEmployeesItemDisabilityByType = TypedDict(
+    "AttendanceReportEmployeesItemDisabilityByType",
+    {
+        "01": "NotRequired[int]",
+        "02": "NotRequired[int]",
+        "03": "NotRequired[int]",
+        "04": "NotRequired[int]",
+    },
+)
 
 
 class AttendanceReportEmployeesItemWeeksDisputedItem(TypedDict):
@@ -2897,6 +2934,10 @@ class AttendanceReportEmployeesItemDaysItem(TypedDict):
     """Minutos trabajados ese día."""
     late_minutes: int
     """Minutos de retardo, pasada la tolerancia."""
+    early_leave_minutes: int
+    """Minutos de salida anticipada: antes de la hora de salida, pasada la tolerancia de salida anticipada. Se muestran; la nómina no los descuenta."""
+    counted: dict[str, str]
+    """Las marcas (atm_…) que cuentan a otra hora que la marcada, por el redondeo o porque llegar antes no cuenta como horas extra: marca → HH:MM que cuenta. La marca no cambia."""
     overtime_minutes: int
     """Minutos de más ese día (horas extra)."""
     approved_overtime_minutes: int
@@ -2905,10 +2946,18 @@ class AttendanceReportEmployeesItemDaysItem(TypedDict):
     """De esos, los que la empresa rechazó ese día: no cuentan para la nómina."""
     week_excess_minutes: int
     """Minutos de su horario de ese día que pasan de la jornada ordinaria de la semana (ordinary_week_hours, LFT art. 59): son horas extra por ley aunque estén en su horario, y cuentan para la nómina."""
+    guardia_excess_minutes: int
+    """De una guardia (24×24, 24×48), los minutos que pasan de la jornada ordinaria de la semana. Un aviso: cuentan como horas extra (y en week_excess_minutes) solo con guardia_overtime."""
     note: Literal["vacaciones", "incapacidad", "permiso_con_goce", "permiso_sin_goce", "descanso", "festivo", "falta"] | None
     """La nota del día que puso la empresa, o null."""
+    disability_type: Literal["01", "02", "03", "04"] | None
+    """Con nota incapacidad, su tipo del IMSS (c_TipoIncapacidad): 01 riesgo de trabajo, 02 enfermedad general, 03 maternidad, 04 licencia por cuidados médicos de hijos con cáncer; o null."""
+    disability_folio: str | None
+    """Con nota incapacidad, el folio del certificado del IMSS (2 letras y 6 números), o null."""
     holiday: str | None
     """El nombre del día festivo, o null."""
+    worked_on: Literal["descanso", "festivo"] | None
+    """descanso: trabajó su día de descanso de la semana (LFT art. 73); festivo: trabajó un día de descanso obligatorio (art. 75). Se pagan con salario doble y no son horas extra, salvo lo que pase de su jornada. null en un día normal."""
 
 
 class AttendanceReportEmployeesItem(TypedDict):
@@ -2928,12 +2977,20 @@ class AttendanceReportEmployeesItem(TypedDict):
     """Faltas: días de trabajo sin marcas ni nota."""
     disability_days: int
     """Días con nota de incapacidad."""
+    disability_by_type: AttendanceReportEmployeesItemDisabilityByType
+    """Esos días por tipo de incapacidad del IMSS (01 a 04); los que no tienen tipo no aparecen."""
     vacation_days: int
     """Días con nota de vacaciones."""
     late_count: int
     """Cuántos días llegó tarde."""
     late_minutes: int
     """Minutos de retardo en total."""
+    lates_absences: int
+    """Faltas por retardos: las que suman sus retardos con «Retardos que suman una falta» (lates_per_absence). Aparte de absences; la nómina las sugiere marcadas como de retardos."""
+    early_leave_count: int
+    """Cuántos días salió antes de su hora (salida anticipada)."""
+    early_leave_minutes: int
+    """Minutos de salida anticipada en total. Se muestran; la nómina no los descuenta."""
     incomplete_days: int
     """Días con una marca sin su pareja (sin salida)."""
     flagged_marks: int
@@ -2946,14 +3003,18 @@ class AttendanceReportEmployeesItem(TypedDict):
     """Todos los minutos de más en el registro, autorizados o no."""
     week_excess_minutes: int
     """De las dobles y triples, los minutos de su horario que pasan de la jornada ordinaria de la semana (ordinary_week_hours, LFT art. 59): un horario de 48 horas en 2027 da 2 horas extra cada semana."""
+    guardia_excess_minutes: int
+    """Horas de guardia (24×24, 24×48) que pasan de la jornada ordinaria de la semana: un aviso, que se paga como horas extra solo con guardia_overtime."""
     unapproved_overtime_minutes: int
     """Minutos de más que nadie autorizó: quedan en el registro y no cuentan para la nómina."""
     rejected_overtime_minutes: int
     """Minutos de más que la empresa rechazó: quedan en el registro, no cuentan para la nómina y ya no están por autorizar."""
     rest_days_worked: int
-    """Días de descanso en que trabajó."""
+    """Días de descanso en que trabajó, uno por semana como máximo (LFT art. 69): salario doble cada uno (art. 73)."""
     holidays_worked: int
-    """Días festivos en que trabajó."""
+    """Días festivos en que trabajó: salario doble cada uno (art. 75). Un festivo que cae en su descanso cuenta aquí, una vez."""
+    sundays_worked: int
+    """Domingos en que trabajó: su prima dominical (LFT art. 71)."""
     weeks_confirmed: int
     """Semanas que el empleado confirmó en su enlace."""
     weeks_disputed: list[AttendanceReportEmployeesItemWeeksDisputedItem]
@@ -2978,6 +3039,8 @@ AttendanceReport = TypedDict(
         "ordinary_week_hours": "int",
         "weekly_hours": "int | None",
         "daily_jornada": "Literal[\"agreed\", \"law\"]",
+        "lates_per_absence": "int | None",
+        "lates_scope": "Literal[\"period\", \"month\"]",
         "employees": "list[AttendanceReportEmployeesItem]",
     },
 )
@@ -3026,6 +3089,8 @@ class AttendanceShift(TypedDict):
     """Minutos de descanso dentro del turno."""
     break_paid: bool
     """true: el descanso cuenta como jornada (LFT art. 64)."""
+    long_shift: bool
+    """true: guardia de más de 12 horas (24×24, 24×48), pactada como jornada continua (LFT art. 59): sus horas son la jornada del día y lo que pase son horas extra."""
     minutes: int
     """Minutos de jornada del turno."""
     jornada: Literal["diurna", "nocturna", "mixta"]
@@ -3179,6 +3244,74 @@ class AttendanceSettings(TypedDict):
     """Desde cuándo un día da horas extra."""
     offline_hours: int
     """Horas que se acepta una marca sin conexión."""
+    methods: list[Literal["kiosk_qr", "printed_qr", "kiosk_pin", "remote"]]
+    """Cómo se checa en la empresa: kiosk_qr, printed_qr, kiosk_pin, remote."""
+    location_policy: Literal["off", "flag", "block"]
+    """La ubicación al marcar por teléfono: off, flag (con nota si está lejos) o block (se rechaza fuera del radio)."""
+    photo_policy: Literal["off", "optional", "required"]
+    """Foto al checar: off, optional o required."""
+    photo_days: int
+    """Días que se guarda cada foto (7 a 365)."""
+    photo_privacy_accepted_at: str | None
+    """Cuándo se aceptó el aviso de privacidad de las fotos, o null si aún no."""
+    approved_kiosks_only: bool
+    """true si el NIP, las marcas sin conexión y los códigos por adelantado solo funcionan en checadores aprobados."""
+    brand_logo: bool
+    """true si el checador muestra el logo de la empresa."""
+    brand_color: Literal["teal", "blue", "violet", "amber", "rose", "slate"] | None
+    """El color del checador, o null: el de Fiscalisto."""
+    welcome_message: str | None
+    """El mensaje de bienvenida del checador, o null."""
+    overtime_tolerance_minutes: int | None
+    """Tolerancia de horas extra: minutos después de la salida antes de contarlas; null: la de retardo."""
+    early_leave_tolerance_minutes: int | None
+    """Tolerancia de salida anticipada: minutos antes de la salida que no cuentan; null: la de retardo."""
+    round_minutes: int
+    """Redondeo de marcas: 0 (como se marcó), 5, 10 o 15 minutos."""
+    round_mode: Literal["nearest", "company", "employee"]
+    """Hacia dónde se redondea: nearest (al más cercano), company (a favor de la empresa: entrada hacia arriba, salida hacia abajo) o employee (a favor del empleado). Los retardos y las salidas anticipadas se miden con la marca como se hizo; el redondeo solo mueve el tiempo trabajado. Aviso: a favor de la empresa puede quitarle al trabajador tiempo que sí trabajó; consúltelo con su abogado laboral."""
+    early_arrival_overtime: bool
+    """true: llegar antes de la entrada cuenta como horas extra; false: el día cuenta desde la hora de entrada."""
+    overtime_block_minutes: int
+    """Bloque mínimo de horas extra: 0 (cada minuto), 15, 30 o 60."""
+    lates_per_absence: int | None
+    """Retardos que suman una falta (2 a 10), o null: apagado."""
+    lates_scope: Literal["period", "month"]
+    """Dónde se cuentan esos retardos: period (el periodo de pago) o month (el mes)."""
+    pair_hours: int
+    """Horas para emparejar: cuánto espera una entrada a su salida (12 a 26; 26 para guardias de 24 horas)."""
+    guardia_overtime: bool
+    """Pagar como horas extra lo que pase de la semana legal en guardias (24×24, 24×48). false: solo un aviso (guardia_excess_minutes); true: horas extra dobles y triples."""
+    correction_requests: bool
+    """true: los empleados pueden pedir correcciones desde su enlace."""
+    correction_days: int
+    """Hasta cuántos días atrás pueden pedirlas (1 a 31)."""
+
+
+class AttendanceSiteRules(TypedDict):
+    """Las reglas que aplican ahí: las suyas, si no las de la empresa."""
+    methods: list[Literal["kiosk_qr", "printed_qr", "kiosk_pin", "remote"]]
+    """Las formas de checar que aplican."""
+    location_policy: Literal["off", "flag", "block"]
+    """La regla de ubicación que aplica."""
+    photo_policy: Literal["off", "optional", "required"]
+    """La foto al checar que aplica."""
+    offline_hours: int
+    """Horas que se acepta una marca sin conexión."""
+
+
+class AttendanceSiteCalculationRules(TypedDict):
+    """Las tolerancias y el redondeo que aplican ahí: los suyos, si no los de la empresa."""
+    tolerance_minutes: int
+    """Tolerancia de retardo, en minutos."""
+    overtime_tolerance_minutes: int
+    """Tolerancia de horas extra: minutos después de la salida antes de contarlas."""
+    early_leave_tolerance_minutes: int
+    """Tolerancia de salida anticipada: minutos antes de la salida que no cuentan."""
+    round_minutes: int
+    """Redondeo de marcas: 0, 5, 10 o 15 minutos."""
+    round_mode: Literal["nearest", "company", "employee"]
+    """Hacia dónde se redondea: nearest (al más cercano), company (a favor de la empresa: entrada hacia arriba, salida hacia abajo) o employee (a favor del empleado)."""
 
 
 class AttendanceSite(TypedDict):
@@ -3202,9 +3335,31 @@ class AttendanceSite(TypedDict):
     radius_m: int
     """Hasta cuántos metros se puede marcar."""
     ask_location: bool
-    """true si pide la ubicación al marcar por teléfono."""
+    """true si pide la ubicación al marcar por teléfono (rules.location_policy no es off)."""
     kiosk_pin: bool
-    """true si su checador pide el PIN de cada persona."""
+    """true si su checador acepta número y NIP (rules.methods tiene kiosk_pin)."""
+    methods: list[Literal["kiosk_qr", "printed_qr", "kiosk_pin", "remote"]] | None
+    """Sus propias formas de checar, o null: las de la empresa."""
+    location_policy: Literal["off", "flag", "block"] | None
+    """Su propia regla de ubicación, o null: la de la empresa."""
+    photo_policy: Literal["off", "optional", "required"] | None
+    """Su propia foto al checar, o null: la de la empresa."""
+    offline_hours: int | None
+    """Sus propias horas para marcas sin conexión, o null: las de la empresa."""
+    rules: AttendanceSiteRules
+    """Las reglas que aplican ahí: las suyas, si no las de la empresa."""
+    tolerance_minutes: int | None
+    """Su propia tolerancia de retardo, o null: la de la empresa."""
+    overtime_tolerance_minutes: int | None
+    """Su propia tolerancia de horas extra, o null: la de la empresa."""
+    early_leave_tolerance_minutes: int | None
+    """Su propia tolerancia de salida anticipada, o null: la de la empresa."""
+    round_minutes: int | None
+    """Su propio redondeo de marcas (0, 5, 10 o 15), o null: el de la empresa."""
+    round_mode: Literal["nearest", "company", "employee"] | None
+    """Su propia dirección del redondeo, o null: la de la empresa."""
+    calculation_rules: AttendanceSiteCalculationRules
+    """Las tolerancias y el redondeo que aplican ahí: los suyos, si no los de la empresa."""
     kiosk_url: str | None
     """El enlace de su checador (tableta), o null si no tiene."""
     archived: bool
@@ -3231,6 +3386,20 @@ class AttendancePersonScheduleItem(TypedDict):
     """true si el descanso cuenta como jornada."""
 
 
+class AttendancePersonRules(TypedDict):
+    """Las reglas que le aplican en su lugar."""
+    methods: list[Literal["kiosk_qr", "printed_qr", "kiosk_pin", "remote"]]
+    """Las formas de checar que aplican."""
+    location_policy: Literal["off", "flag", "block"]
+    """La regla de ubicación que aplica."""
+    photo_policy: Literal["off", "optional", "required"]
+    """La foto al checar que aplica."""
+    offline_hours: int
+    """Horas que se acepta una marca sin conexión."""
+    remote: bool
+    """true si puede marcar fuera de su lugar (su lugar lo permite y él también)."""
+
+
 class AttendancePerson(TypedDict):
     """Cómo marca asistencia un empleado: su lugar, su horario y su rol de turnos."""
     object: Literal["attendance_person"]
@@ -3251,8 +3420,158 @@ class AttendancePerson(TypedDict):
     """El día en que cae el primer día del rol, o null."""
     remote_allowed: bool
     """true si puede marcar fuera de su lugar (home office)."""
+    methods: list[Literal["kiosk_qr", "printed_qr", "kiosk_pin"]] | None
+    """Sus propias formas de checar, o null: las de su lugar."""
+    photo_policy: Literal["off", "optional", "required"] | None
+    """Su propia foto al checar, o null: la de su lugar."""
+    rules: AttendancePersonRules
+    """Las reglas que le aplican en su lugar."""
     has_link: bool
     """true si ya tiene su enlace para marcar."""
+
+
+class AttendanceKiosk(TypedDict):
+    """Una tableta que pidió ser el checador de un lugar (Reloj checador › Checadores): espera con un código hasta que se aprueba, y se puede dar de baja."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["attendance_kiosk"]
+    """Siempre attendance_kiosk."""
+    site: str
+    """Su lugar (ast_…)."""
+    place: str | None
+    """El nombre de su lugar."""
+    name: str | None
+    """Su nombre, o null si aún espera aprobación."""
+    status: Literal["pending", "approved", "revoked"]
+    """pending (espera aprobación con code), approved (funciona) o revoked (dado de baja)."""
+    code: str | None
+    """Los seis números que muestra mientras espera (duran 30 minutos), o null."""
+    user_agent: str | None
+    """El navegador de la tableta, o null."""
+    requested_at: str
+    """Cuándo pidió ser checador."""
+    approved_at: str | None
+    """Cuándo se aprobó, o null."""
+    approved_by: str | None
+    """Quién lo aprobó, o null."""
+    revoked_at: str | None
+    """Cuándo se dio de baja, o null."""
+    last_seen_at: str | None
+    """La última vez que se usó, o null."""
+
+
+class AttendanceRefusal(TypedDict):
+    """Una marca que el Reloj checador rechazó por sus reglas (Reloj checador › Marcas rechazadas): no cuenta, queda para revisar."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["attendance_refusal"]
+    """Siempre attendance_refusal."""
+    employee: str | None
+    """Quién quiso marcar (emp_…), o null si no se supo."""
+    name: str | None
+    """Su nombre, o null."""
+    at: str
+    """Cuándo quiso marcar (UTC)."""
+    date: str
+    """El día, AAAA-MM-DD en la hora del lugar."""
+    time: str
+    """La hora en el lugar, HH:MM."""
+    site: str | None
+    """El lugar (ast_…), o null."""
+    place: str | None
+    """El nombre del lugar, o null."""
+    kiosk: str | None
+    """El checador aprobado (akc_…), o null."""
+    method: Literal["kiosk_qr", "kiosk_pin", "printed_qr", "remote", "manual", "api"]
+    """Cómo quiso marcar."""
+    reason: Literal["method", "far", "no_location", "photo", "kiosk"]
+    """Por qué se rechazó: method (esa forma de checar no está permitida), far (fuera del radio), no_location (sin ubicación), photo (sin foto) o kiosk (checador no aprobado)."""
+    message: str
+    """Lo que vio la persona."""
+    distance_m: float | None
+    """A cuántos metros del lugar estaba, o null."""
+    accuracy_m: float | None
+    """La precisión de su ubicación en metros, o null."""
+
+
+class AttendanceChange(TypedDict):
+    """Una entrada del historial de cambios de Asistencia: quién cambió qué, cuándo y por qué. Nadie la puede cambiar ni borrar."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["attendance_change"]
+    """Siempre attendance_change."""
+    at: str
+    """Cuándo se hizo el cambio (UTC)."""
+    employee: str | None
+    """El empleado al que toca (emp_…), o null si es una regla de la empresa."""
+    name: str | None
+    """Su nombre, o null."""
+    date: str | None
+    """El día que toca, AAAA-MM-DD, o null."""
+    kind: Literal["marks", "days", "overtime", "requests", "weeks", "rules", "kiosks"]
+    """El tipo de cambio: marks, days (notas de día), overtime, requests (correcciones pedidas), weeks (semanas confirmadas), rules o kiosks."""
+    entity: Literal["mark", "day", "overtime", "settings", "site", "person", "kiosk", "week", "request", "shift"]
+    """Qué cambió."""
+    action: str
+    """Qué se hizo (add, void, restore, set, clear, approve, reject, update…)."""
+    text: str
+    """El cambio en una frase, como en la app."""
+    before: dict[str, Any] | None
+    """Cómo estaba, o null."""
+    after: dict[str, Any] | None
+    """Cómo quedó, o null."""
+    reason: str | None
+    """Por qué, o null."""
+    by: str | None
+    """Quién lo hizo (su nombre, o API), o null."""
+    source: Literal["app", "api", "employee", "system"]
+    """Desde dónde: app, api, employee (desde su enlace) o system (automático)."""
+
+
+class AttendanceRequest(TypedDict):
+    """Una corrección que un empleado pidió desde su enlace (Asistencia › Registro › Correcciones pedidas): espera a que se apruebe o se rechace."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["attendance_request"]
+    """Siempre attendance_request."""
+    employee: str
+    """Quién la pidió (emp_…)."""
+    name: str | None
+    """Su nombre, o null."""
+    date: str
+    """El día de la marca, AAAA-MM-DD."""
+    kind: Literal["in", "out"]
+    """in: entrada; out: salida."""
+    at: str
+    """La hora pedida (UTC)."""
+    time: str
+    """La hora pedida en el lugar, HH:MM."""
+    type: Literal["forgot", "wrong", "elsewhere"]
+    """forgot (olvidó marcar), wrong (marcó mal: cambia mark) o elsewhere (trabajó en otro lugar)."""
+    mark: str | None
+    """La marca que está mal (atm_…), con type wrong."""
+    reason: str
+    """Por qué la pide, en sus palabras."""
+    status: Literal["pending", "approved", "rejected"]
+    """pending (espera respuesta), approved o rejected."""
+    created_at: str
+    """Cuándo la pidió."""
+    resolved_at: str | None
+    """Cuándo se resolvió, o null."""
+    resolved_by: str | None
+    """Quién la resolvió, o null."""
+    comment: str | None
+    """El comentario al resolverla (el empleado lo ve), o null."""
+    result_mark: str | None
+    """La marca que se hizo al aprobarla (atm_…), o null."""
 
 
 class StockTransferLinesItem(TypedDict):
@@ -5003,6 +5322,8 @@ class ExtraordinaryPayrollReceiptPreview(TypedDict):
     """Lo calculó Fiscalisto, como nómina extraordinaria."""
     confirmation_token: str
     """Mándelo en POST /v1/payroll_receipts/extraordinary para timbrar exactamente este recibo: si al timbrar se calcula otro, contesta 409 payroll_calculation_changed sin timbrar."""
+    simulation: bool
+    """true si se calculó con un end_date supuesto (simulación): el empleado no se dio de baja y este cálculo no se puede timbrar."""
     employee: str
     """El empleado (emp_…)."""
     kind: Literal["aguinaldo", "ptu", "finiquito"]
@@ -19584,6 +19905,50 @@ class AttendanceSiteList(TypedDict):
     """La ruta de esta lista."""
 
 
+class AttendanceKioskList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[AttendanceKiosk]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class AttendanceRefusalList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[AttendanceRefusal]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class AttendanceChangeList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[AttendanceChange]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class AttendanceRequestList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[AttendanceRequest]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
 class ExpensePersonList(TypedDict):
     object: Literal["list"]
     """Qué tipo de objeto es («invoice», «customer»…)."""
@@ -24960,6 +25325,8 @@ class PreviewExtraordinaryPayrollReceiptParams(TypedDict):
     """true para mandar el PDF y el XML por correo al timbrar, con el diseño de Fiscalisto. Por omisión no se envía. A un cliente con «Enviar al timbrar: Nunca» no se le envía aunque sea true: warnings lo dice y POST /v1/invoices/{id}/send sí se la manda."""
     metadata: NotRequired[dict[str, str]]
     """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
+    end_date: NotRequired[str]
+    """finiquito: un último día trabajado supuesto, para simular el finiquito o la liquidación sin dar de baja al empleado: no cambia su end_date, no deja movimiento de baja en el IMSS ni timbra (simulation: true). Con exit_reason compare renuncia y despido. payment_date puede ser ese mismo día; el confirmation_token de una simulación no sirve para timbrar: registre la baja (POST /v1/employees/{id} con end_date y exit_reason) y calcúlelo de nuevo. Solo días del año cuyas tablas ya se cargaron."""
 
 
 class CreatePayrollBatchParamsPeriod(TypedDict):
@@ -27723,6 +28090,8 @@ class CreateAttendanceShiftParams(TypedDict):
     """El descanso cuenta como jornada: el trabajador no puede salir del lugar (LFT art. 64)."""
     color: NotRequired[Literal["teal", "blue", "violet", "amber", "rose", "slate"]]
     """Su color en el calendario. Por omisión teal."""
+    long_shift: NotRequired[bool]
+    """true: guardia de más de 12 horas (24×24, 24×48), de un tramo y hasta 24 horas (08:00 a 08:00), pactada como jornada continua (LFT art. 59). Sus horas son la jornada del día; lo que pase son horas extra. Por omisión false."""
 
 
 class UpdateAttendanceShiftParamsSegmentsItem(TypedDict):
@@ -27743,6 +28112,8 @@ class UpdateAttendanceShiftParams(TypedDict):
     """El descanso cuenta como jornada: el trabajador no puede salir del lugar (LFT art. 64)."""
     color: NotRequired[Literal["teal", "blue", "violet", "amber", "rose", "slate"]]
     """Su color en el calendario. Por omisión teal."""
+    long_shift: NotRequired[bool]
+    """true: guardia de más de 12 horas (24×24, 24×48), de un tramo y hasta 24 horas (08:00 a 08:00), pactada como jornada continua (LFT art. 59). Sus horas son la jornada del día; lo que pase son horas extra. Por omisión false."""
     archived: NotRequired[bool]
     """true lo archiva: ya no se puede poner en días ni roles nuevos; los días que ya lo tienen lo conservan."""
 
@@ -27820,6 +28191,48 @@ class UpdateAttendanceSettingsParams(TypedDict):
     """agreed: la del horario de cada quien; law: a lo más la de la ley según el turno (8 h diurna, 7 h nocturna, 7 h 30 min mixta)."""
     offline_hours: NotRequired[int]
     """Horas que se acepta una marca guardada sin conexión en el teléfono (0: ninguna)."""
+    methods: NotRequired[list[Literal["kiosk_qr", "printed_qr", "kiosk_pin", "remote"]]]
+    """Cómo se checa: kiosk_qr (el código del checador), printed_qr (el QR impreso), kiosk_pin (número y NIP en el checador), remote (desde su celular fuera del lugar, si la persona puede marcar fuera). Al menos una. Un lugar o una persona pueden tener las suyas."""
+    location_policy: NotRequired[Literal["off", "flag", "block"]]
+    """La ubicación al marcar por teléfono: off (no se pide), flag (se pide y la marca queda con nota si está lejos) o block (se rechaza fuera del radio del lugar)."""
+    photo_policy: NotRequired[Literal["off", "optional", "required"]]
+    """Foto al checar: off, optional (se pide, puede omitirse y la marca queda con nota) o required (sin foto se rechaza). Para pedirla, antes photo_privacy_ack: true."""
+    photo_days: NotRequired[int]
+    """Días que se guarda cada foto antes de borrarse (7 a 365). Por omisión 90."""
+    photo_privacy_ack: NotRequired[bool]
+    """true acepta el aviso de privacidad de las fotos (la foto de la cara es un dato personal, LFPDPPP): se necesita una vez antes de que photo_policy sea optional o required. Queda la fecha en photo_privacy_accepted_at."""
+    approved_kiosks_only: NotRequired[bool]
+    """true: el NIP, las marcas sin conexión y los códigos por adelantado solo funcionan en tabletas aprobadas como checador."""
+    brand_logo: NotRequired[bool]
+    """true: el checador y el enlace de cada persona muestran el logo de la empresa."""
+    brand_color: NotRequired[Literal["teal", "blue", "violet", "amber", "rose", "slate"] | None]
+    """El color del checador y del enlace: teal, blue, violet, amber, rose o slate; null el de Fiscalisto."""
+    welcome_message: NotRequired[str | None]
+    """Un mensaje de bienvenida en el checador (hasta 140 caracteres), o null."""
+    overtime_tolerance_minutes: NotRequired[int | None]
+    """Tolerancia de horas extra: minutos después de la salida antes de contar horas extra (0 a 60); null: la misma que tolerance_minutes."""
+    early_leave_tolerance_minutes: NotRequired[int | None]
+    """Tolerancia de salida anticipada: minutos antes de la salida que no cuentan como salida anticipada (0 a 60); null: la misma que tolerance_minutes."""
+    round_minutes: NotRequired[int]
+    """Redondeo de marcas: 0 (como se marcó), 5, 10 o 15 minutos. La marca no cambia; cuenta redondeada."""
+    round_mode: NotRequired[Literal["nearest", "company", "employee"]]
+    """Hacia dónde se redondea: nearest (al más cercano), company (a favor de la empresa: entrada hacia arriba, salida hacia abajo) o employee (a favor del empleado: entrada hacia abajo, salida hacia arriba). Los retardos y las salidas anticipadas se miden con la marca como se hizo; el redondeo solo mueve el tiempo trabajado. Aviso: redondear a favor de la empresa puede quitarle al trabajador tiempo que sí trabajó; consúltelo con su abogado laboral."""
+    early_arrival_overtime: NotRequired[bool]
+    """true (por omisión): llegar antes de la entrada cuenta como horas extra; false: el día cuenta desde la hora de entrada."""
+    overtime_block_minutes: NotRequired[int]
+    """Bloque mínimo de horas extra: 0 (cada minuto), 15, 30 o 60. Las horas extra cuentan solo en bloques completos."""
+    lates_per_absence: NotRequired[int | None]
+    """Retardos que suman una falta (2 a 10), o null para apagarlo. La LFT no lo prevé por sí sola: debe estar en el reglamento interior de trabajo (art. 423)."""
+    lates_scope: NotRequired[Literal["period", "month"]]
+    """Dónde se cuentan esos retardos: period (el periodo de pago) o month (el mes de calendario)."""
+    pair_hours: NotRequired[int]
+    """Horas para emparejar: cuánto espera una entrada a su salida (12 a 26; por omisión 16). Ponga 26 para guardias de 24 horas."""
+    guardia_overtime: NotRequired[bool]
+    """Pagar como horas extra lo que pase de la semana legal en guardias (24×24, 24×48). false (por omisión): las horas de guardia cuentan en la semana y lo que pase de la jornada semanal sale como aviso (guardia_excess_minutes), sin pagarse como horas extra; true: se pagan como horas extra (dobles y luego triples, con los mismos topes). La ley no lo resuelve: consúltelo con su abogado laboral."""
+    correction_requests: NotRequired[bool]
+    """true: cada empleado puede pedir desde su enlace una corrección (una marca que olvidó o que hizo mal), con su motivo; se aprueba o se rechaza con /v1/attendance/requests. Por omisión true en empresas nuevas (al agregar su primer lugar) y false en las que ya usaban Asistencia."""
+    correction_days: NotRequired[int]
+    """Hasta cuántos días atrás puede pedirla (1 a 31). Por omisión 7."""
 
 
 class ListAttendanceSitesParams(TypedDict):
@@ -27844,9 +28257,27 @@ class CreateAttendanceSiteParams(TypedDict):
     radius_m: NotRequired[int]
     """Hasta cuántos metros de ahí se puede marcar (30 a 5,000). Por omisión 150."""
     ask_location: NotRequired[bool]
-    """true (por omisión): pide la ubicación al marcar por teléfono."""
+    """false: no pide la ubicación al marcar por teléfono (location_policy off en este lugar); true la vuelve a pedir. Mejor use location_policy."""
     kiosk_pin: NotRequired[bool]
-    """true (por omisión): el checador del lugar pide el PIN de cada persona."""
+    """false quita el NIP de las formas de checar de este lugar; true lo agrega. Mejor use methods."""
+    methods: NotRequired[list[Literal["kiosk_qr", "printed_qr", "kiosk_pin", "remote"]] | None]
+    """Sus propias formas de checar (kiosk_qr, printed_qr, kiosk_pin, remote); null: las de la empresa."""
+    location_policy: NotRequired[Literal["off", "flag", "block"] | None]
+    """Su propia regla de ubicación (off, flag, block); null: la de la empresa."""
+    photo_policy: NotRequired[Literal["off", "optional", "required"] | None]
+    """Su propia foto al checar (off, optional, required); null: la de la empresa. Pedir foto necesita el aviso de privacidad aceptado."""
+    offline_hours: NotRequired[int | None]
+    """Sus propias horas para aceptar una marca sin conexión (0 a 168); null: las de la empresa."""
+    tolerance_minutes: NotRequired[int | None]
+    """Su propia tolerancia de retardo (0 a 60); null: la de la empresa."""
+    overtime_tolerance_minutes: NotRequired[int | None]
+    """Su propia tolerancia de horas extra (0 a 60); null: la de la empresa."""
+    early_leave_tolerance_minutes: NotRequired[int | None]
+    """Su propia tolerancia de salida anticipada (0 a 60); null: la de la empresa."""
+    round_minutes: NotRequired[int | None]
+    """Su propio redondeo de marcas (0, 5, 10 o 15); null: el de la empresa."""
+    round_mode: NotRequired[Literal["nearest", "company", "employee"] | None]
+    """Su propia dirección del redondeo (nearest, company, employee); null: la de la empresa. Aviso: redondear a favor de la empresa (company) puede quitarle al trabajador tiempo que sí trabajó; consúltelo con su abogado laboral."""
 
 
 class UpdateAttendanceSiteParams(TypedDict):
@@ -27863,9 +28294,27 @@ class UpdateAttendanceSiteParams(TypedDict):
     radius_m: NotRequired[int]
     """Hasta cuántos metros de ahí se puede marcar (30 a 5,000). Por omisión 150."""
     ask_location: NotRequired[bool]
-    """true (por omisión): pide la ubicación al marcar por teléfono."""
+    """false: no pide la ubicación al marcar por teléfono (location_policy off en este lugar); true la vuelve a pedir. Mejor use location_policy."""
     kiosk_pin: NotRequired[bool]
-    """true (por omisión): el checador del lugar pide el PIN de cada persona."""
+    """false quita el NIP de las formas de checar de este lugar; true lo agrega. Mejor use methods."""
+    methods: NotRequired[list[Literal["kiosk_qr", "printed_qr", "kiosk_pin", "remote"]] | None]
+    """Sus propias formas de checar (kiosk_qr, printed_qr, kiosk_pin, remote); null: las de la empresa."""
+    location_policy: NotRequired[Literal["off", "flag", "block"] | None]
+    """Su propia regla de ubicación (off, flag, block); null: la de la empresa."""
+    photo_policy: NotRequired[Literal["off", "optional", "required"] | None]
+    """Su propia foto al checar (off, optional, required); null: la de la empresa. Pedir foto necesita el aviso de privacidad aceptado."""
+    offline_hours: NotRequired[int | None]
+    """Sus propias horas para aceptar una marca sin conexión (0 a 168); null: las de la empresa."""
+    tolerance_minutes: NotRequired[int | None]
+    """Su propia tolerancia de retardo (0 a 60); null: la de la empresa."""
+    overtime_tolerance_minutes: NotRequired[int | None]
+    """Su propia tolerancia de horas extra (0 a 60); null: la de la empresa."""
+    early_leave_tolerance_minutes: NotRequired[int | None]
+    """Su propia tolerancia de salida anticipada (0 a 60); null: la de la empresa."""
+    round_minutes: NotRequired[int | None]
+    """Su propio redondeo de marcas (0, 5, 10 o 15); null: el de la empresa."""
+    round_mode: NotRequired[Literal["nearest", "company", "employee"] | None]
+    """Su propia dirección del redondeo (nearest, company, employee); null: la de la empresa. Aviso: redondear a favor de la empresa (company) puede quitarle al trabajador tiempo que sí trabajó; consúltelo con su abogado laboral."""
     archived: NotRequired[bool]
     """true lo archiva (su checador deja de funcionar); false lo regresa."""
 
@@ -27906,6 +28355,86 @@ class UpdateAttendancePersonParams(TypedDict):
     """Su rol de turnos (reemplaza su semana), o null para quitarlo."""
     remote_allowed: NotRequired[bool]
     """true: puede marcar fuera de su lugar (home office), con su ubicación."""
+    methods: NotRequired[list[Literal["kiosk_qr", "printed_qr", "kiosk_pin"]] | None]
+    """Sus propias formas de checar (kiosk_qr, printed_qr, kiosk_pin); null: las de su lugar. Marcar fuera sigue a remote_allowed."""
+    photo_policy: NotRequired[Literal["off", "optional", "required"] | None]
+    """Su propia foto al checar (off, optional, required); null: la de su lugar. Pedir foto necesita el aviso de privacidad aceptado."""
+
+
+class ListAttendanceKiosksParams(TypedDict):
+    """Los parámetros de GET /v1/attendance/kiosks."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+
+
+class ApproveAttendanceKioskParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    code: str
+    """Los seis números que muestra la tableta al abrir el checador del lugar (duran 30 minutos)."""
+    name: NotRequired[str]
+    """Su nombre: «Tableta de la entrada». Por omisión «Checador N de <lugar>»."""
+
+
+class UpdateAttendanceKioskParams(TypedDict):
+    name: NotRequired[str]
+    """Su nombre."""
+    revoked: NotRequired[Literal[True]]
+    """true lo da de baja (o rechaza uno que espera): deja de funcionar al momento y hay que aprobarlo de nuevo."""
+
+
+# Los parámetros de GET /v1/attendance/refusals.
+ListAttendanceRefusalsParams = TypedDict(
+    "ListAttendanceRefusalsParams",
+    {
+        "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
+        "issuer": "NotRequired[str]",
+        "from": "NotRequired[str]",
+        "employee": "NotRequired[str]",
+    },
+)
+
+
+# Los parámetros de GET /v1/attendance/audit.
+ListAttendanceAuditParams = TypedDict(
+    "ListAttendanceAuditParams",
+    {
+        "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
+        "issuer": "NotRequired[str]",
+        "employee": "NotRequired[str]",
+        "kind": "NotRequired[str]",
+        "from": "NotRequired[str]",
+        "to": "NotRequired[str]",
+        "day_from": "NotRequired[str]",
+        "day_to": "NotRequired[str]",
+    },
+)
+
+
+# Los parámetros de GET /v1/attendance/requests.
+ListAttendanceRequestsParams = TypedDict(
+    "ListAttendanceRequestsParams",
+    {
+        "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
+        "issuer": "NotRequired[str]",
+        "status": "NotRequired[str]",
+        "employee": "NotRequired[str]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class ResolveAttendanceRequestParams(TypedDict):
+    status: Literal["approved", "rejected"]
+    """approved: se hace la marca pedida (o se cambia la que estaba mal), con el motivo del empleado; rejected: no se hace, y el empleado ve comment en su enlace."""
+    comment: NotRequired[str]
+    """Por qué (obligatorio al rechazar; el empleado lo ve)."""
 
 
 class GetAttendanceCalendarParams(TypedDict):
