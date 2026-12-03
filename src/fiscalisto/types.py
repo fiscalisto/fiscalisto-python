@@ -15627,7 +15627,7 @@ class TaxDeadlinesDeadlinesItem(TypedDict):
     title: str
     """Qué es, en palabras."""
     due_on: str
-    """Su fecha límite."""
+    """Su fecha límite. Un pago que cae en viernes o día inhábil pasa al siguiente día hábil (CFF 12)."""
     due_extended_on: str | None
     """Con la prórroga por el sexto dígito del RFC, o null."""
     business_days_left: int
@@ -25560,7 +25560,7 @@ class ReportImssMovementsParams(TypedDict):
     issuer: NotRequired[str]
     """Emisor (iss_…). Si la llave tiene un solo emisor o la cuenta tiene uno solo, puede omitirse."""
     movements: NotRequired[list[str]]
-    """Los movimientos (imv_…) que el IMSS ya recibió, hasta 1,000."""
+    """Los movimientos (imv_…) que el IMSS ya recibió, hasta 1,000. Mande movements, rejected o ambos."""
     reported: NotRequired[bool]
     """true (por omisión): marcarlos como presentados; false: devolverlos a pendientes (si los marcó por error)."""
     rejected: NotRequired[list[ReportImssMovementsParamsRejectedItem]]
@@ -33085,7 +33085,7 @@ class GetIepsCustomersFileParams(TypedDict):
 
 class CreateStoreConnectionParamsSettings(TypedDict):
     """Cómo se vuelve ticket cada pedido."""
-    product_key: NotRequired[str]
+    product_key: str
     """c_ClaveProdServ de lo que vende (8 dígitos)."""
     unit_key: NotRequired[str]
     """c_ClaveUnidad. Por omisión, la de la clave del producto."""
@@ -33132,7 +33132,7 @@ class CreateStoreConnectionParams(TypedDict):
     """WooCommerce: la Clave secreta de cliente (cs_…) de esa llave. Se guarda cifrada y nunca se muestra."""
     return_url: NotRequired[str]
     """Mercado Libre, Tiendanube y Amazon: a dónde volver después de autorizar (se agregan store_connection y status)."""
-    settings: NotRequired[CreateStoreConnectionParamsSettings]
+    settings: CreateStoreConnectionParamsSettings
     """Cómo se vuelve ticket cada pedido."""
 
 
