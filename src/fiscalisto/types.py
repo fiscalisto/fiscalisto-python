@@ -6059,6 +6059,10 @@ class PayrollTaxStatesItem(TypedDict):
     """La opción de tasa elegida, en los estados que la tienen."""
     options: list[PayrollTaxStatesItemOptionsItem] | None
     """Las opciones de tasa del estado (tamaño de la empresa), o null."""
+    option_note: str | None
+    """Las condiciones o reglas de las opciones de tasa del estado, o null."""
+    rate_note: str | None
+    """Por qué la tasa aplicada difiere de la opción elegida (tope de trabajadores, nómina o año), o null."""
     law: str | None
     """El artículo que lo cobra."""
 
@@ -6084,6 +6088,8 @@ class PayrollTax(TypedDict):
     """El emisor (iss_…)."""
     month: str
     """El mes: 2026-11."""
+    employees: int
+    """Los empleados distintos pagados en el mes en todos los estados; es el número que mide el tamaño de la empresa."""
     total: float
     """Lo que paga en todos los estados."""
     states: list[PayrollTaxStatesItem]
@@ -8602,7 +8608,7 @@ class SatInvoicePaidOtherwise(TypedDict):
     money_source: Literal["petty_cash", "reimbursement", "bank", "other"] | None
     """De dónde salió el dinero: petty_cash (caja chica), reimbursement (una persona, que después se le reembolsó), bank u other."""
     by_rule: bool
-    """true cuando la marcó una regla de Ajustes › Pagos sin complemento."""
+    """true cuando la marcó una regla de Ajustes › Pagos de facturas recibidas."""
 
 
 class SatInvoiceTagsItem(TypedDict):
@@ -8663,7 +8669,7 @@ class SatInvoice(TypedDict):
     paid_otherwise: SatInvoicePaidOtherwise | None
     """Solo recibidas, marcadas con mark_paid, en la app o por una regla: without_complement true en una PPD pagada sin complemento de pago (el SAT la sigue viendo sin pagar); false en una PUE, donde solo se anotó de dónde salió el dinero."""
     cash_confirmation: Literal["pending", "confirmed"] | None
-    """Solo en una PUE recibida pagada en efectivo cuando la empresa pide confirmar estos pagos (Ajustes › Pagos en efectivo): pending hasta que alguien anote de dónde salió el dinero (mark_paid con money_source), confirmed después. Null en las demás. Sus impuestos no cambian."""
+    """Solo en una PUE recibida pagada en efectivo cuando la empresa pide confirmar estos pagos (Ajustes › Pagos de facturas recibidas › Efectivo (PUE)): pending hasta que alguien anote de dónde salió el dinero (mark_paid con money_source), confirmed después. Null en las demás. Sus impuestos no cambian."""
     cash_confirmed_at: str | None
     """Cuándo alguien confirmó el pago en efectivo (cash_confirmation confirmed), en hora del centro de México. Null en las demás."""
     cost_center: str | None
@@ -15619,7 +15625,7 @@ class TaxDeadlinesDeadlinesItemSatRecord(TypedDict):
 
 class TaxDeadlinesDeadlinesItem(TypedDict):
     obligation: str
-    """mensual, diot, balanza, anual, nomina_anual…"""
+    """mensual, diot, balanza, anual, informativa, partes_relacionadas, constancias_retenciones…"""
     step: str
     """El paso que la marca en POST /v1/accounting/close_steps."""
     period: str
@@ -25285,7 +25291,7 @@ class CreateExtraordinaryPayrollReceiptParams(TypedDict):
     exit_reason: NotRequired[Literal["resignation", "dismissal", "justified_dismissal", "worker_rescission", "death"]]
     """finiquito: resignation (renuncia, común acuerdo o fin de contrato, por omisión; prima de antigüedad solo con 15 años o más), dismissal (despido sin causa: suma 3 meses de salario integrado y la prima de antigüedad), justified_dismissal (despido por una causa del art. 47 de la LFT: sin indemnización, con prima de antigüedad), worker_rescission (el trabajador rescinde por una causa del art. 51: 3 meses, 20 días por año y prima de antigüedad) o death (fallecimiento: prima de antigüedad a sus beneficiarios, sin importar los años)."""
     twenty_days_per_year: NotRequired[bool]
-    """finiquito con dismissal: incluye 20 días por año de servicio (LFT art. 50), cuando el patrón no lo reinstala."""
+    """finiquito con dismissal: incluye 20 días por año de servicio (LFT art. 50 fr. II), cuando el patrón no lo reinstala; si el tipo de contrato del empleado es por obra o tiempo determinado (02, 03), la indemnización de la fr. I (la mitad del tiempo servido si fue menos de un año; 6 meses más 20 días por año siguiente)."""
     vacation_days_taken: NotRequired[float]
     """finiquito: los días de vacaciones del año de servicio en curso que ya tomó. Por omisión, los de sus recibos timbrados (GET /v1/employees/{id}/vacations)."""
     vacation_days_owed: NotRequired[float]
@@ -25316,7 +25322,7 @@ class PreviewExtraordinaryPayrollReceiptParams(TypedDict):
     exit_reason: NotRequired[Literal["resignation", "dismissal", "justified_dismissal", "worker_rescission", "death"]]
     """finiquito: resignation (renuncia, común acuerdo o fin de contrato, por omisión; prima de antigüedad solo con 15 años o más), dismissal (despido sin causa: suma 3 meses de salario integrado y la prima de antigüedad), justified_dismissal (despido por una causa del art. 47 de la LFT: sin indemnización, con prima de antigüedad), worker_rescission (el trabajador rescinde por una causa del art. 51: 3 meses, 20 días por año y prima de antigüedad) o death (fallecimiento: prima de antigüedad a sus beneficiarios, sin importar los años)."""
     twenty_days_per_year: NotRequired[bool]
-    """finiquito con dismissal: incluye 20 días por año de servicio (LFT art. 50), cuando el patrón no lo reinstala."""
+    """finiquito con dismissal: incluye 20 días por año de servicio (LFT art. 50 fr. II), cuando el patrón no lo reinstala; si el tipo de contrato del empleado es por obra o tiempo determinado (02, 03), la indemnización de la fr. I (la mitad del tiempo servido si fue menos de un año; 6 meses más 20 días por año siguiente)."""
     vacation_days_taken: NotRequired[float]
     """finiquito: los días de vacaciones del año de servicio en curso que ya tomó. Por omisión, los de sus recibos timbrados (GET /v1/employees/{id}/vacations)."""
     vacation_days_owed: NotRequired[float]
@@ -33867,9 +33873,9 @@ class CreateSalesOrderParams(TypedDict):
     quote: NotRequired[str]
     """Hacerlo de una cotización (quo_…): toma su cliente y sus conceptos, y la cotización queda aceptada. Sin customer ni items."""
     customer: NotRequired[str | CreateSalesOrderParamsCustomer]
-    """Un cliente de su catálogo (cus_…) o uno con sus datos fiscales (como en POST /v1/invoices: se agrega a sus clientes)."""
+    """Un cliente de su catálogo (cus_…) o uno con sus datos fiscales (como en POST /v1/invoices: se agrega a sus clientes). Obligatorio salvo con quote."""
     items: NotRequired[list[CreateSalesOrderParamsItemsItem]]
-    """Los conceptos, como en POST /v1/invoices (hasta 200)."""
+    """Los conceptos, como en POST /v1/invoices (hasta 200). Obligatorios salvo con quote."""
     confirm: NotRequired[bool]
     """Confirmarlo en el mismo paso (por omisión false: queda en draft). Confirmado, aparta lo pedido en el almacén."""
     metadata: NotRequired[dict[str, str]]
