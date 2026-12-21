@@ -362,6 +362,9 @@ class ErrorCode:
     MOVEMENT_INVALID: Final = "movement_invalid"
     """El movimiento tiene datos faltantes o inválidos que el IMSS rechazaría (NSS, CURP, salario o fecha). Corríjalo antes de enviarlo."""
 
+    MOVEMENT_LATE: Final = "movement_late"
+    """El movimiento tiene más de 7 días naturales y el IDSE suele no recibirlo en línea: preséntelo en la ventanilla de su subdelegación del IMSS, o mande allow_late: true para intentarlo de todas formas. No se envió ni se cobró nada."""
+
     NUMBERING_INVALID: Final = "numbering_invalid"
     """La serie o el folio no se pueden: la serie no cumple el patrón del SAT, el folio no es mayor que el último emitido en la serie, o la serie ya es la predeterminada de otro tipo. message dice cuál."""
 
@@ -724,6 +727,7 @@ ErrorCodeValue = Literal[
     "movement_already_reported",
     "movement_already_submitted",
     "movement_invalid",
+    "movement_late",
     "numbering_invalid",
     "online_payment_invalid",
     "org_chart_invalid",

@@ -4492,7 +4492,7 @@ class IdseSubmissionsResource:
     ) -> IdseSubmissionRelease:
         """Liberar un envío al IDSE sin confirmar
 
-        Marca como no llegado al IMSS un envío en estado unconfirmed (o atascado más de 3 días sin procesarse) y devuelve sus movimientos a pendientes para poder corregirlos o enviarlos otra vez.
+        Marca como no llegado al IMSS un envío en estado unconfirmed (o atascado más de 3 días sin procesarse) y devuelve sus movimientos a pendientes para poder corregirlos o enviarlos otra vez. Un envío que ya está en failed responde 200 con released_movements 0: sus movimientos volvieron a pendientes al cerrarse.
 
         POST /v1/idse_submissions/{id}/release
         https://fiscalisto.com/docs/api/referencia/nomina/release-idse-submission
