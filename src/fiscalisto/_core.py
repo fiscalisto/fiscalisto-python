@@ -20,9 +20,9 @@ from urllib.parse import urlencode
 from urllib.request import Request as _UrllibRequest
 from urllib.request import urlopen
 
-VERSION = "0.1.244"
+VERSION = "0.1.245"
 # La versión de la API para la que se hizo este SDK: va en cada solicitud (Fiscalisto-Version).
-API_VERSION = "2026-12-23"
+API_VERSION = "2026-12-24"
 DEFAULT_BASE_URL = "https://api.fiscalisto.com"
 
 ErrorType = Literal[
