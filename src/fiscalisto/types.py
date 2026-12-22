@@ -2686,10 +2686,12 @@ class InvoiceNumberingSeriesItem(TypedDict):
     """La serie ("" es sin serie)."""
     type: Literal["income", "credit_note", "payment", "payroll"] | None
     """El tipo de CFDI para el que es; null: cualquiera."""
-    next_folio: int
-    """El folio que tomará el siguiente CFDI de la serie."""
+    random_folios: bool
+    """true: cada CFDI toma un folio al azar de 7 dígitos, que no dice cuántos emite; false: consecutivos."""
+    next_folio: int | None
+    """El folio que tomará el siguiente CFDI de la serie; null con random_folios, porque se asigna al timbrar."""
     highest_issued: int | None
-    """El folio más alto ya emitido en la serie, o null."""
+    """El folio más alto ya emitido en la serie, sin contar los tomados al azar, o null."""
 
 
 class InvoiceNumbering(TypedDict):
@@ -4552,7 +4554,7 @@ class InvoicePayment(TypedDict):
 
 class InvoiceCancellation(TypedDict):
     status: str | None
-    """`pending`: el SAT tiene la solicitud (la termina en minutos, o espera la respuesta del receptor). `accepted`: cancelada. `rejected`: el receptor la rechazó. `lapsed`: el SAT nunca la registró; puede pedirse otra vez. `scheduled`: el SAT aún no la acepta (no registra el CFDI que la sustituye, o rechazó la firma un momento) y Fiscalisto la vuelve a pedir sola. `failed`: Fiscalisto dejó de intentarlo; pídala de nuevo con POST /v1/invoices/{id}/cancel."""
+    """`pending`: el SAT tiene la solicitud (la termina en minutos, o espera la respuesta del receptor). `accepted`: cancelada. `rejected`: el receptor la rechazó. `lapsed`: el SAT nunca la registró; puede pedirse otra vez. `scheduled`: el SAT aún no la acepta (no registra el CFDI que la sustituye, o rechazó la firma un momento) y Fiscalisto la vuelve a pedir sola. `confirming`: Fiscalisto la mandó y el SAT aún no confirma que la tiene; Fiscalisto le pregunta solo, no la pida de nuevo. `failed`: Fiscalisto dejó de intentarlo; pídala de nuevo con POST /v1/invoices/{id}/cancel."""
     motive: str | None
     """Motivo de cancelación (c_MotivoCancelacion): 01 con errores con relación (lleva substitution), 02 con errores sin relación (por omisión), 03 no se llevó a cabo, 04 solo en una factura global, cuando una venta incluida se facturó a nombre del cliente."""
     substitution: str | None
@@ -4629,7 +4631,7 @@ class InvoiceDraft(TypedDict):
 
 class InvoiceSubstitutesCancellation(TypedDict):
     status: str | None
-    """`pending`: el SAT tiene la solicitud (la termina en minutos, o espera la respuesta del receptor). `accepted`: cancelada. `rejected`: el receptor la rechazó. `lapsed`: el SAT nunca la registró; puede pedirse otra vez. `scheduled`: el SAT aún no la acepta (no registra el CFDI que la sustituye, o rechazó la firma un momento) y Fiscalisto la vuelve a pedir sola. `failed`: Fiscalisto dejó de intentarlo; pídala de nuevo con POST /v1/invoices/{id}/cancel."""
+    """`pending`: el SAT tiene la solicitud (la termina en minutos, o espera la respuesta del receptor). `accepted`: cancelada. `rejected`: el receptor la rechazó. `lapsed`: el SAT nunca la registró; puede pedirse otra vez. `scheduled`: el SAT aún no la acepta (no registra el CFDI que la sustituye, o rechazó la firma un momento) y Fiscalisto la vuelve a pedir sola. `confirming`: Fiscalisto la mandó y el SAT aún no confirma que la tiene; Fiscalisto le pregunta solo, no la pida de nuevo. `failed`: Fiscalisto dejó de intentarlo; pídala de nuevo con POST /v1/invoices/{id}/cancel."""
     motive: str | None
     """Motivo de cancelación (c_MotivoCancelacion): 01 con errores con relación (lleva substitution), 02 con errores sin relación (por omisión), 03 no se llevó a cabo, 04 solo en una factura global, cuando una venta incluida se facturó a nombre del cliente."""
     substitution: str | None
@@ -4651,7 +4653,7 @@ class InvoiceSubstitutes(TypedDict):
     cancel_error: NotRequired[str]
     """Por qué no se pudo cancelar la sustituida (cancélela con POST /v1/invoices/{id}/cancel)."""
     cancellation: InvoiceSubstitutesCancellation | None
-    """La cancelación de la anterior, igual que su `cancellation` en GET /v1/invoices/{id}: `accepted` si ya quedó cancelada, `pending` si el SAT la está terminando (o espera al receptor), `scheduled` si Fiscalisto la vuelve a pedir sola, `failed` si hay que pedirla de nuevo. El webhook de la anterior dice cuando cambia."""
+    """La cancelación de la anterior, igual que su `cancellation` en GET /v1/invoices/{id}: `accepted` si ya quedó cancelada, `pending` si el SAT la está terminando (o espera al receptor), `scheduled` si Fiscalisto la vuelve a pedir sola, `confirming` si se mandó y el SAT aún no confirma que la tiene, `failed` si hay que pedirla de nuevo. El webhook de la anterior dice cuando cambia."""
 
 
 class InvoiceAdvanceApplicationApplied(TypedDict):
@@ -4801,7 +4803,7 @@ class RetentionTaxesItem(TypedDict):
 
 class RetentionCancellation(TypedDict):
     status: str
-    """pending (el SAT la tiene: la termina en minutos o espera la respuesta del cliente), accepted (cancelada), rejected (el cliente la rechazó), lapsed (venció; puede pedirla otra vez), scheduled (Fiscalisto la vuelve a pedir sola) o failed (Fiscalisto dejó de intentarlo; pídala de nuevo)."""
+    """pending (el SAT la tiene: la termina en minutos o espera la respuesta del cliente), accepted (cancelada), rejected (el cliente la rechazó), lapsed (venció; puede pedirla otra vez), scheduled (Fiscalisto la vuelve a pedir sola), confirming (se mandó y el SAT aún no confirma que la tiene) o failed (Fiscalisto dejó de intentarlo; pídala de nuevo)."""
     motive: str | None
     """Motivo de cancelación (c_MotivoCancelacion): 01 con errores con relación (lleva substitution), 02 con errores sin relación (por omisión), 03 no se llevó a cabo, 04 solo en una factura global, cuando una venta incluida se facturó a nombre del cliente."""
     canceled_at: str | None
@@ -32948,6 +32950,8 @@ class UpdateInvoiceNumberingParams(TypedDict):
     """La serie (letras y números, como la pide el SAT); "" es sin serie."""
     next_folio: NotRequired[int]
     """El siguiente folio de la serie: mayor que el último emitido en ella. Si la serie es nueva, empieza ahí."""
+    random_folios: NotRequired[bool]
+    """true: cada CFDI de la serie toma un folio al azar de 7 dígitos (4829103), que no dice cuántos emite; no se combina con next_folio. false: consecutivos, desde donde iba la serie. Omitido, no cambia."""
     type: NotRequired[Literal["income", "credit_note", "payment", "payroll"] | None]
     """El tipo de CFDI para el que es la serie (income, credit_note, payment, payroll); null: cualquiera. Omitido, no cambia."""
     default_for: NotRequired[Literal["income", "credit_note", "payment", "payroll"]]
