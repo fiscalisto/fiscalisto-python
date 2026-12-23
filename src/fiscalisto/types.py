@@ -147,6 +147,7 @@ __all__ = [
     "BacktestRuleParams",
     "Balance",
     "BalanceAutoRecharge",
+    "BalanceCfdiStorage",
     "BalanceLowEvent",
     "BalancePacksItem",
     "BalancePlanTimbres",
@@ -961,6 +962,7 @@ __all__ = [
     "InvoiceAdvanceApplicationAdditionalAdvancesItemAppliedInInvoice",
     "InvoiceAdvanceApplicationApplied",
     "InvoiceAdvanceApplicationAppliedInInvoice",
+    "InvoiceAdvanceApplicationDiscountAdjustmentsItem",
     "InvoiceBatch",
     "InvoiceBatchCompletedEvent",
     "InvoiceBatchInvoicesItem",
@@ -1095,6 +1097,7 @@ __all__ = [
     "InvoicePreviewAdvanceApplicationAdditionalAdvancesItemAppliedInInvoice",
     "InvoicePreviewAdvanceApplicationApplied",
     "InvoicePreviewAdvanceApplicationAppliedInInvoice",
+    "InvoicePreviewAdvanceApplicationDiscountAdjustmentsItem",
     "InvoicePreviewCustomer",
     "InvoicePreviewTaxes",
     "InvoicePreviewWarningsItem",
@@ -1112,6 +1115,8 @@ __all__ = [
     "InvoiceUploadFilesItemError",
     "IssueTrainingCertificatesParams",
     "Issuer",
+    "IssuerBankAccounts",
+    "IssuerBankAccountsAccountsItem",
     "IssuerBranding",
     "IssuerCertificate",
     "IssuerDonationAuthorization",
@@ -1852,6 +1857,7 @@ __all__ = [
     "StockTransfer",
     "StockTransferLinesItem",
     "StockTransferList",
+    "StorageHighEvent",
     "StoreConnection",
     "StoreConnectionLastError",
     "StoreConnectionList",
@@ -2070,6 +2076,8 @@ __all__ = [
     "UpdateInvoiceParamsRelated",
     "UpdateInvoiceParamsServicioParcial",
     "UpdateInvoiceParamsServicioParcialProperty",
+    "UpdateIssuerBankAccountsParams",
+    "UpdateIssuerBankAccountsParamsAccountsItem",
     "UpdateIssuerBrandingParams",
     "UpdateIssuerParams",
     "UpdateIssuerParamsDonationAuthorization",
@@ -4066,6 +4074,25 @@ class BalancePlanTimbres(TypedDict):
     """El día en que vuelven a estar completos (AAAA-MM-DD)."""
 
 
+class BalanceCfdiStorage(TypedDict):
+    stored: int
+    """Los CFDI que guardan sus emisores de producción y cuentan para el límite: los que subió o descargó del SAT. Lo timbrado con Fiscalisto no cuenta."""
+    limit: int
+    """Cuántos puede guardar ahora: 100,000 por cada bloque, más lo que quede de los 50,000 gratis (se comparten entre las cuentas del mismo dueño)."""
+    blocks: int
+    """Los bloques de 100,000 CFDI que tiene este mes."""
+    renews_on: str | None
+    """El día en que se renuevan (AAAA-MM-DD), siempre el 1 del mes. null si no se va a renovar ninguno."""
+    renewal_blocks: int
+    """Los bloques que se van a renovar ese día."""
+    renewal_total: float
+    """Lo que se cobrará ese día, en pesos con IVA."""
+    payment_due: str | None
+    """Si no se pudo cobrar la renovación de este mes: el último día (AAAA-MM-DD) en que sus bloques siguen contando. null si está pagada."""
+    auto_grow_max_blocks: int
+    """Con el crecimiento automático encendido, hasta cuántos bloques al mes compra solo; 0 si está apagado."""
+
+
 class BalancePacksItem(TypedDict):
     type: Literal["welcome", "purchase", "referral"]
     """welcome: los timbres de bienvenida (no vencen): los 10 de cada empresa y, en las cuentas abiertas antes del 15 de noviembre de 2026, los 20 de regalo de la API, en paquetes aparte; purchase: un paquete comprado o una recarga automática; referral: los de una recomendación."""
@@ -4097,6 +4124,8 @@ class Balance(TypedDict):
     """Obsoleto: siempre true. Los RFC de la empresa (type own) timbran primero con los timbres del mes de su plan y después con `available`, los paquetes de su único saldo (comprados en Desarrolladores o en Plan y pagos). Los emisores conectados usan solo `available`. Se conserva por compatibilidad."""
     plan_timbres: BalancePlanTimbres | None
     """Los timbres del mes del plan de su empresa, que los RFC de la empresa (type own) usan antes que `available`; no se suman a `available`. null si la empresa no tiene un plan de paga con timbres al mes (Gratis o una prueba sin pagar). Con llaves de prueba trae los mismos que en producción, como `available`."""
+    cfdi_storage: BalanceCfdiStorage | None
+    """El espacio para guardar CFDI de sus emisores conectados o creados con la API. Los RFC de su propia empresa usan la bóveda de su plan. null si la cuenta no tiene límite."""
     packs: list[BalancePacksItem]
     """Los paquetes con timbres, el que vence antes primero (en ese orden se usan)."""
 
@@ -4754,6 +4783,13 @@ class InvoiceAdvanceApplicationAdditionalAdvancesItem(TypedDict):
     """Por qué no se timbró la nota de aplicación (repita con la misma Idempotency-Key)."""
 
 
+class InvoiceAdvanceApplicationDiscountAdjustmentsItem(TypedDict):
+    iva: Literal["0.16", "0.08"]
+    """La tasa de los conceptos."""
+    amount: float
+    """Cuánto más se descontó que la suma de los anticipos antes de impuestos; negativo si fue menos."""
+
+
 class InvoiceAdvanceApplication(TypedDict):
     """La aplicación del anticipo: método, nota de aplicación y su estado."""
     advance: str | None
@@ -4776,6 +4812,8 @@ class InvoiceAdvanceApplication(TypedDict):
     """egreso (la factura completa y después una nota de crédito por el anticipo, opción A) o remanente (la factura solo por lo que falta, opción B)."""
     additional_advances: NotRequired[list[InvoiceAdvanceApplicationAdditionalAdvancesItem]]
     """Los otros anticipos de la misma factura (los de additional_advances), en el orden en que se mandaron."""
+    discount_adjustments: NotRequired[list[InvoiceAdvanceApplicationDiscountAdjustmentsItem]]
+    """Solo con remanente y varios anticipos, y solo si hizo falta: los centavos que se movió el descuento de los conceptos de una tasa para que el total de la factura cuadre, a lo más uno por anticipo. El saldo de cada anticipo no cambia."""
 
 
 # Un CFDI 4.0 emitido: factura de ingreso o global, traslado, nota de crédito (E), complemento de pago (P) o recibo de nómina (N).
@@ -4800,6 +4838,7 @@ Invoice = TypedDict(
         "payment_method": "str | None",
         "payment_terms": "str | None",
         "notes": "str | None",
+        "payment_reference": "str | None",
         "currency": "str",
         "exchange_rate": "float | None",
         "items": "list[InvoiceItem]",
@@ -5759,6 +5798,13 @@ class InvoicePreviewAdvanceApplicationAdditionalAdvancesItem(TypedDict):
     """Lo que le queda al anticipo después de esta aplicación, en su moneda; 0 si ya se aplicó completo."""
 
 
+class InvoicePreviewAdvanceApplicationDiscountAdjustmentsItem(TypedDict):
+    iva: Literal["0.16", "0.08"]
+    """La tasa de los conceptos."""
+    amount: float
+    """Cuánto más se descontó que la suma de los anticipos antes de impuestos; negativo si fue menos."""
+
+
 class InvoicePreviewAdvanceApplication(TypedDict):
     """Solo en POST /v1/advances/{id}/apply/preview: cuánto se aplicaría de cada anticipo."""
     advance: str | None
@@ -5777,6 +5823,8 @@ class InvoicePreviewAdvanceApplication(TypedDict):
     """Lo que el cliente todavía debe de esta factura: con remanente, su total; con egreso, el total menos las notas de aplicación."""
     additional_advances: NotRequired[list[InvoicePreviewAdvanceApplicationAdditionalAdvancesItem]]
     """Los otros anticipos de la misma factura, en el orden en que se mandaron."""
+    discount_adjustments: NotRequired[list[InvoicePreviewAdvanceApplicationDiscountAdjustmentsItem]]
+    """Solo con remanente y varios anticipos, y solo si hizo falta: los centavos que se movió el descuento de los conceptos de una tasa para que el total de la factura cuadre, a lo más uno por anticipo. El saldo de cada anticipo no cambia."""
 
 
 class InvoicePreview(TypedDict):
@@ -9127,6 +9175,7 @@ SatDownload = TypedDict(
         "new_invoices": "int | None",
         "error": "str | None",
         "error_cause": "Literal[\"sat_unavailable\", \"sat_refused\", \"account\", \"internal\"] | None",
+        "error_code": "Literal[\"cfdi_limit_reached\", \"issuer_storage_full\", \"too_many_cfdis\", \"insufficient_balance\"] | None",
         "created_at": "str | None",
         "completed_at": "str | None",
     },
@@ -9134,8 +9183,8 @@ SatDownload = TypedDict(
 
 
 class InvoiceUploadFilesItemError(TypedDict):
-    code: Literal["too_large", "not_cfdi", "not_stamped", "unreadable", "unsupported_version", "other_tax_id", "access_denied", "cfdi_limit_reached", "try_again"]
-    """other_tax_id (ni la emitió ni la recibió este emisor), access_denied (es de otro RFC de la empresa, o quien creó la llave no ve las facturas de ese lado), not_stamped (sin folio fiscal), not_cfdi, unreadable, unsupported_version, too_large, cfdi_limit_reached (se llenó el límite de CFDI del plan) o try_again (no se pudo revisar ese límite: vuelva a mandarla)."""
+    code: Literal["too_large", "not_cfdi", "not_stamped", "unreadable", "unsupported_version", "other_tax_id", "access_denied", "cfdi_limit_reached", "issuer_storage_full", "try_again"]
+    """other_tax_id (ni la emitió ni la recibió este emisor), access_denied (es de otro RFC de la empresa, o quien creó la llave no ve las facturas de ese lado), not_stamped (sin folio fiscal), not_cfdi, unreadable, unsupported_version, too_large, cfdi_limit_reached (se llenó el espacio para guardar CFDI de la cuenta o del plan), issuer_storage_full (el emisor llegó a su tope técnico) o try_again (no se pudo revisar ese límite: vuelva a mandarla)."""
     message: str
     """Qué pasó y cómo corregirlo, para una persona."""
 
@@ -19278,6 +19327,35 @@ class WebhookRecovery(TypedDict):
     """Si quedaron más de 1,000: llame otra vez con este since. null: ya salieron todos."""
 
 
+class IssuerBankAccountsAccountsItem(TypedDict):
+    clabe: str
+    """La CLABE, 18 dígitos sin espacios."""
+    bank_name: str | None
+    """El banco como sale en el PDF."""
+    beneficiary: str | None
+    """A nombre de quién va la transferencia; null: la razón social del emisor."""
+    reference: str | None
+    """Qué escribe el cliente en la transferencia, con sus variables sin llenar ({folio}); null: la serie y folio de cada factura."""
+    on_pdf: bool
+    """Si se imprime en el PDF."""
+    show_logo: bool
+    """Si lleva el logo del banco en el PDF."""
+
+
+class IssuerBankAccounts(TypedDict):
+    """Dónde le pagan a un emisor por transferencia: lo que sale en el PDF y en la página de sus facturas."""
+    object: Literal["issuer_bank_accounts"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor (iss_…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    clabe_grouping: Literal["cuenta", "tarjeta", "tercias", "partes"]
+    """Cómo se agrupan los dígitos para leer la CLABE en el PDF."""
+    accounts: list[IssuerBankAccountsAccountsItem]
+    """Sus cuentas, en el orden en que se muestran."""
+
+
 class IssuerBranding(TypedDict):
     """Cómo se ven los documentos de un emisor: nombre comercial, estilo y color del PDF, y logo."""
     object: Literal["issuer_branding"]
@@ -19453,7 +19531,7 @@ class CfdiVerification(TypedDict):
     """Cuándo se le preguntó al SAT."""
 
 
-EventType = Literal["invoice.stamped", "invoice.failed", "invoice.canceled", "invoice.cancellation_pending", "invoice.cancellation_rejected", "invoice.cancellation_failed", "invoice.paid", "invoice.partially_paid", "invoice.email_bounced", "invoice.email_complained", "invoice.draft_created", "invoice.draft_updated", "invoice.draft_deleted", "retention.stamped", "retention.failed", "retention.canceled", "invoice_batch.completed", "payroll_batch.completed", "retention_batch.completed", "idse_lote.processed", "idse_submission.failed", "idse_emision.ready", "idse_connection.failed", "customer.created", "customer.updated", "customer.deleted", "product.created", "product.updated", "product.deleted", "customer_data_request.completed", "sat_download.completed", "sat_download.failed", "sat_declaration.created", "sat_declaration.updated", "sat_refresh.completed", "sat_refresh.failed", "pos.shift_closed", "ticket.invoiced", "ticket.included_in_global", "recurring_invoice.failed", "quote.viewed", "quote.accepted", "quote.changes_requested", "quote.rejected", "quote.withdrawn", "sales_order.confirmed", "sales_order.customer_confirmed", "sales_order.delivered", "sales_order.paid", "sales_order.canceled", "purchase_order.created", "purchase_order.approved", "purchase_order.rejected", "purchase_order.sent", "purchase_order.partially_received", "purchase_order.received", "purchase_order.paid", "purchase_order.closed", "purchase_order.canceled", "supplier_invoice.received", "supplier_invoice.approved", "supplier_invoice.rejected", "supplier_invoice.scheduled", "supplier_invoice.paid", "portal_supplier.approved", "payout.approved", "payout.paid", "payout.partially_paid", "payout.failed", "payout.canceled", "payout_transfer.succeeded", "payout_transfer.failed", "payout_transfer.returned", "issuer.ready", "balance.low", "usage.high", "test_clock.ready", "rule.matched"]
+EventType = Literal["invoice.stamped", "invoice.failed", "invoice.canceled", "invoice.cancellation_pending", "invoice.cancellation_rejected", "invoice.cancellation_failed", "invoice.paid", "invoice.partially_paid", "invoice.email_bounced", "invoice.email_complained", "invoice.draft_created", "invoice.draft_updated", "invoice.draft_deleted", "retention.stamped", "retention.failed", "retention.canceled", "invoice_batch.completed", "payroll_batch.completed", "retention_batch.completed", "idse_lote.processed", "idse_submission.failed", "idse_emision.ready", "idse_connection.failed", "customer.created", "customer.updated", "customer.deleted", "product.created", "product.updated", "product.deleted", "customer_data_request.completed", "sat_download.completed", "sat_download.failed", "sat_declaration.created", "sat_declaration.updated", "sat_refresh.completed", "sat_refresh.failed", "pos.shift_closed", "ticket.invoiced", "ticket.included_in_global", "recurring_invoice.failed", "quote.viewed", "quote.accepted", "quote.changes_requested", "quote.rejected", "quote.withdrawn", "sales_order.confirmed", "sales_order.customer_confirmed", "sales_order.delivered", "sales_order.paid", "sales_order.canceled", "purchase_order.created", "purchase_order.approved", "purchase_order.rejected", "purchase_order.sent", "purchase_order.partially_received", "purchase_order.received", "purchase_order.paid", "purchase_order.closed", "purchase_order.canceled", "supplier_invoice.received", "supplier_invoice.approved", "supplier_invoice.rejected", "supplier_invoice.scheduled", "supplier_invoice.paid", "portal_supplier.approved", "payout.approved", "payout.paid", "payout.partially_paid", "payout.failed", "payout.canceled", "payout_transfer.succeeded", "payout_transfer.failed", "payout_transfer.returned", "issuer.ready", "balance.low", "storage.high", "usage.high", "test_clock.ready", "rule.matched"]
 """Lo que puede pasar: el tipo de cada evento."""
 
 
@@ -20887,6 +20965,23 @@ class BalanceLowEvent(TypedDict):
     data: BalanceEventData
 
 
+class StorageHighEvent(TypedDict):
+    """Algo que pasó en su cuenta: el objeto completo como quedó. Se manda a sus webhooks firmado (Standard Webhooks)."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    object: Literal["event"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    type: Literal["storage.high"]
+    """Qué pasó: invoice.stamped, invoice.failed, invoice.canceled, invoice.cancellation_pending, invoice.cancellation_rejected, invoice.cancellation_failed, invoice.paid, invoice.partially_paid, retention.stamped, retention.failed, retention.canceled, invoice_batch.completed, payroll_batch.completed, retention_batch.completed, customer.created, customer.updated, customer.deleted, product.created, product.updated, product.deleted, customer_data_request.completed, sat_download.completed, sat_download.failed, sat_declaration.created, sat_declaration.updated, sat_refresh.completed, sat_refresh.failed, idse_lote.processed, idse_submission.failed, idse_emision.ready, idse_connection.failed, ticket.invoiced, ticket.included_in_global, pos.shift_closed, recurring_invoice.failed, quote.viewed, quote.accepted, quote.changes_requested, quote.rejected, quote.withdrawn, sales_order.confirmed, sales_order.customer_confirmed, sales_order.delivered, sales_order.paid, sales_order.canceled, purchase_order.created, purchase_order.approved, purchase_order.rejected, purchase_order.sent, purchase_order.partially_received, purchase_order.received, purchase_order.paid, purchase_order.closed, purchase_order.canceled, supplier_invoice.received, supplier_invoice.approved, supplier_invoice.rejected, supplier_invoice.scheduled, supplier_invoice.paid, portal_supplier.approved, payout.approved, payout.paid, payout.partially_paid, payout.failed, payout.canceled, payout_transfer.succeeded, payout_transfer.failed, payout_transfer.returned, issuer.ready, balance.low, usage.high, test_clock.ready o rule.matched."""
+    api_version: str
+    """Versión de la API con que se armó el objeto."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    created_at: str
+    """Cuándo se creó, ISO 8601 con la hora de la Ciudad de México (-06:00)."""
+    data: BalanceEventData
+
+
 class UsageHighEvent(TypedDict):
     """Algo que pasó en su cuenta: el objeto completo como quedó. Se manda a sus webhooks firmado (Standard Webhooks)."""
     id: str
@@ -21014,6 +21109,7 @@ Event = Union[
     PayoutTransferReturnedEvent,
     IssuerReadyEvent,
     BalanceLowEvent,
+    StorageHighEvent,
     UsageHighEvent,
     TestClockReadyEvent,
     RuleMatchedEvent,
@@ -24189,6 +24285,7 @@ InvoiceCreate = TypedDict(
         "currency": "NotRequired[str]",
         "series": "NotRequired[str]",
         "notes": "NotRequired[str]",
+        "payment_reference": "NotRequired[str]",
         "payment_terms": "NotRequired[str]",
         "pdf_language": "NotRequired[Literal[\"es\", \"en\", \"bi\"]]",
         "addenda": "NotRequired[InvoiceCreateAddenda]",
@@ -24636,6 +24733,28 @@ class UpdateIssuerBrandingParams(TypedDict):
     """Si el PDF de sus facturas de ingreso lleva «Cómo se paga» junto al total: una frase que explica al cliente si se paga en una sola exhibición (PUE) o en parcialidades (PPD). Por omisión true. El método y la forma de pago se imprimen siempre."""
     pdf_show_address: NotRequired[bool]
     """Si el PDF de las facturas emitidas desde la Matriz muestra el domicilio fiscal completo debajo del lugar de expedición (calle, número, colonia, municipio y estado capturados en Datos fiscales). Por omisión false; el XML siempre lleva solo el código postal."""
+
+
+class UpdateIssuerBankAccountsParamsAccountsItem(TypedDict):
+    clabe: str
+    """La CLABE interbancaria, 18 dígitos (con o sin espacios). Se revisa su dígito verificador."""
+    bank_name: NotRequired[str | None]
+    """El banco como sale en el PDF. Si no lo manda, el de la CLABE; null: sin nombre."""
+    beneficiary: NotRequired[str | None]
+    """A nombre de quién va la transferencia. null o sin mandarlo: la razón social del emisor."""
+    reference: NotRequired[str | None]
+    """Qué escribe su cliente en la transferencia. null o sin mandarla: la serie y folio de cada factura. Puede llevar {serie-folio}, {folio} y {rfc-cliente}, que se llenan con los de cada factura («Pago {folio}»). Una factura con payment_reference usa la suya."""
+    on_pdf: NotRequired[bool]
+    """Imprimirla en el PDF de sus facturas (hasta 3 cuentas). Sale cuando la forma de pago es 03 (transferencia) o 99 (por definir)."""
+    show_logo: NotRequired[bool]
+    """Con el logo del banco en el PDF, si lo tenemos."""
+
+
+class UpdateIssuerBankAccountsParams(TypedDict):
+    accounts: list[UpdateIssuerBankAccountsParamsAccountsItem]
+    """Todas las cuentas del emisor, en el orden en que se muestran (hasta 6). Reemplaza la lista: la que no mande se quita, y [] las quita todas."""
+    clabe_grouping: NotRequired[Literal["cuenta", "tarjeta", "tercias", "partes"] | None]
+    """Cómo se agrupan los dígitos para leer la CLABE en el PDF: cuenta (012 180 0012 3456 7899), tarjeta (de 4 en 4), tercias (de 3 en 3) o partes (banco, plaza, cuenta y verificador). Si no la manda se queda como está; null vuelve a cuenta."""
 
 
 class GetScheduleSettingsParams(TypedDict):
@@ -25925,6 +26044,7 @@ UpdateInvoiceParams = TypedDict(
         "currency": "NotRequired[str]",
         "series": "NotRequired[str]",
         "notes": "NotRequired[str]",
+        "payment_reference": "NotRequired[str]",
         "payment_terms": "NotRequired[str]",
         "pdf_language": "NotRequired[Literal[\"es\", \"en\", \"bi\"]]",
         "addenda": "NotRequired[UpdateInvoiceParamsAddenda]",
@@ -37531,7 +37651,7 @@ class RollWebhookSecretParams(TypedDict):
 
 
 class TestWebhookEndpointParams(TypedDict):
-    type: NotRequired[Literal["invoice.stamped", "invoice.failed", "invoice.canceled", "invoice.cancellation_pending", "invoice.cancellation_rejected", "invoice.cancellation_failed", "invoice.paid", "invoice.partially_paid", "invoice.email_bounced", "invoice.email_complained", "invoice.draft_created", "invoice.draft_updated", "invoice.draft_deleted", "retention.stamped", "retention.failed", "retention.canceled", "invoice_batch.completed", "payroll_batch.completed", "retention_batch.completed", "idse_lote.processed", "idse_submission.failed", "idse_emision.ready", "idse_connection.failed", "customer.created", "customer.updated", "customer.deleted", "product.created", "product.updated", "product.deleted", "customer_data_request.completed", "sat_download.completed", "sat_download.failed", "sat_declaration.created", "sat_declaration.updated", "sat_refresh.completed", "sat_refresh.failed", "pos.shift_closed", "ticket.invoiced", "ticket.included_in_global", "recurring_invoice.failed", "quote.viewed", "quote.accepted", "quote.changes_requested", "quote.rejected", "quote.withdrawn", "sales_order.confirmed", "sales_order.customer_confirmed", "sales_order.delivered", "sales_order.paid", "sales_order.canceled", "purchase_order.created", "purchase_order.approved", "purchase_order.rejected", "purchase_order.sent", "purchase_order.partially_received", "purchase_order.received", "purchase_order.paid", "purchase_order.closed", "purchase_order.canceled", "supplier_invoice.received", "supplier_invoice.approved", "supplier_invoice.rejected", "supplier_invoice.scheduled", "supplier_invoice.paid", "portal_supplier.approved", "payout.approved", "payout.paid", "payout.partially_paid", "payout.failed", "payout.canceled", "payout_transfer.succeeded", "payout_transfer.failed", "payout_transfer.returned", "issuer.ready", "balance.low", "usage.high", "test_clock.ready", "rule.matched"]]
+    type: NotRequired[Literal["invoice.stamped", "invoice.failed", "invoice.canceled", "invoice.cancellation_pending", "invoice.cancellation_rejected", "invoice.cancellation_failed", "invoice.paid", "invoice.partially_paid", "invoice.email_bounced", "invoice.email_complained", "invoice.draft_created", "invoice.draft_updated", "invoice.draft_deleted", "retention.stamped", "retention.failed", "retention.canceled", "invoice_batch.completed", "payroll_batch.completed", "retention_batch.completed", "idse_lote.processed", "idse_submission.failed", "idse_emision.ready", "idse_connection.failed", "customer.created", "customer.updated", "customer.deleted", "product.created", "product.updated", "product.deleted", "customer_data_request.completed", "sat_download.completed", "sat_download.failed", "sat_declaration.created", "sat_declaration.updated", "sat_refresh.completed", "sat_refresh.failed", "pos.shift_closed", "ticket.invoiced", "ticket.included_in_global", "recurring_invoice.failed", "quote.viewed", "quote.accepted", "quote.changes_requested", "quote.rejected", "quote.withdrawn", "sales_order.confirmed", "sales_order.customer_confirmed", "sales_order.delivered", "sales_order.paid", "sales_order.canceled", "purchase_order.created", "purchase_order.approved", "purchase_order.rejected", "purchase_order.sent", "purchase_order.partially_received", "purchase_order.received", "purchase_order.paid", "purchase_order.closed", "purchase_order.canceled", "supplier_invoice.received", "supplier_invoice.approved", "supplier_invoice.rejected", "supplier_invoice.scheduled", "supplier_invoice.paid", "portal_supplier.approved", "payout.approved", "payout.paid", "payout.partially_paid", "payout.failed", "payout.canceled", "payout_transfer.succeeded", "payout_transfer.failed", "payout_transfer.returned", "issuer.ready", "balance.low", "storage.high", "usage.high", "test_clock.ready", "rule.matched"]]
     """El evento a mandar. Por omisión invoice.stamped."""
 
 
@@ -37562,7 +37682,7 @@ ListEventsParams = TypedDict(
         "limit": "NotRequired[int]",
         "starting_after": "NotRequired[str]",
         "ending_before": "NotRequired[str]",
-        "type": "NotRequired[Literal[\"invoice.stamped\", \"invoice.failed\", \"invoice.canceled\", \"invoice.cancellation_pending\", \"invoice.cancellation_rejected\", \"invoice.cancellation_failed\", \"invoice.paid\", \"invoice.partially_paid\", \"invoice.email_bounced\", \"invoice.email_complained\", \"invoice.draft_created\", \"invoice.draft_updated\", \"invoice.draft_deleted\", \"retention.stamped\", \"retention.failed\", \"retention.canceled\", \"invoice_batch.completed\", \"payroll_batch.completed\", \"retention_batch.completed\", \"idse_lote.processed\", \"idse_submission.failed\", \"idse_emision.ready\", \"idse_connection.failed\", \"customer.created\", \"customer.updated\", \"customer.deleted\", \"product.created\", \"product.updated\", \"product.deleted\", \"customer_data_request.completed\", \"sat_download.completed\", \"sat_download.failed\", \"sat_declaration.created\", \"sat_declaration.updated\", \"sat_refresh.completed\", \"sat_refresh.failed\", \"pos.shift_closed\", \"ticket.invoiced\", \"ticket.included_in_global\", \"recurring_invoice.failed\", \"quote.viewed\", \"quote.accepted\", \"quote.changes_requested\", \"quote.rejected\", \"quote.withdrawn\", \"sales_order.confirmed\", \"sales_order.customer_confirmed\", \"sales_order.delivered\", \"sales_order.paid\", \"sales_order.canceled\", \"purchase_order.created\", \"purchase_order.approved\", \"purchase_order.rejected\", \"purchase_order.sent\", \"purchase_order.partially_received\", \"purchase_order.received\", \"purchase_order.paid\", \"purchase_order.closed\", \"purchase_order.canceled\", \"supplier_invoice.received\", \"supplier_invoice.approved\", \"supplier_invoice.rejected\", \"supplier_invoice.scheduled\", \"supplier_invoice.paid\", \"portal_supplier.approved\", \"payout.approved\", \"payout.paid\", \"payout.partially_paid\", \"payout.failed\", \"payout.canceled\", \"payout_transfer.succeeded\", \"payout_transfer.failed\", \"payout_transfer.returned\", \"issuer.ready\", \"balance.low\", \"usage.high\", \"test_clock.ready\", \"rule.matched\", \"invoice.*\", \"invoice_batch.*\", \"payroll_batch.*\", \"retention_batch.*\", \"idse_lote.*\", \"idse_submission.*\", \"idse_emision.*\", \"idse_connection.*\", \"recurring_invoice.*\", \"quote.*\", \"sales_order.*\", \"purchase_order.*\", \"supplier_invoice.*\", \"portal_supplier.*\", \"payout.*\", \"payout_transfer.*\", \"pos.*\", \"ticket.*\", \"retention.*\", \"customer.*\", \"product.*\", \"customer_data_request.*\", \"sat_download.*\", \"sat_declaration.*\", \"sat_refresh.*\", \"issuer.*\", \"balance.*\", \"usage.*\", \"test_clock.*\", \"rule.*\"]]",
+        "type": "NotRequired[Literal[\"invoice.stamped\", \"invoice.failed\", \"invoice.canceled\", \"invoice.cancellation_pending\", \"invoice.cancellation_rejected\", \"invoice.cancellation_failed\", \"invoice.paid\", \"invoice.partially_paid\", \"invoice.email_bounced\", \"invoice.email_complained\", \"invoice.draft_created\", \"invoice.draft_updated\", \"invoice.draft_deleted\", \"retention.stamped\", \"retention.failed\", \"retention.canceled\", \"invoice_batch.completed\", \"payroll_batch.completed\", \"retention_batch.completed\", \"idse_lote.processed\", \"idse_submission.failed\", \"idse_emision.ready\", \"idse_connection.failed\", \"customer.created\", \"customer.updated\", \"customer.deleted\", \"product.created\", \"product.updated\", \"product.deleted\", \"customer_data_request.completed\", \"sat_download.completed\", \"sat_download.failed\", \"sat_declaration.created\", \"sat_declaration.updated\", \"sat_refresh.completed\", \"sat_refresh.failed\", \"pos.shift_closed\", \"ticket.invoiced\", \"ticket.included_in_global\", \"recurring_invoice.failed\", \"quote.viewed\", \"quote.accepted\", \"quote.changes_requested\", \"quote.rejected\", \"quote.withdrawn\", \"sales_order.confirmed\", \"sales_order.customer_confirmed\", \"sales_order.delivered\", \"sales_order.paid\", \"sales_order.canceled\", \"purchase_order.created\", \"purchase_order.approved\", \"purchase_order.rejected\", \"purchase_order.sent\", \"purchase_order.partially_received\", \"purchase_order.received\", \"purchase_order.paid\", \"purchase_order.closed\", \"purchase_order.canceled\", \"supplier_invoice.received\", \"supplier_invoice.approved\", \"supplier_invoice.rejected\", \"supplier_invoice.scheduled\", \"supplier_invoice.paid\", \"portal_supplier.approved\", \"payout.approved\", \"payout.paid\", \"payout.partially_paid\", \"payout.failed\", \"payout.canceled\", \"payout_transfer.succeeded\", \"payout_transfer.failed\", \"payout_transfer.returned\", \"issuer.ready\", \"balance.low\", \"storage.high\", \"usage.high\", \"test_clock.ready\", \"rule.matched\", \"invoice.*\", \"invoice_batch.*\", \"payroll_batch.*\", \"retention_batch.*\", \"idse_lote.*\", \"idse_submission.*\", \"idse_emision.*\", \"idse_connection.*\", \"recurring_invoice.*\", \"quote.*\", \"sales_order.*\", \"purchase_order.*\", \"supplier_invoice.*\", \"portal_supplier.*\", \"payout.*\", \"payout_transfer.*\", \"pos.*\", \"ticket.*\", \"retention.*\", \"customer.*\", \"product.*\", \"customer_data_request.*\", \"sat_download.*\", \"sat_declaration.*\", \"sat_refresh.*\", \"issuer.*\", \"balance.*\", \"storage.*\", \"usage.*\", \"test_clock.*\", \"rule.*\"]]",
         "object": "NotRequired[str]",
         "delivery_success": "NotRequired[bool]",
         "created[gte]": "NotRequired[str]",
