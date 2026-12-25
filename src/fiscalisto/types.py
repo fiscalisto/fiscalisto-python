@@ -430,6 +430,8 @@ __all__ = [
     "CreateDirectPurchaseParamsLinesItem",
     "CreateDirectPurchaseParamsSeller",
     "CreateEmployeeDeductionParams",
+    "CreateEmployeeDocumentParams",
+    "CreateEmployeeDocumentTemplateParams",
     "CreateEmployeeImportParams",
     "CreateEmployeeImportParamsEmployeesItem",
     "CreateEmployeeParams",
@@ -443,6 +445,7 @@ __all__ = [
     "CreateExpenseReportParams",
     "CreateExportParams",
     "CreateExtraordinaryPayrollReceiptParams",
+    "CreateExtraordinaryPayrollReceiptParamsLoansItem",
     "CreateFixedAssetParams",
     "CreateForeignSupplierParams",
     "CreateFxRevaluationParams",
@@ -611,6 +614,8 @@ __all__ = [
     "CreateReviewCycleParamsRulesRaters",
     "CreateReviewCycleParamsRulesScale",
     "CreateReviewObjectiveParams",
+    "CreateRiskCaseParams",
+    "CreateRiskPremiumParams",
     "CreateRoleParams",
     "CreateRuleParams",
     "CreateRuleParamsActionsItem",
@@ -644,6 +649,9 @@ __all__ = [
     "CreateSettlementParams",
     "CreateSettlementParamsOperationsItem",
     "CreateShareMovementParams",
+    "CreateStandingJobParams",
+    "CreateStandingJobParamsBreaksItem",
+    "CreateStandingJobParamsWorkday",
     "CreateStockAdjustmentParams",
     "CreateStockAdjustmentParamsLinesItem",
     "CreateStockCountParams",
@@ -744,6 +752,7 @@ __all__ = [
     "DiotLinesItem",
     "DiotLinesItemPaid",
     "DiotLinesItemReturns",
+    "DisableSettlementConnectionParams",
     "DismissPendingItemParams",
     "DisposeFixedAssetParams",
     "DistributePtuParams",
@@ -753,8 +762,17 @@ __all__ = [
     "ElectronicAccountingReceipts",
     "ElectronicAccountingReceiptsReceiptsItem",
     "Employee",
+    "EmployeeContractData",
+    "EmployeeContractDataBeneficiariesItem",
     "EmployeeDeduction",
     "EmployeeDeductionList",
+    "EmployeeDocument",
+    "EmployeeDocumentList",
+    "EmployeeDocumentSignersItem",
+    "EmployeeDocumentTemplate",
+    "EmployeeDocumentTemplateList",
+    "EmployeeExitSteps",
+    "EmployeeExitStepsStepsItem",
     "EmployeeImport",
     "EmployeeImportEmployeesItem",
     "EmployeeList",
@@ -764,6 +782,8 @@ __all__ = [
     "EmployeePortalSignedReceiptsItem",
     "EmployeeRaise",
     "EmployeeRaiseEmployeesItem",
+    "EmployeeRequiredFiles",
+    "EmployeeRequiredFilesEmployeesItem",
     "EmployeeTraining",
     "EmployeeTrainingCoursesItem",
     "EmployeeVacations",
@@ -771,6 +791,7 @@ __all__ = [
     "EmployeeVacationsOpening",
     "EmployeeVacationsTakenItem",
     "EmployeeVacationsYearsItem",
+    "EnableSettlementConnectionParams",
     "EntryTemplate",
     "EntryTemplateLines",
     "EntryTemplateLinesItem",
@@ -820,6 +841,8 @@ __all__ = [
     "ExtraordinaryPayrollReceiptPreviewDeductionsItem",
     "ExtraordinaryPayrollReceiptPreviewIsr",
     "ExtraordinaryPayrollReceiptPreviewLinesItem",
+    "ExtraordinaryPayrollReceiptPreviewLoans",
+    "ExtraordinaryPayrollReceiptPreviewLoansDataItem",
     "ExtraordinaryPayrollReceiptPreviewOtherPaymentsItem",
     "ExtraordinaryPayrollReceiptPreviewOtherPaymentsItemBalanceCompensation",
     "ExtraordinaryPayrollReceiptPreviewPerceptionsItem",
@@ -909,6 +932,7 @@ __all__ = [
     "GetElectronicAccountingReceiptsParams",
     "GetEmployeeNoticeSettingsParams",
     "GetEmployeePayStatementParams",
+    "GetEmployeeRequiredFilesParams",
     "GetEmployeeVacationCertificateParams",
     "GetEmployeeVacationsParams",
     "GetEquityChangesParams",
@@ -952,6 +976,7 @@ __all__ = [
     "GetRetentionParams",
     "GetRetentionPdfParams",
     "GetRetentionXmlParams",
+    "GetRiskPremiumFiguresParams",
     "GetSatAnnualPreloadParams",
     "GetSatCatalogParams",
     "GetSatDeclarationCalendarParams",
@@ -1308,6 +1333,8 @@ __all__ = [
     "ListCustomerGroupsParams",
     "ListCustomersParams",
     "ListEmployeeDeductionsParams",
+    "ListEmployeeDocumentTemplatesParams",
+    "ListEmployeeDocumentsParams",
     "ListEmployeesParams",
     "ListEntryTemplatesParams",
     "ListEventsParams",
@@ -1371,6 +1398,8 @@ __all__ = [
     "ListRetentionBatchesParams",
     "ListRetentionsParams",
     "ListReviewCyclesParams",
+    "ListRiskCasesParams",
+    "ListRiskPremiumsParams",
     "ListRolesParams",
     "ListRuleRunsParams",
     "ListRuleVersionsParams",
@@ -1387,10 +1416,13 @@ __all__ = [
     "ListSatRetentionsParams",
     "ListSatReviewsParams",
     "ListSettingChangesParams",
+    "ListSettlementConnectionsParams",
     "ListSettlementOperationsParams",
     "ListSettlementsParams",
     "ListShareMovementsParams",
     "ListStampQueueParams",
+    "ListStandingJobPositionsParams",
+    "ListStandingJobsParams",
     "ListStockAdjustmentsParams",
     "ListStockCountLinesParams",
     "ListStockCountsParams",
@@ -1628,6 +1660,7 @@ __all__ = [
     "PreviewCreditNoteParams",
     "PreviewCreditNoteParamsItemsItem",
     "PreviewExtraordinaryPayrollReceiptParams",
+    "PreviewExtraordinaryPayrollReceiptParamsLoansItem",
     "PreviewPaymentParams",
     "PreviewPaymentParamsDocumentsItem",
     "PreviewPayrollReceiptParams",
@@ -1636,6 +1669,10 @@ __all__ = [
     "PreviewPayrollReceiptParamsIncidentsDisabilityPay",
     "PreviewPayrollReceiptParamsIncidentsRetroactive",
     "PreviewPayrollReceiptParamsPeriod",
+    "PreviewRiskPremiumParams",
+    "PreviewStandingJobParams",
+    "PreviewStandingJobParamsBreaksItem",
+    "PreviewStandingJobParamsWorkday",
     "PriceList",
     "PriceListItemsItem",
     "PriceListList",
@@ -1842,6 +1879,14 @@ __all__ = [
     "ReviewResultCompetenciesItem",
     "ReviewResultRelationsItem",
     "ReviewSatInvoiceFindingsParams",
+    "RiskCase",
+    "RiskCaseList",
+    "RiskPremium",
+    "RiskPremiumFigures",
+    "RiskPremiumFiguresEmployerRegistrationsItem",
+    "RiskPremiumFiguresLeaveWithoutCaseItem",
+    "RiskPremiumList",
+    "RiskPremiumPreview",
     "Role",
     "RoleList",
     "RollApiKeyParams",
@@ -1871,6 +1916,7 @@ __all__ = [
     "RuleTestList",
     "RuleVersion",
     "RuleVersionList",
+    "RunSettlementConnectionParams",
     "SalesOrder",
     "SalesOrderCanceledEvent",
     "SalesOrderConfirmedEvent",
@@ -2025,6 +2071,7 @@ __all__ = [
     "SearchInvoicesParams",
     "SearchProductsParams",
     "SelfInvoicing",
+    "SendEmployeeDocumentParams",
     "SendInvoiceParams",
     "SendPurchaseOrderParams",
     "SendQuoteParams",
@@ -2055,6 +2102,10 @@ __all__ = [
     "SettingChange",
     "SettingChangeList",
     "Settlement",
+    "SettlementConnection",
+    "SettlementConnectionList",
+    "SettlementConnectionProblem",
+    "SettlementConnectionSkippedDepositsItem",
     "SettlementDeposit",
     "SettlementFeeInvoicesItem",
     "SettlementImport",
@@ -2074,6 +2125,18 @@ __all__ = [
     "ShareMovement",
     "ShareMovementList",
     "SignEfirmaParams",
+    "StandingJob",
+    "StandingJobBreakProblemsItem",
+    "StandingJobBreaksItem",
+    "StandingJobList",
+    "StandingJobPositions",
+    "StandingJobPositionsUnreviewedItem",
+    "StandingJobPreview",
+    "StandingJobPreviewBreakProblemsItem",
+    "StandingJobPreviewBreaksItem",
+    "StandingJobPreviewObligationsItem",
+    "StandingJobPreviewWorkday",
+    "StandingJobWorkday",
     "StartCompanyFileParams",
     "StartCompanyFileParamsPeopleItem",
     "StartProductionOrderParams",
@@ -2232,10 +2295,15 @@ __all__ = [
     "UpdateCustomerGroupParams",
     "UpdateCustomerParams",
     "UpdateCustomerParamsForeign",
+    "UpdateEmployeeContractDataParams",
+    "UpdateEmployeeContractDataParamsBeneficiariesItem",
     "UpdateEmployeeDeductionParams",
+    "UpdateEmployeeDocumentParams",
+    "UpdateEmployeeDocumentTemplateParams",
     "UpdateEmployeeNoticeSettingsParams",
     "UpdateEmployeeParams",
     "UpdateEmployeePortalParams",
+    "UpdateEmployeeRequiredFilesParams",
     "UpdateEmployeeTrainingParams",
     "UpdateEmployeeVacationsParams",
     "UpdateEntryTemplateParams",
@@ -2401,6 +2469,7 @@ __all__ = [
     "UpdateReviewCycleParamsRulesRaters",
     "UpdateReviewCycleParamsRulesScale",
     "UpdateReviewObjectiveParams",
+    "UpdateRiskCaseParams",
     "UpdateRoleParams",
     "UpdateRuleParams",
     "UpdateRuleParamsActionsItem",
@@ -2454,6 +2523,9 @@ __all__ = [
     "UpdateSelfInvoicingParamsPortalStyleTextsTitle",
     "UpdateSelfInvoicingParamsPortalStyleWays",
     "UpdateShareMovementParams",
+    "UpdateStandingJobParams",
+    "UpdateStandingJobParamsBreaksItem",
+    "UpdateStandingJobParamsWorkday",
     "UpdateStoreConnectionParams",
     "UpdateStoreConnectionParamsSettings",
     "UpdateSupplierGroupParams",
@@ -2474,6 +2546,7 @@ __all__ = [
     "UpdateWebhookEndpointParams",
     "UploadBranchLogoParams",
     "UploadCertificateParams",
+    "UploadEmployeeDocumentParams",
     "UploadIssuerLogoParams",
     "UploadManualEntryFileParams",
     "Usage",
@@ -2508,6 +2581,7 @@ __all__ = [
     "WebhookTest",
     "WebhookTestDelivery",
     "WhatsappCollectionReminderParams",
+    "WithdrawEmployeeDocumentParams",
     "WithdrawQuoteParams",
 ]
 
@@ -5883,6 +5957,34 @@ class ExtraordinaryPayrollReceiptPreviewSeparation(TypedDict):
     """Ingreso no acumulable (IngresoNoAcumulable)."""
 
 
+class ExtraordinaryPayrollReceiptPreviewLoansDataItem(TypedDict):
+    deduction: str
+    """El préstamo o anticipo (edd_…)."""
+    kind: Literal["prestamo", "anticipo"]
+    """prestamo (deducción 004) o anticipo (012)."""
+    reference: str | None
+    """Su identificador de esta factura (su número de pedido), hasta 100 caracteres."""
+    balance: float | None
+    """Lo que debe antes de este finiquito; null si el préstamo no tiene total."""
+    taken: float
+    """Lo que este finiquito le descuenta (de loans)."""
+    remaining: float | None
+    """Lo que queda debiendo: sigue como saldo del descuento; no se perdona ni se cobra."""
+
+
+class ExtraordinaryPayrollReceiptPreviewLoans(TypedDict):
+    month_of_salary: float
+    """Un mes de su salario: lo más que se le puede descontar entre todos (LFT art. 110 fr. I)."""
+    available: float
+    """Lo más que este finiquito puede descontar: lo que debe, el mes de salario o el neto después de ISR y pensión alimenticia, lo que sea menor."""
+    refused_reason: str | None
+    """Por qué no se le puede descontar nada (salario mínimo o fallecimiento)."""
+    notice: str | None
+    """Aviso si el descuento pasa del 30% de lo que un mes de su salario excede del mínimo; no impide timbrar."""
+    data: list[ExtraordinaryPayrollReceiptPreviewLoansDataItem]
+    """Los objetos de esta página."""
+
+
 class ExtraordinaryPayrollReceiptPreviewIsr(TypedDict):
     """El cálculo del ISR del periodo: base, tarifa, subsidio y resultado."""
     amount: float
@@ -5953,6 +6055,8 @@ class ExtraordinaryPayrollReceiptPreview(TypedDict):
     """Otros pagos (OtroPago): subsidio para el empleo."""
     separation: ExtraordinaryPayrollReceiptPreviewSeparation | None
     """SeparacionIndemnizacion: solo en una liquidación (indemnización y prima de antigüedad)."""
+    loans: ExtraordinaryPayrollReceiptPreviewLoans | None
+    """finiquito: los préstamos y anticipos que debe el empleado; null si no debe ninguno."""
     isr: ExtraordinaryPayrollReceiptPreviewIsr
     """El cálculo del ISR del periodo: base, tarifa, subsidio y resultado."""
     totals: ExtraordinaryPayrollReceiptPreviewTotals
@@ -7097,8 +7201,8 @@ class EmployeeVacations(TypedDict):
 
 
 class EmployeePortalNoticesItem(TypedDict):
-    kind: Literal["receipt", "receipt_canceled", "vacation_approved", "vacation_rejected", "sign_reminder", "survey", "review"]
-    """receipt: recibo nuevo; receipt_canceled: se canceló uno; vacation_approved / vacation_rejected: la respuesta a sus vacaciones; sign_reminder: tiene un recibo por firmar; survey: tiene una encuesta de clima laboral por contestar; review: tiene evaluaciones de desempeño por hacer."""
+    kind: Literal["receipt", "receipt_canceled", "vacation_approved", "vacation_rejected", "sign_reminder", "survey", "review", "document"]
+    """receipt: recibo nuevo; receipt_canceled: se canceló uno; vacation_approved / vacation_rejected: la respuesta a sus vacaciones; sign_reminder: tiene un recibo por firmar; survey: tiene una encuesta de clima laboral por contestar; review: tiene evaluaciones de desempeño por hacer; document: tiene un documento por firmar."""
     channel: Literal["push", "email", "off", "none", "skipped", "stale"] | None
     """Cómo le llegó: push (a su celular), email (a su correo), off (usted o el empleado apagó ese aviso), none (no tiene avisos ni correo), skipped (ya no aplicaba: lo firmó, se canceló o se lo mandamos con el recibo), stale (no salió en 7 días); null mientras está por salir (por ejemplo, de noche)."""
     created_at: str
@@ -7156,6 +7260,8 @@ class EmployeeNoticeSettings(TypedDict):
     """Avisar cuando se abre una encuesta NOM-035 o de clima para él."""
     review: bool
     """Avisar cuando se abre un ciclo de Desempeño con evaluaciones que le toca hacer."""
+    document: bool
+    """Avisar cuando se le envía un documento para firmar."""
     sign_reminder_days: int
     """Los días después de timbrarse en que se le recuerda, una vez, firmar un recibo sin firmar; 0: nunca."""
     email_fallback: bool
@@ -15237,6 +15343,584 @@ class RepseReturn(TypedDict):
     """Los 3 CSV del SISUB (sujeto obligado, contratos, trabajadores) y un CSV de trabajadores del ICSOE por contrato."""
 
 
+class RiskCase(TypedDict):
+    """Un riesgo de trabajo del registro que lleva el patrón (RACERF art. 34): un accidente o una enfermedad de trabajo, su recaída o su revisión. Como Nómina › Prima de riesgo › Casos en la app."""
+    id: str
+    """El riesgo de trabajo (rsk_…)."""
+    object: Literal["risk_case"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    employer_registration: str
+    """El registro patronal donde ocurrió."""
+    employee: str | None
+    """El empleado (emp_…), o null si no es uno de Nómina."""
+    worker_name: str
+    """El nombre de quien lo tuvo."""
+    social_security_number: str | None
+    """Su NSS."""
+    curp: str | None
+    """Su CURP."""
+    kind: Literal["accidente", "enfermedad", "trayecto"]
+    """accidente (de trabajo), enfermedad (de trabajo) o trayecto, que no cuenta para la prima (LSS art. 72)."""
+    stage: Literal["caso", "recaida", "revision"]
+    """caso (uno nuevo), recaida o revision de la incapacidad permanente; las dos últimas suman sus días o su aumento, pero no son otro caso (RACERF art. 37)."""
+    occurred_on: str
+    """Cuándo ocurrió (AAAA-MM-DD)."""
+    ended_on: str | None
+    """Cuándo terminó, o null mientras siga abierto. Cuenta en el año en que termina."""
+    subsidized_days: int
+    """Días subsidiados por incapacidad temporal."""
+    permanent_disability_percent: float
+    """Incapacidad permanente en por ciento, de 0 a 100: 15 es 15%."""
+    death: bool
+    """true si la persona falleció por este riesgo."""
+    folio: str | None
+    """El folio del IMSS."""
+    note: str | None
+    """Una nota."""
+    created_at: str | None
+    """Cuándo se creó, ISO 8601 con la hora de la Ciudad de México (-06:00)."""
+    updated_at: str | None
+    """Cuándo cambió por última vez, ISO 8601 (-06:00)."""
+
+
+class RiskPremium(TypedDict):
+    """La determinación anual de la prima de riesgo de trabajo de uno o varios registros patronales (LSS arts. 72 a 74). Fiscalisto da las cifras; usted la presenta en IDSE o SUA."""
+    id: str
+    """La determinación (rpm_…)."""
+    object: Literal["risk_premium"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    year: int
+    """El año que se revisa."""
+    employer_registrations: list[str]
+    """Los registros patronales que se determinan juntos."""
+    method: Literal["siniestralidad", "media"]
+    """siniestralidad (la fórmula del art. 72 de la LSS) o media (la prima media de su clase)."""
+    risk_class: int | None
+    """Con media, la clase de riesgo, de 1 a 5; si no, null."""
+    accredited_safety_system: bool
+    """true si se calculó con el factor 2.2, por tener acreditado su sistema de seguridad en el trabajo."""
+    cases: int
+    """Cuántos casos nuevos del registro terminaron en el año, sin los de trayecto."""
+    subsidized_days: int
+    """Los días subsidiados con que se calcula."""
+    permanent_disability_percent: float
+    """La suma de las incapacidades permanentes con que se calcula, en por ciento: 15 es 15%."""
+    deaths: int
+    """Las defunciones con que se calcula."""
+    insured_days: float | None
+    """Los días cotizados en el año por todos los trabajadores; null con la prima media."""
+    previous_premium: float
+    """La prima que paga hasta febrero, como fracción: 0.0054355 es 0.54355%."""
+    calculated_premium: float
+    """La que da la fórmula antes de los límites del art. 74 de la LSS, como fracción."""
+    premium: float
+    """La prima nueva, como fracción: 0.0092009 es 0.92009%. Va de 0.005 a 0.15 y cambia a lo más 0.01 por año (LSS art. 74); la prima media no lleva ese límite."""
+    effective_from: str
+    """Desde cuándo rige: el 1 de marzo del año siguiente (RACERF art. 32 fr. III)."""
+    filing_required: bool
+    """true si hay que presentarla al IMSS en febrero. No se presenta si quedó igual o eligió la prima media (RACERF art. 32 fr. V y LSS art. 72)."""
+    filed_on: str | None
+    """El día en que se presentó al IMSS (AAAA-MM-DD), o null."""
+    folio: str | None
+    """El folio del acuse del IMSS."""
+    created_at: str | None
+    """Cuándo se creó, ISO 8601 con la hora de la Ciudad de México (-06:00)."""
+    updated_at: str | None
+    """Cuándo cambió por última vez, ISO 8601 (-06:00)."""
+
+
+class RiskPremiumPreview(TypedDict):
+    """La prima de riesgo de trabajo calculada, sin guardarla."""
+    object: Literal["risk_premium_preview"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    year: int
+    """El año que se revisa."""
+    employer_registrations: list[str]
+    """Los registros patronales que se determinan juntos."""
+    method: Literal["siniestralidad", "media"]
+    """siniestralidad (la fórmula del art. 72 de la LSS) o media (la prima media de su clase)."""
+    risk_class: int | None
+    """Con media, la clase de riesgo, de 1 a 5; si no, null."""
+    accredited_safety_system: bool
+    """true si se calculó con el factor 2.2, por tener acreditado su sistema de seguridad en el trabajo."""
+    cases: int
+    """Cuántos casos nuevos del registro terminaron en el año, sin los de trayecto."""
+    subsidized_days: int
+    """Los días subsidiados con que se calcula."""
+    permanent_disability_percent: float
+    """La suma de las incapacidades permanentes con que se calcula, en por ciento: 15 es 15%."""
+    deaths: int
+    """Las defunciones con que se calcula."""
+    insured_days: float | None
+    """Los días cotizados en el año por todos los trabajadores; null con la prima media."""
+    previous_premium: float
+    """La prima que paga hasta febrero, como fracción: 0.0054355 es 0.54355%."""
+    calculated_premium: float
+    """La que da la fórmula antes de los límites del art. 74 de la LSS, como fracción."""
+    premium: float
+    """La prima nueva, como fracción: 0.0092009 es 0.92009%. Va de 0.005 a 0.15 y cambia a lo más 0.01 por año (LSS art. 74); la prima media no lleva ese límite."""
+    effective_from: str
+    """Desde cuándo rige: el 1 de marzo del año siguiente (RACERF art. 32 fr. III)."""
+    filing_required: bool
+    """true si hay que presentarla al IMSS en febrero. No se presenta si quedó igual o eligió la prima media (RACERF art. 32 fr. V y LSS art. 72)."""
+    average_workers: float | None
+    """Promedio de trabajadores expuestos, insured_days entre 365 a un decimal (CLEM-22). Con la prima media es null."""
+    limit: Literal["sube", "baja", "minima", "maxima"] | None
+    """Qué límite del art. 74 de la LSS fijó la prima: sube o baja (un punto, lo más por año), minima (0.5%) o maxima (15%). null si es la de la fórmula."""
+
+
+class RiskPremiumFiguresEmployerRegistrationsItem(TypedDict):
+    employer_registration: str
+    """El registro patronal."""
+    label: str | None
+    """Su etiqueta."""
+    cases: int
+    """Casos nuevos que terminaron en el año, sin los de trayecto."""
+    subsidized_days: int
+    """Días subsidiados de los casos que terminaron en el año."""
+    permanent_disability_percent: float
+    """Suma de sus incapacidades permanentes, en por ciento: 15 es 15%."""
+    deaths: int
+    """Defunciones."""
+    insured_days: float
+    """Días cotizados que suman los recibos de nómina timbrados del año (RACERF art. 36). Si el SUA da otra cifra, use la del SUA."""
+    months_without_receipts: list[str]
+    """Meses (AAAA-MM) en que alguien trabajó y no hay recibos timbrados: sus días faltan en insured_days."""
+    previous_premium: float | None
+    """La prima que paga hasta febrero, como fracción (0.0054355 es 0.54355%), o null si no la ha registrado."""
+    started_in_year: bool
+    """true si todos sus empleados entraron ese año: la primera revisión pide un año completo, de enero a diciembre (RACERF art. 32 fr. IV)."""
+    risk_premium: str | None
+    """La determinación ya guardada de ese año (rpm_…), o null."""
+
+
+class RiskPremiumFiguresLeaveWithoutCaseItem(TypedDict):
+    employee: str
+    """El empleado (emp_…)."""
+    name: str
+    """Su nombre."""
+    employer_registration: str | None
+    """Su registro patronal."""
+    start_date: str
+    """Primer día."""
+    end_date: str
+    """Último día."""
+    days: int
+    """Cuántos días seguidos."""
+    folio: str | None
+    """El folio del certificado de incapacidad."""
+
+
+class RiskPremiumFigures(TypedDict):
+    """Lo que hace falta para determinar la prima de riesgo de un año: los casos que terminaron en él y los días cotizados, por registro patronal."""
+    object: Literal["risk_premium_figures"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    year: int
+    """El año que se revisa."""
+    effective_from: str
+    """Desde cuándo rige la prima de ese año: el 1 de marzo del siguiente."""
+    employer_registrations: list[RiskPremiumFiguresEmployerRegistrationsItem]
+    """Las cifras del año de cada registro patronal del emisor."""
+    leave_without_case: list[RiskPremiumFiguresLeaveWithoutCaseItem]
+    """Incapacidades por riesgo de trabajo de Asistencia que ningún caso cubre: probablemente falta registrarlo."""
+
+
+class StandingJobWorkday(TypedDict):
+    start: str
+    """La entrada (HH:MM)."""
+    end: str
+    """La salida (HH:MM)."""
+    meal_start: str | None
+    """Cuándo empieza la comida (HH:MM), o null."""
+    meal_end: str | None
+    """Cuándo termina la comida (HH:MM), o null."""
+
+
+class StandingJobBreaksItem(TypedDict):
+    start: str
+    """La hora en que se sientan (HH:MM)."""
+    minutes: int
+    """Cuántos minutos, sin el traslado."""
+
+
+StandingJobBreakProblemsItem = TypedDict(
+    "StandingJobBreakProblemsItem",
+    {
+        "kind": "Literal[\"tramo_largo\", \"descanso_corto\", \"fuera_de_jornada\", \"comida_corta\", \"sin_comida\"]",
+        "from": "str",
+        "to": "str",
+        "minutes": "int",
+        "message": "str",
+    },
+)
+
+
+class StandingJob(TypedDict):
+    """Un puesto revisado con las disposiciones de la STPS sobre el trabajo de pie, la Ley Silla (DOF 3 de diciembre de 2026). Como Nómina › Ley Silla en la app."""
+    id: str
+    """El puesto revisado (stj_…)."""
+    object: Literal["standing_job"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    position: str
+    """El puesto."""
+    branch: str | None
+    """La sucursal (brn_…) donde se revisa aparte, o null si es para todas."""
+    employees: int
+    """Cuántos empleados activos lo tienen. En la revisión de todas las sucursales, sin los de una con su propia revisión."""
+    works_standing: bool | None
+    """Si quienes tienen el puesto trabajan de pie; null si falta contestar."""
+    can_sit: bool | None
+    """Si pueden hacer sus actividades sentados; null si falta contestar o no se pregunta."""
+    seat_at_post: bool | None
+    """Si hay espacio en su puesto para un asiento con respaldo; null si falta contestar o no se pregunta."""
+    seat_nearby: bool | None
+    """Si hay espacio cerca del puesto; null si falta contestar o no se pregunta."""
+    group: bool
+    """true si es un grupo que trabaja de pie permanentemente en un área común y descansa por turnos (quinta, fr. II b))."""
+    outcome: Literal["no_aplica", "asiento_en_puesto", "asiento_cerca", "asiento_alejado"] | None
+    """El resultado del anexo único: no_aplica (no trabajan de pie), asiento_en_puesto (sin descansos periódicos: quinta, fr. VII b)), asiento_cerca o asiento_alejado (con descansos periódicos). null si faltan respuestas."""
+    workday: StandingJobWorkday | None
+    """La jornada con que se revisan los descansos, o null."""
+    breaks: list[StandingJobBreaksItem]
+    """Los descansos, en el orden de la jornada."""
+    longest_standing_minutes: int | None
+    """Lo más que pasan de pie sin un descanso, en minutos. El máximo es 150 (quinta, fr. III). null si no lleva descansos o falta la jornada."""
+    break_problems: list[StandingJobBreakProblemsItem]
+    """Lo que no cumple de los descansos; vacío si cumplen."""
+    seat_place: str | None
+    """Dónde está el asiento."""
+    agreed_on: str | None
+    """Cuándo se acordó con las personas trabajadoras (AAAA-MM-DD), o null."""
+    informed_on: str | None
+    """Cuándo se les informaron los riesgos (AAAA-MM-DD), o null."""
+    signaled: bool
+    """true si el área de los asientos está señalizada (quinta, fr. X)."""
+    in_work_rules: bool
+    """true si ya está en el Reglamento Interior de Trabajo (quinta, fr. IV)."""
+    in_safety_diagnosis: bool
+    """true si ya está en el diagnóstico de la NOM-030-STPS-2009 (quinta, fr. IV)."""
+    missing: list[Literal["answers", "breaks", "agreed_on", "signaled", "informed_on", "in_work_rules", "in_safety_diagnosis"]]
+    """Lo que falta para cumplir, por el campo donde se anota; answers son las preguntas del anexo único. Vacío si no falta nada."""
+    note: str | None
+    """Las características del puesto."""
+    created_at: str | None
+    """Cuándo se creó, ISO 8601 con la hora de la Ciudad de México (-06:00)."""
+    updated_at: str | None
+    """Cuándo cambió por última vez, ISO 8601 (-06:00)."""
+
+
+class StandingJobPreviewWorkday(TypedDict):
+    start: str
+    """La entrada (HH:MM)."""
+    end: str
+    """La salida (HH:MM)."""
+    meal_start: str | None
+    """Cuándo empieza la comida (HH:MM), o null."""
+    meal_end: str | None
+    """Cuándo termina la comida (HH:MM), o null."""
+
+
+class StandingJobPreviewBreaksItem(TypedDict):
+    start: str
+    """La hora en que se sientan (HH:MM)."""
+    minutes: int
+    """Cuántos minutos, sin el traslado."""
+
+
+StandingJobPreviewBreakProblemsItem = TypedDict(
+    "StandingJobPreviewBreakProblemsItem",
+    {
+        "kind": "Literal[\"tramo_largo\", \"descanso_corto\", \"fuera_de_jornada\", \"comida_corta\", \"sin_comida\"]",
+        "from": "str",
+        "to": "str",
+        "minutes": "int",
+        "message": "str",
+    },
+)
+
+
+class StandingJobPreviewObligationsItem(TypedDict):
+    kind: Literal["asiento", "sin_descansos", "descansos", "rotacion", "acordar", "reglamento", "diagnostico", "senalizar", "riesgos", "informar", "atencion_medica"]
+    """Cuál es."""
+    text: str
+    """Qué hay que hacer."""
+    basis: str
+    """Su fundamento: el numeral de las disposiciones o de la LFT."""
+
+
+class StandingJobPreview(TypedDict):
+    """El resultado del anexo único de la Ley Silla y los descansos de una jornada, sin guardarlos."""
+    object: Literal["standing_job_preview"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    works_standing: bool | None
+    """Si quienes tienen el puesto trabajan de pie; null si falta contestar."""
+    can_sit: bool | None
+    """Si pueden hacer sus actividades sentados; null si falta contestar o no se pregunta."""
+    seat_at_post: bool | None
+    """Si hay espacio en su puesto para un asiento con respaldo; null si falta contestar o no se pregunta."""
+    seat_nearby: bool | None
+    """Si hay espacio cerca del puesto; null si falta contestar o no se pregunta."""
+    group: bool
+    """true si es un grupo que trabaja de pie permanentemente en un área común y descansa por turnos (quinta, fr. II b))."""
+    outcome: Literal["no_aplica", "asiento_en_puesto", "asiento_cerca", "asiento_alejado"] | None
+    """El resultado del anexo único: no_aplica (no trabajan de pie), asiento_en_puesto (sin descansos periódicos: quinta, fr. VII b)), asiento_cerca o asiento_alejado (con descansos periódicos). null si faltan respuestas."""
+    workday: StandingJobPreviewWorkday | None
+    """La jornada con que se revisan los descansos, o null."""
+    breaks: list[StandingJobPreviewBreaksItem]
+    """Los descansos, en el orden de la jornada."""
+    longest_standing_minutes: int | None
+    """Lo más que pasan de pie sin un descanso, en minutos. El máximo es 150 (quinta, fr. III). null si no lleva descansos o falta la jornada."""
+    break_problems: list[StandingJobPreviewBreakProblemsItem]
+    """Lo que no cumple de los descansos; vacío si cumplen."""
+    next_question: Literal["works_standing", "can_sit", "seat_at_post", "seat_nearby"] | None
+    """El campo de la pregunta que sigue, o null si ya hay resultado."""
+    obligations: list[StandingJobPreviewObligationsItem]
+    """Lo que toca hacer con ese resultado."""
+
+
+class StandingJobPositionsUnreviewedItem(TypedDict):
+    position: str
+    """El puesto."""
+    employees: int
+    """Cuántos empleados activos lo tienen sin revisión."""
+
+
+class StandingJobPositions(TypedDict):
+    """Los puestos de los empleados que faltan de revisar con la Ley Silla."""
+    object: Literal["standing_job_positions"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    in_force_from: str
+    """Desde cuándo rigen las disposiciones: 90 días después de su publicación en el DOF."""
+    reviewed: int
+    """Cuántas revisiones hay."""
+    unreviewed: list[StandingJobPositionsUnreviewedItem]
+    """Los puestos que faltan de revisar, el de más personas primero."""
+    employees_without_position: int
+    """Empleados activos sin puesto en su expediente."""
+
+
+class EmployeeDocumentSignersItem(TypedDict):
+    party: Literal["employee", "employer"]
+    """employee: el empleado. employer: la empresa."""
+    name: str | None
+    """El nombre impreso bajo su línea, o null si falta."""
+    signed_name: str | None
+    """El nombre que escribió al firmar, o null si no ha firmado."""
+    signed_at: str | None
+    """Cuándo firmó, o null si no ha firmado."""
+
+
+class EmployeeDocument(TypedDict):
+    """Un documento o archivo del expediente de un empleado. Como Nómina › Documentos en la app."""
+    id: str
+    """El documento (edo_…)."""
+    object: Literal["employee_document"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    employee: str
+    """El empleado (emp_…)."""
+    employee_name: str
+    """El nombre del empleado."""
+    kind: Literal["contrato", "anexo", "teletrabajo", "aviso", "convenio", "rescision", "constancia", "otro", "renuncia", "identificacion", "curp", "constancia_fiscal", "nss", "domicilio", "acta", "cuenta", "infonavit", "estudios", "licencia", "medico", "alta_imss", "acuse_rescision", "convenio_ratificado", "aviso_pension", "otro_archivo"]
+    """Qué es: un documento que se firma (contrato, anexo, teletrabajo, aviso, convenio, rescision, constancia, otro, renuncia) o un archivo del expediente (identificacion, curp, domicilio…)."""
+    title: str
+    """El título."""
+    status: Literal["draft", "sent", "signed", "paper", "file", "void"]
+    """draft: borrador. sent: enviado, falta una firma. signed: firmado por todos. paper: firmado en papel. file: archivo del expediente. void: retirado."""
+    text: str | None
+    """Lo que dice, con los datos ya puestos. null en las listas y en los archivos subidos."""
+    template_text: str | None
+    """En un borrador, el texto con sus campos entre llaves; si no, null."""
+    missing_fields: list[str]
+    """Los campos del borrador que no tienen dato. Con alguno no se envía."""
+    content_hash: str | None
+    """La huella SHA-256 de lo que dice. La que se manda para enviarlo, y la que lleva cada firma y el PDF."""
+    signers: list[EmployeeDocumentSignersItem]
+    """Quién lo firma. Vacío en los archivos."""
+    has_file: bool
+    """true si es un archivo subido."""
+    dated_on: str | None
+    """Su fecha (AAAA-MM-DD). En una renuncia, el último día de trabajo."""
+    expires_on: str | None
+    """Hasta cuándo vale, o null."""
+    note: str | None
+    """La nota para su equipo."""
+    replaces: str | None
+    """El documento (edo_…) que reemplaza, o null."""
+    sent_at: str | None
+    """Cuándo se envió, o null."""
+    completed_at: str | None
+    """Cuándo quedó firmado por todos o se subió el de papel, o null."""
+    withdrawn_at: str | None
+    """Cuándo se retiró, o null."""
+    withdrawn_reason: str | None
+    """Por qué se retiró, o null."""
+    created_at: str | None
+    """Cuándo se creó, ISO 8601 con la hora de la Ciudad de México (-06:00)."""
+    updated_at: str | None
+    """Cuándo cambió por última vez, ISO 8601 (-06:00)."""
+
+
+class EmployeeDocumentTemplate(TypedDict):
+    """Un texto de la empresa para hacer documentos de sus empleados."""
+    id: str
+    """El texto (edt_…)."""
+    object: Literal["employee_document_template"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    kind: Literal["contrato", "anexo", "teletrabajo", "aviso", "convenio", "rescision", "constancia", "otro"]
+    """Para qué documento es."""
+    name: str
+    """Cómo se llama."""
+    text: str
+    """El texto con sus campos entre llaves."""
+    updated_at: str | None
+    """Cuándo cambió por última vez, ISO 8601 (-06:00)."""
+
+
+class EmployeeRequiredFilesEmployeesItem(TypedDict):
+    employee: str
+    """El empleado (emp_…)."""
+    name: str
+    """Su nombre."""
+    contract: Literal["draft", "sent", "signed", "paper"] | None
+    """El estado de su contrato, o null si no tiene ninguno en Fiscalisto."""
+    waiting_signature: int
+    """Cuántos documentos suyos esperan una firma."""
+    missing: list[Literal["identificacion", "curp", "constancia_fiscal", "nss", "domicilio", "acta", "cuenta", "infonavit", "estudios", "licencia", "medico", "alta_imss", "acuse_rescision", "convenio_ratificado", "aviso_pension", "otro_archivo"]]
+    """Los archivos que faltan de los que se piden."""
+
+
+class EmployeeRequiredFiles(TypedDict):
+    """Los archivos que la empresa pide y lo que falta de cada empleado."""
+    object: Literal["employee_required_files"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    kinds: list[Literal["identificacion", "curp", "constancia_fiscal", "nss", "domicilio", "acta", "cuenta", "infonavit", "estudios", "licencia", "medico", "alta_imss", "acuse_rescision", "convenio_ratificado", "aviso_pension", "otro_archivo"]]
+    """Los archivos que se piden a cada empleado."""
+    employees: list[EmployeeRequiredFilesEmployeesItem]
+    """Los empleados del emisor, también los que ya salieron."""
+
+
+class EmployeeContractDataBeneficiariesItem(TypedDict):
+    name: str
+    """El nombre del beneficiario."""
+    relation: str | None
+    """El parentesco, o null."""
+    share_percent: float
+    """Su porcentaje, de 0 a 100."""
+
+
+class EmployeeContractData(TypedDict):
+    """Lo que el contrato debe decir (LFT art. 25) y la nómina no guarda, de un empleado."""
+    object: Literal["employee_contract_data"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    employee: str
+    """El empleado (emp_…)."""
+    nationality: str | None
+    """Su nacionalidad."""
+    marital_status: str | None
+    """Su estado civil."""
+    address: str | None
+    """Su domicilio."""
+    phone: str | None
+    """Su número de teléfono."""
+    duties: str | None
+    """Los servicios que presta."""
+    work_place: str | None
+    """Dónde trabaja."""
+    schedule: str | None
+    """Su horario, en palabras."""
+    weekly_hours: float | None
+    """Sus horas a la semana."""
+    rest_days: str | None
+    """Sus días de descanso."""
+    pay_place: str | None
+    """Dónde se le paga."""
+    pay_day: str | None
+    """Qué día se le paga."""
+    beneficiaries: list[EmployeeContractDataBeneficiariesItem]
+    """Sus beneficiarios (arts. 25, fr. X, y 501)."""
+    emergency_name: str | None
+    """A quién llamar en una emergencia, o null."""
+    emergency_phone: str | None
+    """El teléfono de esa persona, o null."""
+    warning: str | None
+    """Un aviso si los porcentajes de los beneficiarios no suman 100, o null. Se guardan como los mande."""
+
+
+class EmployeeExitStepsStepsItem(TypedDict):
+    type: Literal["rescision", "constancia", "pension", "baja_imss", "finiquito", "renuncia", "convenio"]
+    """rescision: entregar el aviso (LFT art. 47). constancia: darle su constancia de servicios (art. 132, fr. VIII). pension: avisar al juzgado de la pensión alimenticia (art. 110, fr. V). baja_imss: presentar la baja (LSS art. 15, fr. I). finiquito: timbrarlo. renuncia: guardarla. convenio: ratificarlo (LFT art. 33)."""
+    status: Literal["done", "pending", "late"]
+    """done: existe su prueba. pending: falta. late: falta y pasó su último día."""
+    title: str
+    """Qué hay que hacer."""
+    detail: str
+    """Cómo se cumple, en una explicación."""
+    law: str | None
+    """El artículo que lo pide, o null si ninguno lo pide."""
+    due_date: str | None
+    """Su último día (AAAA-MM-DD), o null si la ley no pone plazo."""
+    document: str | None
+    """El documento (edo_…) que lo prueba o el que falta terminar."""
+
+
+class EmployeeExitSteps(TypedDict):
+    """Lo que falta de la salida de un empleado, con el plazo de cada paso."""
+    object: Literal["employee_exit_steps"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    employee: str
+    """El empleado (emp_…)."""
+    end_date: str | None
+    """Su último día trabajado, o null si sigue activo."""
+    next_due_date: str | None
+    """El plazo más próximo de lo que falta (AAAA-MM-DD), o null."""
+    steps: list[EmployeeExitStepsStepsItem]
+    """Los pasos de su salida, primero los que tienen plazo."""
+
+
 class BudgetLinesItem(TypedDict):
     account: str
     """El número de cuenta."""
@@ -21775,8 +22459,8 @@ class Settlement(TypedDict):
     """La suma de sus operaciones por tipo, con su signo: positivo lo que el origen debe, negativo lo que quitó."""
     difference: float
     """opening_balance más totals, menos payout y closing_balance. Debe ser 0: si no, falta explicar algo."""
-    status: Literal["unbalanced", "awaiting_deposit", "ready_to_post", "outdated", "posted", "reconciled"]
-    """unbalanced (no cuadra), awaiting_deposit (falta su depósito), ready_to_post (lista para registrar), outdated (su póliza ya no coincide), posted (registrada) o reconciled (con su depósito y sin nada que registrar)."""
+    status: Literal["unbalanced", "awaiting_deposit", "returned", "ready_to_post", "outdated", "posted", "reconciled"]
+    """unbalanced (no cuadra), awaiting_deposit (falta su depósito), returned (el banco devolvió el depósito al origen: no hay nada que ligar), ready_to_post (lista para registrar), outdated (su póliza ya no coincide), posted (registrada) o reconciled (con su depósito y sin nada que registrar)."""
     deposit: SettlementDeposit | None
     """El depósito del banco que explica, o null."""
     suggested_deposits: list[SettlementSuggestedDepositsItem] | None
@@ -21854,6 +22538,54 @@ class SettlementOperation(TypedDict):
     """Su pedido o ticket, o null."""
     invoice: str | None
     """El UUID de la factura que la ampara, o null."""
+
+
+class SettlementConnectionProblem(TypedDict):
+    code: Literal["reconnect", "account_changed", "report_columns", "origin_unavailable"]
+    """reconnect (hay que conectar la cuenta de nuevo), account_changed (el RFC conectó otra cuenta: enciéndala otra vez), report_columns (a su reporte de Mercado Pago le faltan columnas) u origin_unavailable (el origen no respondió; se reintenta solo)."""
+    message: str
+    """Qué pasó y cómo resolverlo."""
+
+
+class SettlementConnectionSkippedDepositsItem(TypedDict):
+    reference: str
+    """El identificador del depósito en el origen."""
+    date: str
+    """El día del depósito (AAAA-MM-DD)."""
+    amount: float
+    """Lo depositado."""
+    currency: str
+    """La moneda."""
+    reason: Literal["manual_payout", "unbalanced", "currency", "too_large"]
+    """manual_payout (un retiro a mano no dice qué ventas trae), unbalanced (sus operaciones no suman lo depositado), currency (una moneda que no se lee) o too_large (demasiadas operaciones: mándelas con POST /v1/settlements)."""
+
+
+class SettlementConnection(TypedDict):
+    """Una cuenta de Stripe o Mercado Pago cuyos depósitos pueden llegar solos como liquidaciones."""
+    object: Literal["settlement_connection"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor."""
+    origin: Literal["stripe", "mercado_pago"]
+    """De quién es la cuenta."""
+    connected: bool
+    """Si el emisor tiene conectada una cuenta (se conecta en la app, en Cobros en línea)."""
+    account: str | None
+    """El nombre de la cuenta, si el origen lo da."""
+    enabled: bool
+    """Si sus depósitos llegan solos."""
+    since: str | None
+    """Desde qué día se traen (AAAA-MM-DD)."""
+    last_read_at: str | None
+    """Cuándo se leyó completa por última vez."""
+    preparing: bool
+    """Mercado Pago está preparando el reporte."""
+    problem: SettlementConnectionProblem | None
+    """Por qué no se está leyendo, o null."""
+    skipped_deposits: list[SettlementConnectionSkippedDepositsItem]
+    """Los depósitos que no se trajeron, y por qué."""
 
 
 class SettlementWithholdingsMonthsItemReported(TypedDict):
@@ -24522,6 +25254,17 @@ class SettlementOperationList(TypedDict):
     """La ruta de esta lista."""
 
 
+class SettlementConnectionList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[SettlementConnection]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
 class PurchaseReceiptList(TypedDict):
     object: Literal["list"]
     """Qué tipo de objeto es («invoice», «customer»…)."""
@@ -24669,6 +25412,61 @@ class RepseContractList(TypedDict):
     object: Literal["list"]
     """Qué tipo de objeto es («invoice», «customer»…)."""
     data: list[RepseContract]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class RiskCaseList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[RiskCase]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class RiskPremiumList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[RiskPremium]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class StandingJobList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[StandingJob]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class EmployeeDocumentList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[EmployeeDocument]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class EmployeeDocumentTemplateList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[EmployeeDocumentTemplate]
     """Los objetos de esta página."""
     has_more: bool
     """true si hay más: pida la siguiente con starting_after igual al id del último."""
@@ -29485,6 +30283,30 @@ class PostSettlementParams(TypedDict):
     """true para rehacer una póliza que ya no coincide con la liquidación (status outdated)."""
 
 
+class ListSettlementConnectionsParams(TypedDict):
+    """Los parámetros de GET /v1/settlement_connections."""
+    issuer: NotRequired[str]
+    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+
+
+class EnableSettlementConnectionParams(TypedDict):
+    issuer: NotRequired[str]
+    """Emisor (iss_…). Si la llave tiene un solo emisor o la cuenta tiene uno solo, puede omitirse."""
+    since: str
+    """Desde qué día traer los depósitos (AAAA-MM-DD), hasta 5 años atrás. Los que ya estaban no se repiten."""
+
+
+class DisableSettlementConnectionParams(TypedDict):
+    """Los parámetros de DELETE /v1/settlement_connections/{origin}."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+
+
+class RunSettlementConnectionParams(TypedDict):
+    issuer: NotRequired[str]
+    """Emisor (iss_…). Si la llave tiene un solo emisor o la cuenta tiene uno solo, puede omitirse."""
+
+
 class GetSettlementWithholdingsParams(TypedDict):
     """Los parámetros de GET /v1/settlement_withholdings."""
     issuer: NotRequired[str]
@@ -30999,6 +31821,8 @@ class UpdateEmployeeNoticeSettingsParams(TypedDict):
     """Cuando se abre una encuesta NOM-035 o de clima para él (POST /v1/climate_surveys/{id}/open)."""
     review: NotRequired[bool]
     """Cuando se abre un ciclo de Desempeño con evaluaciones que le toca hacer (POST /v1/review_cycles/{id}/open)."""
+    document: NotRequired[bool]
+    """Cuando se le envía un documento para firmar (POST /v1/employee_documents/{id}/send)."""
     sign_reminder_days: NotRequired[int]
     """Si un recibo sigue sin firmar de recibido estos días después de timbrarse, se le recuerda una vez. 0: nunca."""
     email_fallback: NotRequired[bool]
@@ -31257,6 +32081,13 @@ class PreviewPayrollReceiptParams(TypedDict):
     """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
 
 
+class CreateExtraordinaryPayrollReceiptParamsLoansItem(TypedDict):
+    deduction: str
+    """El préstamo o anticipo (edd_…, kind prestamo o anticipo en GET /v1/employee_deductions)."""
+    amount: float
+    """Lo que se le descuenta en este finiquito, en pesos."""
+
+
 class CreateExtraordinaryPayrollReceiptParams(TypedDict):
     employee: str
     """El empleado (emp_…)."""
@@ -31282,12 +32113,23 @@ class CreateExtraordinaryPayrollReceiptParams(TypedDict):
     """finiquito: los días de vacaciones de años de servicio cumplidos que no disfrutó ni han prescrito; se pagan con su prima vacacional. Por omisión, pending_days de sus vacaciones."""
     daily_commissions: NotRequired[float]
     """aguinaldo y finiquito: lo que el empleado gana en comisiones por día, en promedio del último año (LFT art. 289); se suma a su salario diario en todo el cálculo. Por omisión, el promedio de las comisiones (028) de sus recibos timbrados; 0 las deja fuera."""
+    loans: NotRequired[list[CreateExtraordinaryPayrollReceiptParamsLoansItem]]
+    """finiquito: lo que se descuenta de los préstamos y anticipos que debe. Sin loans no se descuenta nada. Entre todos, hasta un mes de salario (LFT art. 110 fr. I) y sin pasar del neto; no se permite a quien gana el salario mínimo (art. 97) ni con exit_reason death."""
+    loans_agreed: NotRequired[bool]
+    """finiquito con loans: true si el empleado está de acuerdo con el descuento (LFT art. 110 fr. I). Obligatorio para timbrar, no para calcular."""
     send_email: NotRequired[bool]
     """true para mandar el PDF y el XML por correo al timbrar, con el diseño de Fiscalisto. Por omisión no se envía. A un cliente con «Enviar al timbrar: Nunca» no se le envía aunque sea true: warnings lo dice y POST /v1/invoices/{id}/send sí se la manda."""
     metadata: NotRequired[dict[str, str]]
     """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
     confirmation_token: NotRequired[str]
     """El confirmation_token de POST /v1/payroll_receipts/extraordinary/preview: timbra solo si el recibo calculado ahora es el que revisó (si no, 409 payroll_calculation_changed)."""
+
+
+class PreviewExtraordinaryPayrollReceiptParamsLoansItem(TypedDict):
+    deduction: str
+    """El préstamo o anticipo (edd_…, kind prestamo o anticipo en GET /v1/employee_deductions)."""
+    amount: float
+    """Lo que se le descuenta en este finiquito, en pesos."""
 
 
 class PreviewExtraordinaryPayrollReceiptParams(TypedDict):
@@ -31315,6 +32157,10 @@ class PreviewExtraordinaryPayrollReceiptParams(TypedDict):
     """finiquito: los días de vacaciones de años de servicio cumplidos que no disfrutó ni han prescrito; se pagan con su prima vacacional. Por omisión, pending_days de sus vacaciones."""
     daily_commissions: NotRequired[float]
     """aguinaldo y finiquito: lo que el empleado gana en comisiones por día, en promedio del último año (LFT art. 289); se suma a su salario diario en todo el cálculo. Por omisión, el promedio de las comisiones (028) de sus recibos timbrados; 0 las deja fuera."""
+    loans: NotRequired[list[PreviewExtraordinaryPayrollReceiptParamsLoansItem]]
+    """finiquito: lo que se descuenta de los préstamos y anticipos que debe. Sin loans no se descuenta nada. Entre todos, hasta un mes de salario (LFT art. 110 fr. I) y sin pasar del neto; no se permite a quien gana el salario mínimo (art. 97) ni con exit_reason death."""
+    loans_agreed: NotRequired[bool]
+    """finiquito con loans: true si el empleado está de acuerdo con el descuento (LFT art. 110 fr. I). Obligatorio para timbrar, no para calcular."""
     send_email: NotRequired[bool]
     """true para mandar el PDF y el XML por correo al timbrar, con el diseño de Fiscalisto. Por omisión no se envía. A un cliente con «Enviar al timbrar: Nunca» no se le envía aunque sea true: warnings lo dice y POST /v1/invoices/{id}/send sí se la manda."""
     metadata: NotRequired[dict[str, str]]
@@ -32076,6 +32922,511 @@ class GetRepseReturnParams(TypedDict):
     """Los parámetros de GET /v1/repse_returns/{period}."""
     issuer: NotRequired[str]
     """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+
+
+class CreateRiskCaseParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    employee: NotRequired[str | None]
+    """El empleado que lo tuvo (emp_…). De él salen el nombre, el NSS, la CURP y el registro patronal que no mande. Sin él, mande worker_name."""
+    worker_name: NotRequired[str | None]
+    """El nombre de quien lo tuvo, si no es un empleado de Nómina."""
+    social_security_number: NotRequired[str | None]
+    """Su NSS. Por omisión, el del empleado."""
+    curp: NotRequired[str | None]
+    """Su CURP. Por omisión, la del empleado."""
+    employer_registration: NotRequired[str | None]
+    """El registro patronal donde ocurrió, de los del emisor. Por omisión, el del empleado o el principal."""
+    kind: Literal["accidente", "enfermedad", "trayecto"]
+    """accidente (accidente de trabajo), enfermedad (enfermedad de trabajo) o trayecto (accidente entre su casa y el trabajo, que no cuenta para la prima: LSS art. 72)."""
+    stage: NotRequired[Literal["caso", "recaida", "revision"]]
+    """caso (uno nuevo, por omisión), recaida (solo sus días subsidiados) o revision (solo lo que aumentó el porcentaje de incapacidad permanente). RACERF art. 37."""
+    occurred_on: str
+    """Cuándo ocurrió (AAAA-MM-DD)."""
+    ended_on: NotRequired[str | None]
+    """Cuándo terminó: el alta, el dictamen de incapacidad permanente o la defunción. null mientras siga abierto. El caso cuenta en el año en que termina."""
+    subsidized_days: NotRequired[int]
+    """Días subsidiados por incapacidad temporal, de sus certificados. Por omisión 0."""
+    permanent_disability_percent: NotRequired[float]
+    """Incapacidad permanente del dictamen del IMSS, en por ciento, de 0 a 100: 15 es 15%. Por omisión 0."""
+    death: NotRequired[bool]
+    """true si la persona falleció por este riesgo."""
+    folio: NotRequired[str | None]
+    """El folio del IMSS."""
+    note: NotRequired[str | None]
+    """Una nota."""
+
+
+# Los parámetros de GET /v1/risk_cases.
+ListRiskCasesParams = TypedDict(
+    "ListRiskCasesParams",
+    {
+        "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
+        "issuer": "NotRequired[str]",
+        "year": "NotRequired[int]",
+        "employer_registration": "NotRequired[str]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class UpdateRiskCaseParams(TypedDict):
+    employee: NotRequired[str | None]
+    """El empleado que lo tuvo (emp_…). De él salen el nombre, el NSS, la CURP y el registro patronal que no mande. Sin él, mande worker_name."""
+    worker_name: NotRequired[str | None]
+    """El nombre de quien lo tuvo, si no es un empleado de Nómina."""
+    social_security_number: NotRequired[str | None]
+    """Su NSS. Por omisión, el del empleado."""
+    curp: NotRequired[str | None]
+    """Su CURP. Por omisión, la del empleado."""
+    employer_registration: NotRequired[str | None]
+    """El registro patronal donde ocurrió, de los del emisor. Por omisión, el del empleado o el principal."""
+    kind: NotRequired[Literal["accidente", "enfermedad", "trayecto"]]
+    """accidente (accidente de trabajo), enfermedad (enfermedad de trabajo) o trayecto (accidente entre su casa y el trabajo, que no cuenta para la prima: LSS art. 72)."""
+    stage: NotRequired[Literal["caso", "recaida", "revision"]]
+    """caso (uno nuevo, por omisión), recaida (solo sus días subsidiados) o revision (solo lo que aumentó el porcentaje de incapacidad permanente). RACERF art. 37."""
+    occurred_on: NotRequired[str]
+    """Cuándo ocurrió (AAAA-MM-DD)."""
+    ended_on: NotRequired[str | None]
+    """Cuándo terminó: el alta, el dictamen de incapacidad permanente o la defunción. null mientras siga abierto. El caso cuenta en el año en que termina."""
+    subsidized_days: NotRequired[int]
+    """Días subsidiados por incapacidad temporal, de sus certificados. Por omisión 0."""
+    permanent_disability_percent: NotRequired[float]
+    """Incapacidad permanente del dictamen del IMSS, en por ciento, de 0 a 100: 15 es 15%. Por omisión 0."""
+    death: NotRequired[bool]
+    """true si la persona falleció por este riesgo."""
+    folio: NotRequired[str | None]
+    """El folio del IMSS."""
+    note: NotRequired[str | None]
+    """Una nota."""
+
+
+class GetRiskPremiumFiguresParams(TypedDict):
+    """Los parámetros de GET /v1/risk_premiums/figures."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    year: NotRequired[int]
+    """El año que se revisa, desde 2020. Por omisión, en enero y febrero el que terminó; después, el actual."""
+    employer_registration: NotRequired[str]
+    """Solo las de este registro patronal."""
+
+
+class PreviewRiskPremiumParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    year: int
+    """El año que se revisa, de enero a diciembre. Su prima rige desde el 1 de marzo del siguiente."""
+    employer_registrations: list[str]
+    """El registro patronal. Los que tiene en un mismo municipio, o en la Ciudad de México, van juntos; los de otro municipio, aparte (RACERF art. 32 fr. VIII)."""
+    method: NotRequired[Literal["siniestralidad", "media"]]
+    """siniestralidad (por omisión: la fórmula del art. 72 de la LSS) o media (la prima media de su clase, solo con menos de 10 trabajadores)."""
+    risk_class: NotRequired[int | None]
+    """Con media: la clase de riesgo de su actividad, de 1 (clase I) a 5 (clase V)."""
+    accredited_safety_system: NotRequired[bool]
+    """true si la STPS acreditó su sistema de administración y seguridad en el trabajo: el factor de prima es 2.2 en vez de 2.3 (RACERF art. 39)."""
+    subsidized_days: NotRequired[int]
+    """Días subsidiados del año. Por omisión, los de los casos que terminaron en él."""
+    permanent_disability_percent: NotRequired[float]
+    """Suma de las incapacidades permanentes del año, en por ciento: 15 es 15%, y dos de 60% suman 120. Por omisión, la de los casos."""
+    deaths: NotRequired[int]
+    """Defunciones del año por riesgos de trabajo. Por omisión, las de los casos."""
+    insured_days: NotRequired[float]
+    """Días cotizados en el año por todos los trabajadores, como los da el SUA. Por omisión, los de los recibos de nómina timbrados."""
+    previous_premium: NotRequired[float]
+    """La prima que paga hasta febrero, como fracción: 0.0054355 es 0.54355%. Por omisión, la registrada. La nueva no puede subir ni bajar más de 0.01, un punto (LSS art. 74)."""
+
+
+class CreateRiskPremiumParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    year: int
+    """El año que se revisa, de enero a diciembre. Su prima rige desde el 1 de marzo del siguiente."""
+    employer_registrations: list[str]
+    """El registro patronal. Los que tiene en un mismo municipio, o en la Ciudad de México, van juntos; los de otro municipio, aparte (RACERF art. 32 fr. VIII)."""
+    method: NotRequired[Literal["siniestralidad", "media"]]
+    """siniestralidad (por omisión: la fórmula del art. 72 de la LSS) o media (la prima media de su clase, solo con menos de 10 trabajadores)."""
+    risk_class: NotRequired[int | None]
+    """Con media: la clase de riesgo de su actividad, de 1 (clase I) a 5 (clase V)."""
+    accredited_safety_system: NotRequired[bool]
+    """true si la STPS acreditó su sistema de administración y seguridad en el trabajo: el factor de prima es 2.2 en vez de 2.3 (RACERF art. 39)."""
+    subsidized_days: NotRequired[int]
+    """Días subsidiados del año. Por omisión, los de los casos que terminaron en él."""
+    permanent_disability_percent: NotRequired[float]
+    """Suma de las incapacidades permanentes del año, en por ciento: 15 es 15%, y dos de 60% suman 120. Por omisión, la de los casos."""
+    deaths: NotRequired[int]
+    """Defunciones del año por riesgos de trabajo. Por omisión, las de los casos."""
+    insured_days: NotRequired[float]
+    """Días cotizados en el año por todos los trabajadores, como los da el SUA. Por omisión, los de los recibos de nómina timbrados."""
+    previous_premium: NotRequired[float]
+    """La prima que paga hasta febrero, como fracción: 0.0054355 es 0.54355%. Por omisión, la registrada. La nueva no puede subir ni bajar más de 0.01, un punto (LSS art. 74)."""
+    filed_on: NotRequired[str | None]
+    """El día en que presentó la determinación al IMSS, en IDSE o SUA. null u omitido si falta presentarla."""
+    folio: NotRequired[str | None]
+    """El folio del acuse del IMSS."""
+
+
+# Los parámetros de GET /v1/risk_premiums.
+ListRiskPremiumsParams = TypedDict(
+    "ListRiskPremiumsParams",
+    {
+        "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
+        "issuer": "NotRequired[str]",
+        "year": "NotRequired[int]",
+        "employer_registration": "NotRequired[str]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class CreateStandingJobParamsWorkday(TypedDict):
+    start: str
+    """La entrada (HH:MM)."""
+    end: str
+    """La salida (HH:MM), con las horas extra. Si es a la misma hora de la entrada o antes, es del día siguiente."""
+    meal_start: NotRequired[str | None]
+    """Cuándo empieza la comida (HH:MM). Va con meal_end."""
+    meal_end: NotRequired[str | None]
+    """Cuándo termina la comida (HH:MM)."""
+
+
+class CreateStandingJobParamsBreaksItem(TypedDict):
+    start: str
+    """La hora en que se sientan (HH:MM)."""
+    minutes: int
+    """Cuántos minutos, sin el traslado. La norma pide 10 o más (quinta, fr. III y VIII)."""
+
+
+class CreateStandingJobParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    position: str
+    """El puesto, como en los empleados. Mayúsculas y acentos no distinguen un puesto de otro."""
+    branch: NotRequired[str | None]
+    """La sucursal (brn_…), si ahí el puesto se revisa aparte. null u omitido: todas."""
+    works_standing: NotRequired[bool | None]
+    """Primera pregunta del anexo único: si quienes tienen el puesto trabajan de pie. Con false, las disposiciones no aplican al puesto. null mientras no se conteste."""
+    can_sit: NotRequired[bool | None]
+    """Segunda pregunta: si pueden hacer sus actividades sentados."""
+    seat_at_post: NotRequired[bool | None]
+    """Con can_sit true: si hay espacio en su puesto de trabajo para un asiento o silla con respaldo."""
+    seat_nearby: NotRequired[bool | None]
+    """Si no pueden sentarse o no hay espacio en el puesto: si lo hay cerca. Con false se determina un lugar alejado, dentro de las mismas instalaciones."""
+    group: NotRequired[bool]
+    """true si es un grupo que trabaja de pie permanentemente en un área común: descansa por turnos (quinta, fr. II b))."""
+    seat_place: NotRequired[str | None]
+    """Dónde está el asiento o silla con respaldo, en sus palabras."""
+    workday: NotRequired[CreateStandingJobParamsWorkday | None]
+    """La jornada. La comida cuenta como descanso y al terminar el tiempo empieza de nuevo (quinta, fr. V)."""
+    breaks: NotRequired[list[CreateStandingJobParamsBreaksItem]]
+    """Los descansos de la jornada, hasta 24. Se guardan como los mande: si no cumplen, break_problems dice por qué."""
+    agreed_on: NotRequired[str | None]
+    """El día en que acordó con las personas trabajadoras el lugar y los descansos (anexo único), o null."""
+    informed_on: NotRequired[str | None]
+    """El día en que les informó los riesgos y las medidas de prevención (quinta, fr. IX), o null."""
+    signaled: NotRequired[bool]
+    """true si el área de los asientos está señalizada (quinta, fr. X)."""
+    in_work_rules: NotRequired[bool]
+    """true si las medidas ya están en el Reglamento Interior de Trabajo (quinta, fr. IV)."""
+    in_safety_diagnosis: NotRequired[bool]
+    """true si ya están en el diagnóstico de la NOM-030-STPS-2009 (quinta, fr. IV)."""
+    note: NotRequired[str | None]
+    """Las características del puesto: espacio, tipo de piso, tiempo de pie, calzado (quinta, fr. VI)."""
+
+
+# Los parámetros de GET /v1/standing_jobs.
+ListStandingJobsParams = TypedDict(
+    "ListStandingJobsParams",
+    {
+        "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
+        "issuer": "NotRequired[str]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class ListStandingJobPositionsParams(TypedDict):
+    """Los parámetros de GET /v1/standing_jobs/positions."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+
+
+class PreviewStandingJobParamsWorkday(TypedDict):
+    start: str
+    """La entrada (HH:MM)."""
+    end: str
+    """La salida (HH:MM), con las horas extra. Si es a la misma hora de la entrada o antes, es del día siguiente."""
+    meal_start: NotRequired[str | None]
+    """Cuándo empieza la comida (HH:MM). Va con meal_end."""
+    meal_end: NotRequired[str | None]
+    """Cuándo termina la comida (HH:MM)."""
+
+
+class PreviewStandingJobParamsBreaksItem(TypedDict):
+    start: str
+    """La hora en que se sientan (HH:MM)."""
+    minutes: int
+    """Cuántos minutos, sin el traslado. La norma pide 10 o más (quinta, fr. III y VIII)."""
+
+
+class PreviewStandingJobParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    works_standing: NotRequired[bool | None]
+    """Primera pregunta del anexo único: si quienes tienen el puesto trabajan de pie. Con false, las disposiciones no aplican al puesto. null mientras no se conteste."""
+    can_sit: NotRequired[bool | None]
+    """Segunda pregunta: si pueden hacer sus actividades sentados."""
+    seat_at_post: NotRequired[bool | None]
+    """Con can_sit true: si hay espacio en su puesto de trabajo para un asiento o silla con respaldo."""
+    seat_nearby: NotRequired[bool | None]
+    """Si no pueden sentarse o no hay espacio en el puesto: si lo hay cerca. Con false se determina un lugar alejado, dentro de las mismas instalaciones."""
+    group: NotRequired[bool]
+    """true si es un grupo que trabaja de pie permanentemente en un área común: descansa por turnos (quinta, fr. II b))."""
+    workday: NotRequired[PreviewStandingJobParamsWorkday | None]
+    """La jornada. La comida cuenta como descanso y al terminar el tiempo empieza de nuevo (quinta, fr. V)."""
+    breaks: NotRequired[list[PreviewStandingJobParamsBreaksItem]]
+    """Los descansos que quiere revisar. Sin ellos, los propone."""
+    interval_minutes: NotRequired[int]
+    """Para proponerlos: cuántos minutos de pie a lo más, de 15 a 150 (el máximo de la quinta, fr. III). Por omisión, 120."""
+    break_minutes: NotRequired[int]
+    """Para proponerlos: cuánto dura cada uno, de 10 (el mínimo de la quinta, fr. III) a 120 minutos. Por omisión, 10."""
+
+
+class UpdateStandingJobParamsWorkday(TypedDict):
+    start: str
+    """La entrada (HH:MM)."""
+    end: str
+    """La salida (HH:MM), con las horas extra. Si es a la misma hora de la entrada o antes, es del día siguiente."""
+    meal_start: NotRequired[str | None]
+    """Cuándo empieza la comida (HH:MM). Va con meal_end."""
+    meal_end: NotRequired[str | None]
+    """Cuándo termina la comida (HH:MM)."""
+
+
+class UpdateStandingJobParamsBreaksItem(TypedDict):
+    start: str
+    """La hora en que se sientan (HH:MM)."""
+    minutes: int
+    """Cuántos minutos, sin el traslado. La norma pide 10 o más (quinta, fr. III y VIII)."""
+
+
+class UpdateStandingJobParams(TypedDict):
+    position: NotRequired[str]
+    """El puesto, como en los empleados. Mayúsculas y acentos no distinguen un puesto de otro."""
+    branch: NotRequired[str | None]
+    """La sucursal (brn_…), si ahí el puesto se revisa aparte. null u omitido: todas."""
+    works_standing: NotRequired[bool | None]
+    """Primera pregunta del anexo único: si quienes tienen el puesto trabajan de pie. Con false, las disposiciones no aplican al puesto. null mientras no se conteste."""
+    can_sit: NotRequired[bool | None]
+    """Segunda pregunta: si pueden hacer sus actividades sentados."""
+    seat_at_post: NotRequired[bool | None]
+    """Con can_sit true: si hay espacio en su puesto de trabajo para un asiento o silla con respaldo."""
+    seat_nearby: NotRequired[bool | None]
+    """Si no pueden sentarse o no hay espacio en el puesto: si lo hay cerca. Con false se determina un lugar alejado, dentro de las mismas instalaciones."""
+    group: NotRequired[bool]
+    """true si es un grupo que trabaja de pie permanentemente en un área común: descansa por turnos (quinta, fr. II b))."""
+    seat_place: NotRequired[str | None]
+    """Dónde está el asiento o silla con respaldo, en sus palabras."""
+    workday: NotRequired[UpdateStandingJobParamsWorkday | None]
+    """La jornada. La comida cuenta como descanso y al terminar el tiempo empieza de nuevo (quinta, fr. V)."""
+    breaks: NotRequired[list[UpdateStandingJobParamsBreaksItem]]
+    """Los descansos de la jornada, hasta 24. Se guardan como los mande: si no cumplen, break_problems dice por qué."""
+    agreed_on: NotRequired[str | None]
+    """El día en que acordó con las personas trabajadoras el lugar y los descansos (anexo único), o null."""
+    informed_on: NotRequired[str | None]
+    """El día en que les informó los riesgos y las medidas de prevención (quinta, fr. IX), o null."""
+    signaled: NotRequired[bool]
+    """true si el área de los asientos está señalizada (quinta, fr. X)."""
+    in_work_rules: NotRequired[bool]
+    """true si las medidas ya están en el Reglamento Interior de Trabajo (quinta, fr. IV)."""
+    in_safety_diagnosis: NotRequired[bool]
+    """true si ya están en el diagnóstico de la NOM-030-STPS-2009 (quinta, fr. IV)."""
+    note: NotRequired[str | None]
+    """Las características del puesto: espacio, tipo de piso, tiempo de pie, calzado (quinta, fr. VI)."""
+
+
+class CreateEmployeeDocumentParams(TypedDict):
+    employee: str
+    """El empleado (emp_…)."""
+    kind: Literal["contrato", "anexo", "teletrabajo", "aviso", "convenio", "rescision", "constancia", "otro"]
+    """Qué documento es. La renuncia no está: la escribe el trabajador en «Mi nómina»."""
+    title: NotRequired[str | None]
+    """El título del documento. null u omitido: el nombre de su tipo."""
+    text: NotRequired[str]
+    """El texto, en Markdown sencillo: títulos con «## », listas con «- » o «1. » y **negritas**. Los campos entre llaves, como {{empleado}}, {{puesto}} o {{salario_diario}}, toman el dato de la nómina."""
+    representative: NotRequired[str | None]
+    """El nombre completo de quien firma por la empresa. Hace falta para enviarlo."""
+    signers: NotRequired[list[Literal["employee", "employer"]]]
+    """Quién firma, solo en aviso y otro: employee, employer o los dos (por omisión). Los demás tipos ya lo tienen definido."""
+    dated_on: NotRequired[str | None]
+    """Cuándo se firma o se expide (AAAA-MM-DD). Por omisión, hoy."""
+    expires_on: NotRequired[str | None]
+    """Hasta cuándo vale (AAAA-MM-DD), o null."""
+    note: NotRequired[str | None]
+    """Una nota para su equipo. El empleado no la ve."""
+    template: NotRequired[str]
+    """Un texto guardado (edt_…) para empezar, en lugar de text. Debe ser del mismo tipo."""
+    replaces: NotRequired[str | None]
+    """El documento (edo_…) del mismo empleado que este reemplaza."""
+
+
+# Los parámetros de GET /v1/employee_documents.
+ListEmployeeDocumentsParams = TypedDict(
+    "ListEmployeeDocumentsParams",
+    {
+        "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
+        "issuer": "NotRequired[str]",
+        "employee": "NotRequired[str]",
+        "status": "NotRequired[Literal[\"draft\", \"sent\", \"signed\", \"paper\", \"file\", \"void\"]]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class UploadEmployeeDocumentParams(TypedDict):
+    employee: str
+    """El empleado (emp_…)."""
+    kind: Literal["identificacion", "curp", "constancia_fiscal", "nss", "domicilio", "acta", "cuenta", "infonavit", "estudios", "licencia", "medico", "alta_imss", "acuse_rescision", "convenio_ratificado", "aviso_pension", "otro_archivo", "contrato", "anexo", "teletrabajo", "aviso", "convenio", "rescision", "constancia", "otro", "renuncia"]
+    """Qué es. Un archivo del expediente (identificacion, curp, domicilio…) queda como file; un documento firmado en papel (contrato, convenio, renuncia…), como paper."""
+    file: str
+    """El archivo en base64: PDF, imagen, Word o Excel."""
+    file_name: str
+    """El nombre del archivo con su extensión, por ejemplo contrato.pdf."""
+    title: NotRequired[str | None]
+    """El título del documento. null u omitido: el nombre de su tipo."""
+    dated_on: NotRequired[str | None]
+    """Cuándo se firma o se expide (AAAA-MM-DD), o null."""
+    expires_on: NotRequired[str | None]
+    """Hasta cuándo vale (AAAA-MM-DD), o null."""
+    note: NotRequired[str | None]
+    """Una nota para su equipo. El empleado no la ve."""
+
+
+class GetEmployeeRequiredFilesParams(TypedDict):
+    """Los parámetros de GET /v1/employee_documents/required_files."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+
+
+class UpdateEmployeeRequiredFilesParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    kinds: list[Literal["identificacion", "curp", "constancia_fiscal", "nss", "domicilio", "acta", "cuenta", "infonavit", "estudios", "licencia", "medico", "alta_imss", "acuse_rescision", "convenio_ratificado", "aviso_pension", "otro_archivo"]]
+    """Los archivos que pide a cada empleado. Reemplaza la lista; [] no pide nada."""
+
+
+class UpdateEmployeeDocumentParams(TypedDict):
+    kind: NotRequired[Literal["contrato", "anexo", "teletrabajo", "aviso", "convenio", "rescision", "constancia", "otro"]]
+    """Qué documento es. La renuncia no está: la escribe el trabajador en «Mi nómina»."""
+    title: NotRequired[str | None]
+    """El título del documento. null u omitido: el nombre de su tipo."""
+    text: NotRequired[str]
+    """El texto, en Markdown sencillo: títulos con «## », listas con «- » o «1. » y **negritas**. Los campos entre llaves, como {{empleado}}, {{puesto}} o {{salario_diario}}, toman el dato de la nómina."""
+    representative: NotRequired[str | None]
+    """El nombre completo de quien firma por la empresa. Hace falta para enviarlo."""
+    signers: NotRequired[list[Literal["employee", "employer"]]]
+    """Quién firma, solo en aviso y otro: employee, employer o los dos (por omisión). Los demás tipos ya lo tienen definido."""
+    dated_on: NotRequired[str | None]
+    """Cuándo se firma o se expide (AAAA-MM-DD). Por omisión, hoy."""
+    expires_on: NotRequired[str | None]
+    """Hasta cuándo vale (AAAA-MM-DD), o null."""
+    note: NotRequired[str | None]
+    """Una nota para su equipo. El empleado no la ve."""
+
+
+class SendEmployeeDocumentParams(TypedDict):
+    content_hash: str
+    """El content_hash del borrador que revisó. Si el texto o sus datos cambiaron desde entonces, no se envía."""
+
+
+class WithdrawEmployeeDocumentParams(TypedDict):
+    reason: str
+    """Por qué se retira. Queda en la historia del documento."""
+
+
+class CreateEmployeeDocumentTemplateParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    kind: Literal["contrato", "anexo", "teletrabajo", "aviso", "convenio", "rescision", "constancia", "otro"]
+    """Para qué documento es."""
+    name: str
+    """Cómo se llama en su lista de textos."""
+    text: str
+    """El texto, en Markdown sencillo: títulos con «## », listas con «- » o «1. » y **negritas**. Los campos entre llaves, como {{empleado}}, {{puesto}} o {{salario_diario}}, toman el dato de la nómina."""
+
+
+class ListEmployeeDocumentTemplatesParams(TypedDict):
+    """Los parámetros de GET /v1/employee_document_templates."""
+    limit: NotRequired[int]
+    """Cuántos por página, de 1 a 100. Por omisión 10."""
+    starting_after: NotRequired[str]
+    """El id del último de la página anterior, para la siguiente."""
+    issuer: NotRequired[str]
+    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+
+
+class UpdateEmployeeDocumentTemplateParams(TypedDict):
+    kind: NotRequired[Literal["contrato", "anexo", "teletrabajo", "aviso", "convenio", "rescision", "constancia", "otro"]]
+    """Para qué documento es."""
+    name: NotRequired[str]
+    """Cómo se llama en su lista de textos."""
+    text: NotRequired[str]
+    """El texto, en Markdown sencillo: títulos con «## », listas con «- » o «1. » y **negritas**. Los campos entre llaves, como {{empleado}}, {{puesto}} o {{salario_diario}}, toman el dato de la nómina."""
+
+
+class UpdateEmployeeContractDataParamsBeneficiariesItem(TypedDict):
+    name: str
+    """El nombre del beneficiario."""
+    relation: NotRequired[str]
+    """El parentesco o la relación."""
+    share_percent: float
+    """Su porcentaje, de 0 a 100."""
+
+
+class UpdateEmployeeContractDataParams(TypedDict):
+    nationality: NotRequired[str | None]
+    """La nacionalidad (art. 25, fr. I)."""
+    marital_status: NotRequired[str | None]
+    """El estado civil (art. 25, fr. I)."""
+    address: NotRequired[str | None]
+    """El domicilio del trabajador (art. 25, fr. I)."""
+    phone: NotRequired[str | None]
+    """Su teléfono."""
+    duties: NotRequired[str | None]
+    """Los servicios que presta, con la mayor precisión posible (art. 25, fr. III)."""
+    work_place: NotRequired[str | None]
+    """El lugar o los lugares de trabajo (art. 25, fr. IV)."""
+    schedule: NotRequired[str | None]
+    """El horario, en palabras (art. 25, fr. V)."""
+    weekly_hours: NotRequired[float | None]
+    """Las horas a la semana (art. 25, fr. V)."""
+    rest_days: NotRequired[str | None]
+    """Los días de descanso (art. 25, fr. IX)."""
+    pay_place: NotRequired[str | None]
+    """El lugar de pago (art. 25, fr. VII)."""
+    pay_day: NotRequired[str | None]
+    """El día de pago (art. 25, fr. VII)."""
+    beneficiaries: NotRequired[list[UpdateEmployeeContractDataParamsBeneficiariesItem]]
+    """A quién se pagan salarios y prestaciones si el trabajador muere o desaparece (arts. 25, fr. X, y 501). Reemplaza la lista."""
+    emergency_name: NotRequired[str | None]
+    """A quién llamar en una emergencia."""
+    emergency_phone: NotRequired[str | None]
+    """El teléfono de esa persona."""
 
 
 class GetPayrollOrgChartParams(TypedDict):

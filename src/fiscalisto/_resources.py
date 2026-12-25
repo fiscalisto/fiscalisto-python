@@ -158,6 +158,8 @@ if TYPE_CHECKING:
         CreateCustomerParams,
         CreateDirectPurchaseParams,
         CreateEmployeeDeductionParams,
+        CreateEmployeeDocumentParams,
+        CreateEmployeeDocumentTemplateParams,
         CreateEmployeeImportParams,
         CreateEmployeeParams,
         CreateEmployeeRaiseParams,
@@ -225,6 +227,8 @@ if TYPE_CHECKING:
         CreateRetentionParams,
         CreateReviewCycleParams,
         CreateReviewObjectiveParams,
+        CreateRiskCaseParams,
+        CreateRiskPremiumParams,
         CreateRoleParams,
         CreateRuleParams,
         CreateSalesOrderDeliveryParams,
@@ -234,6 +238,7 @@ if TYPE_CHECKING:
         CreateSatReviewParams,
         CreateSettlementParams,
         CreateShareMovementParams,
+        CreateStandingJobParams,
         CreateStockAdjustmentParams,
         CreateStockCountParams,
         CreateStockTransferParams,
@@ -281,6 +286,7 @@ if TYPE_CHECKING:
         DeliverTrainingCertificatesParams,
         DepreciationReconciliation,
         Diot,
+        DisableSettlementConnectionParams,
         DismissPendingItemParams,
         DisposeFixedAssetParams,
         DistributePtuParams,
@@ -288,14 +294,20 @@ if TYPE_CHECKING:
         DuplicateInvoiceParams,
         ElectronicAccountingReceipts,
         Employee,
+        EmployeeContractData,
         EmployeeDeduction,
         EmployeeDeductionList,
+        EmployeeDocument,
+        EmployeeDocumentTemplate,
+        EmployeeExitSteps,
         EmployeeImport,
         EmployeeNoticeSettings,
         EmployeePortal,
         EmployeeRaise,
+        EmployeeRequiredFiles,
         EmployeeTraining,
         EmployeeVacations,
+        EnableSettlementConnectionParams,
         EntryTemplate,
         EntryTemplateLines,
         EntryTemplateList,
@@ -356,6 +368,7 @@ if TYPE_CHECKING:
         GetElectronicAccountingReceiptsParams,
         GetEmployeeNoticeSettingsParams,
         GetEmployeePayStatementParams,
+        GetEmployeeRequiredFilesParams,
         GetEmployeeVacationCertificateParams,
         GetEmployeeVacationsParams,
         GetEquityChangesParams,
@@ -399,6 +412,7 @@ if TYPE_CHECKING:
         GetRetentionParams,
         GetRetentionPdfParams,
         GetRetentionXmlParams,
+        GetRiskPremiumFiguresParams,
         GetSatAnnualPreloadParams,
         GetSatCatalogParams,
         GetSatDeclarationCalendarParams,
@@ -506,6 +520,8 @@ if TYPE_CHECKING:
         ListCustomerGroupsParams,
         ListCustomersParams,
         ListEmployeeDeductionsParams,
+        ListEmployeeDocumentTemplatesParams,
+        ListEmployeeDocumentsParams,
         ListEmployeesParams,
         ListEntryTemplatesParams,
         ListEventsParams,
@@ -569,6 +585,8 @@ if TYPE_CHECKING:
         ListRetentionBatchesParams,
         ListRetentionsParams,
         ListReviewCyclesParams,
+        ListRiskCasesParams,
+        ListRiskPremiumsParams,
         ListRolesParams,
         ListRuleRunsParams,
         ListRuleVersionsParams,
@@ -585,10 +603,13 @@ if TYPE_CHECKING:
         ListSatRetentionsParams,
         ListSatReviewsParams,
         ListSettingChangesParams,
+        ListSettlementConnectionsParams,
         ListSettlementOperationsParams,
         ListSettlementsParams,
         ListShareMovementsParams,
         ListStampQueueParams,
+        ListStandingJobPositionsParams,
+        ListStandingJobsParams,
         ListStockAdjustmentsParams,
         ListStockCountLinesParams,
         ListStockCountsParams,
@@ -688,6 +709,8 @@ if TYPE_CHECKING:
         PreviewExtraordinaryPayrollReceiptParams,
         PreviewPaymentParams,
         PreviewPayrollReceiptParams,
+        PreviewRiskPremiumParams,
+        PreviewStandingJobParams,
         PriceList,
         PriceQuote,
         Product,
@@ -762,6 +785,10 @@ if TYPE_CHECKING:
         ReviewObjectiveDeleted,
         ReviewResult,
         ReviewSatInvoiceFindingsParams,
+        RiskCase,
+        RiskPremium,
+        RiskPremiumFigures,
+        RiskPremiumPreview,
         Role,
         RoleList,
         RollApiKeyParams,
@@ -772,6 +799,7 @@ if TYPE_CHECKING:
         RuleRun,
         RuleTestList,
         RuleVersionList,
+        RunSettlementConnectionParams,
         SalesOrder,
         Sandbox,
         SandboxList,
@@ -809,6 +837,7 @@ if TYPE_CHECKING:
         SearchInvoicesParams,
         SearchProductsParams,
         SelfInvoicing,
+        SendEmployeeDocumentParams,
         SendInvoiceParams,
         SendPurchaseOrderParams,
         SendQuoteParams,
@@ -829,12 +858,17 @@ if TYPE_CHECKING:
         SetTrainingResultsParams,
         SettingChange,
         Settlement,
+        SettlementConnection,
+        SettlementConnectionList,
         SettlementImport,
         SettlementOperation,
         SettlementWithholdings,
         ShareMovement,
         ShareMovementList,
         SignEfirmaParams,
+        StandingJob,
+        StandingJobPositions,
+        StandingJobPreview,
         StartCompanyFileParams,
         StartProductionOrderParams,
         StockAdjustment,
@@ -908,10 +942,14 @@ if TYPE_CHECKING:
         UpdateCustomerCollectionParams,
         UpdateCustomerGroupParams,
         UpdateCustomerParams,
+        UpdateEmployeeContractDataParams,
         UpdateEmployeeDeductionParams,
+        UpdateEmployeeDocumentParams,
+        UpdateEmployeeDocumentTemplateParams,
         UpdateEmployeeNoticeSettingsParams,
         UpdateEmployeeParams,
         UpdateEmployeePortalParams,
+        UpdateEmployeeRequiredFilesParams,
         UpdateEmployeeTrainingParams,
         UpdateEmployeeVacationsParams,
         UpdateEntryTemplateParams,
@@ -959,6 +997,7 @@ if TYPE_CHECKING:
         UpdateRequisitionParams,
         UpdateReviewCycleParams,
         UpdateReviewObjectiveParams,
+        UpdateRiskCaseParams,
         UpdateRoleParams,
         UpdateRuleParams,
         UpdateSalesOrderParams,
@@ -967,6 +1006,7 @@ if TYPE_CHECKING:
         UpdateScheduleSettingsParams,
         UpdateSelfInvoicingParams,
         UpdateShareMovementParams,
+        UpdateStandingJobParams,
         UpdateStoreConnectionParams,
         UpdateSupplierGroupParams,
         UpdateSupplierPortalRequirementParams,
@@ -980,6 +1020,7 @@ if TYPE_CHECKING:
         UpdateWebhookEndpointParams,
         UploadBranchLogoParams,
         UploadCertificateParams,
+        UploadEmployeeDocumentParams,
         UploadIssuerLogoParams,
         UploadManualEntryFileParams,
         VacationRequest,
@@ -998,6 +1039,7 @@ if TYPE_CHECKING:
         WebhookRecovery,
         WebhookTest,
         WhatsappCollectionReminderParams,
+        WithdrawEmployeeDocumentParams,
         WithdrawQuoteParams,
     )
 
@@ -3296,6 +3338,91 @@ class SettlementsResource:
         )
         return result
 
+    def connections(
+        self,
+        params: ListSettlementConnectionsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> SettlementConnectionList:
+        """Listar las conexiones automáticas de liquidaciones
+
+        Las cuentas de Stripe y Mercado Pago que el emisor ya conectó en Cobros en línea, y si sus depósitos llegan solos. Con skipped_deposits, los que no se pudieron traer y por qué.
+
+        GET /v1/settlement_connections
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/list-settlement-connections
+        """
+        result: SettlementConnectionList = self._client.request(
+            "GET", "/v1/settlement_connections", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def enable_connection(
+        self,
+        origin: str,
+        params: EnableSettlementConnectionParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> SettlementConnection:
+        """Encender una conexión automática
+
+        Desde since, cada depósito de la cuenta llega como liquidación con sus ventas, comisiones e impuestos. Fiscalisto solo lee: no confirma depósitos ni registra pólizas. Sin una cuenta conectada contesta settlement_invalid. Repetirla con otro since vuelve a leer desde ese día sin duplicar.
+
+        POST /v1/settlement_connections/{origin}
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/enable-settlement-connection
+        """
+        result: SettlementConnection = self._client.request(
+            "POST", f"/v1/settlement_connections/{_path(origin)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def disable_connection(
+        self,
+        origin: str,
+        params: DisableSettlementConnectionParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> SettlementConnection:
+        """Apagar una conexión automática
+
+        Las liquidaciones que ya trajo se quedan.
+
+        DELETE /v1/settlement_connections/{origin}
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/disable-settlement-connection
+        """
+        result: SettlementConnection = self._client.request(
+            "DELETE", f"/v1/settlement_connections/{_path(origin)}", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def run_connection(
+        self,
+        origin: str,
+        params: RunSettlementConnectionParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> SettlementConnection:
+        """Traer los depósitos ahora
+
+        Lee la cuenta en ese momento, hasta 20 segundos; lo que falte sigue solo. Mercado Pago tarda unos minutos en preparar su reporte: mientras, preparing es true. Si ya se está leyendo contesta settlement_invalid.
+
+        POST /v1/settlement_connections/{origin}/run
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/run-settlement-connection
+        """
+        result: SettlementConnection = self._client.request(
+            "POST", f"/v1/settlement_connections/{_path(origin)}/run", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
     def withholdings(
         self,
         params: GetSettlementWithholdingsParams,
@@ -4228,6 +4355,68 @@ class EmployeesResource:
         """
         result: EmployeePortal = self._client.request(
             "POST", f"/v1/employees/{_path(id)}/portal", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get_contract_data(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeContractData:
+        """Ver los datos del contrato de un empleado
+
+        Lo que el artículo 25 de la Ley Federal del Trabajo pide en el contrato y la nómina no guarda: domicilio, servicios, lugar, horario, pago y beneficiarios.
+
+        GET /v1/employees/{id}/contract_data
+        https://fiscalisto.com/docs/api/referencia/nomina/get-employee-contract-data
+        """
+        result: EmployeeContractData = self._client.request(
+            "GET", f"/v1/employees/{_path(id)}/contract_data", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update_contract_data(
+        self,
+        id: str,
+        params: UpdateEmployeeContractDataParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeContractData:
+        """Guardar los datos del contrato de un empleado
+
+        Cambia lo que mande; null borra el dato. Los borradores toman el dato nuevo; lo ya enviado no cambia.
+
+        POST /v1/employees/{id}/contract_data
+        https://fiscalisto.com/docs/api/referencia/nomina/update-employee-contract-data
+        """
+        result: EmployeeContractData = self._client.request(
+            "POST", f"/v1/employees/{_path(id)}/contract_data", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get_exit_steps(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeExitSteps:
+        """Ver qué falta de la salida de un empleado
+
+        Con end_date en el pasado o de hoy: la constancia de servicios, el aviso de rescisión, el aviso de la pensión alimenticia, la baja al IMSS, el finiquito, la renuncia y el convenio, según su caso, con su fundamento y su último día. Cada paso queda hecho cuando existe su prueba: el documento firmado, el archivo guardado, el recibo timbrado o el movimiento presentado. steps viene vacío mientras el empleado sigue activo.
+
+        GET /v1/employees/{id}/exit_steps
+        https://fiscalisto.com/docs/api/referencia/nomina/get-employee-exit-steps
+        """
+        result: EmployeeExitSteps = self._client.request(
+            "GET", f"/v1/employees/{_path(id)}/exit_steps", timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -5841,6 +6030,726 @@ class RepseReturnsResource:
         """
         result: RepseReturn = self._client.request(
             "GET", f"/v1/repse_returns/{_path(period)}", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class RiskCasesResource:
+    """Nómina: fiscalisto.risk_cases."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateRiskCaseParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> RiskCase:
+        """Registrar un riesgo de trabajo
+
+        Un accidente o una enfermedad de trabajo, su recaída o su revisión, para el registro que el patrón lleva (RACERF art. 34), como «Nómina › Prima de riesgo › Nuevo caso» en la app. Un caso abierto va sin ended_on: complételo con POST /v1/risk_cases/{id} cuando termine. Cuenta para la prima del año en que termina, menos los de trayecto (LSS art. 72). Es de un empleado (employee) o de alguien que no está en Nómina (worker_name).
+
+        POST /v1/risk_cases
+        https://fiscalisto.com/docs/api/referencia/nomina/create-risk-case
+        """
+        result: RiskCase = self._client.request(
+            "POST", "/v1/risk_cases", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListRiskCasesParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ListObject[RiskCase]:
+        """Listar riesgos de trabajo
+
+        Los casos del emisor, el más reciente primero por la fecha en que ocurrió. Con year, solo los que tocan ese año: ocurrieron a más tardar en él y siguen abiertos o terminaron en él o después.
+
+        GET /v1/risk_cases
+        https://fiscalisto.com/docs/api/referencia/nomina/list-risk-cases
+        """
+        return self._client.list("/v1/risk_cases", params, timeout=timeout, max_retries=max_retries, expand=expand)
+
+    def get(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> RiskCase:
+        """Ver un riesgo de trabajo
+
+        Un caso con sus fechas, días subsidiados e incapacidad permanente.
+
+        GET /v1/risk_cases/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/get-risk-case
+        """
+        result: RiskCase = self._client.request(
+            "GET", f"/v1/risk_cases/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        id: str,
+        params: UpdateRiskCaseParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> RiskCase:
+        """Cambiar un riesgo de trabajo
+
+        Cambia lo que mande; lo demás queda. Al terminar el caso, mande ended_on con sus subsidized_days y, si lo hubo, permanent_disability_percent. Con otro employee, el nombre, el NSS y la CURP que no mande pasan a ser los suyos. No cambia una prima ya guardada: guárdela otra vez con POST /v1/risk_premiums.
+
+        POST /v1/risk_cases/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/update-risk-case
+        """
+        result: RiskCase = self._client.request(
+            "POST", f"/v1/risk_cases/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Borrar un riesgo de trabajo
+
+        Lo borra del registro. No cambia una prima ya guardada.
+
+        DELETE /v1/risk_cases/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/delete-risk-case
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/risk_cases/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class RiskPremiumsResource:
+    """Nómina: fiscalisto.risk_premiums."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def figures(
+        self,
+        params: GetRiskPremiumFiguresParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> RiskPremiumFigures:
+        """Cifras del año para la prima de riesgo
+
+        Por registro patronal, lo que pide la fórmula: casos, días subsidiados, incapacidades permanentes y defunciones de los riesgos que terminaron en el año, los días cotizados de los recibos timbrados y la prima que paga hoy. También dice en qué meses faltan recibos y qué incapacidades por riesgo de trabajo de Asistencia no tienen su caso.
+
+        GET /v1/risk_premiums/figures
+        https://fiscalisto.com/docs/api/referencia/nomina/get-risk-premium-figures
+        """
+        result: RiskPremiumFigures = self._client.request(
+            "GET", "/v1/risk_premiums/figures", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def preview(
+        self,
+        params: PreviewRiskPremiumParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> RiskPremiumPreview:
+        """Calcular la prima de riesgo sin guardarla
+
+        Prima = [(S ÷ 365) + 28 × (I + D)] × (F ÷ N) + 0.005 (LSS art. 72): S son los días subsidiados, I la suma de incapacidades permanentes entre 100, D las defunciones, F el factor 2.3 (2.2 con el sistema de seguridad acreditado) y N los días cotizados entre 365. Luego aplica los límites del art. 74. Lo que no mande sale de los casos, de los recibos timbrados y de la prima registrada. No guarda nada, y también sirve antes de que termine el año.
+
+        POST /v1/risk_premiums/preview
+        https://fiscalisto.com/docs/api/referencia/nomina/preview-risk-premium
+        """
+        result: RiskPremiumPreview = self._client.request(
+            "POST", "/v1/risk_premiums/preview", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def create(
+        self,
+        params: CreateRiskPremiumParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> RiskPremium:
+        """Guardar la prima de riesgo del año
+
+        Calcula como POST /v1/risk_premiums/preview y la guarda desde el 1 de enero del año siguiente. Queda como la prima de sus registros patronales: las cuotas de marzo en adelante se calculan con ella, y las de enero y febrero, con la anterior. Guardar otra vez el mismo año la reemplaza completa: mande también lo que ya había escrito, como insured_days o filed_on. Si ya hay una de un año posterior, contesta parameter_invalid en year. Fiscalisto no la presenta al IMSS: preséntela en IDSE o SUA en febrero y anote filed_on y folio.
+
+        POST /v1/risk_premiums
+        https://fiscalisto.com/docs/api/referencia/nomina/create-risk-premium
+        """
+        result: RiskPremium = self._client.request(
+            "POST", "/v1/risk_premiums", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListRiskPremiumsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ListObject[RiskPremium]:
+        """Listar primas de riesgo
+
+        Las determinaciones guardadas del emisor, la del año más reciente primero.
+
+        GET /v1/risk_premiums
+        https://fiscalisto.com/docs/api/referencia/nomina/list-risk-premiums
+        """
+        return self._client.list("/v1/risk_premiums", params, timeout=timeout, max_retries=max_retries, expand=expand)
+
+    def get(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> RiskPremium:
+        """Ver una prima de riesgo
+
+        Una determinación con las cifras con que se calculó.
+
+        GET /v1/risk_premiums/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/get-risk-premium
+        """
+        result: RiskPremium = self._client.request(
+            "GET", f"/v1/risk_premiums/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Quitar una prima de riesgo
+
+        Solo la más reciente de sus registros. Regresan a previous_premium, salvo que después les haya registrado otra. Las cuotas que ya registró no cambian.
+
+        DELETE /v1/risk_premiums/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/delete-risk-premium
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/risk_premiums/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class StandingJobsResource:
+    """Nómina: fiscalisto.standing_jobs."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateStandingJobParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> StandingJob:
+        """Revisar un puesto (Ley Silla)
+
+        Guarda la revisión de un puesto con las disposiciones de la STPS sobre el trabajo de pie (DOF 3 de diciembre de 2026), como «Nómina › Ley Silla › Revisar puesto» en la app: las respuestas del anexo único, dónde está el asiento, la jornada con sus descansos y lo que ya hizo. Cada puesto se revisa una vez para todas las sucursales, y aparte en la sucursal que lo necesite. Los descansos se guardan como los mande; pruébelos antes con POST /v1/standing_jobs/preview.
+
+        POST /v1/standing_jobs
+        https://fiscalisto.com/docs/api/referencia/nomina/create-standing-job
+        """
+        result: StandingJob = self._client.request(
+            "POST", "/v1/standing_jobs", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListStandingJobsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ListObject[StandingJob]:
+        """Listar puestos revisados (Ley Silla)
+
+        Los puestos revisados del emisor, por nombre, con su resultado, sus descansos, cuántos empleados activos los tienen y qué falta en missing.
+
+        GET /v1/standing_jobs
+        https://fiscalisto.com/docs/api/referencia/nomina/list-standing-jobs
+        """
+        return self._client.list("/v1/standing_jobs", params, timeout=timeout, max_retries=max_retries, expand=expand)
+
+    def positions(
+        self,
+        params: ListStandingJobPositionsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> StandingJobPositions:
+        """Ver los puestos sin revisar (Ley Silla)
+
+        Los puestos de los empleados activos del emisor que ninguna revisión cubre, con cuántas personas los tienen, y cuántos empleados no tienen puesto en su expediente.
+
+        GET /v1/standing_jobs/positions
+        https://fiscalisto.com/docs/api/referencia/nomina/list-standing-job-positions
+        """
+        result: StandingJobPositions = self._client.request(
+            "GET", "/v1/standing_jobs/positions", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def preview(
+        self,
+        params: PreviewStandingJobParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> StandingJobPreview:
+        """Probar las respuestas y los descansos sin guardar (Ley Silla)
+
+        Con las respuestas dice el resultado del anexo único, o en next_question la pregunta que sigue, y las obligaciones con su fundamento. Si el puesto necesita descansos y manda workday, los propone: los menos posibles para que nadie pase más de interval_minutes de pie. Si manda breaks, los revisa: break_problems dice qué tramo pasa de 150 minutos o qué descanso dura menos de 10 (quinta, fr. III).
+
+        POST /v1/standing_jobs/preview
+        https://fiscalisto.com/docs/api/referencia/nomina/preview-standing-job
+        """
+        result: StandingJobPreview = self._client.request(
+            "POST", "/v1/standing_jobs/preview", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> StandingJob:
+        """Ver un puesto revisado (Ley Silla)
+
+        Un puesto con sus respuestas, su resultado, sus descansos y lo que falta.
+
+        GET /v1/standing_jobs/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/get-standing-job
+        """
+        result: StandingJob = self._client.request(
+            "GET", f"/v1/standing_jobs/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        id: str,
+        params: UpdateStandingJobParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> StandingJob:
+        """Cambiar un puesto revisado (Ley Silla)
+
+        Cambia lo que mande; lo demás queda. workday y breaks se reemplazan completos. Si cambia una respuesta, se quitan las que ya no siguen en el diagrama del anexo único.
+
+        POST /v1/standing_jobs/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/update-standing-job
+        """
+        result: StandingJob = self._client.request(
+            "POST", f"/v1/standing_jobs/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Borrar la revisión de un puesto (Ley Silla)
+
+        Borra la revisión. Los empleados y su puesto no cambian.
+
+        DELETE /v1/standing_jobs/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/delete-standing-job
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/standing_jobs/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class EmployeeDocumentsResource:
+    """Nómina: fiscalisto.employee_documents."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateEmployeeDocumentParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeDocument:
+        """Preparar un documento de un empleado
+
+        Hace un borrador, como «Nómina › Documentos › Nuevo documento» en la app: un contrato, un anexo, un aviso, un convenio. Parte de text o de un texto guardado en template, y sus campos toman los datos de la nómina. missing_fields dice los que faltan. El empleado no lo ve hasta que lo envíe. Por la API nadie firma: cada parte lo hace en su propia sesión.
+
+        POST /v1/employee_documents
+        https://fiscalisto.com/docs/api/referencia/nomina/create-employee-document
+        """
+        result: EmployeeDocument = self._client.request(
+            "POST", "/v1/employee_documents", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListEmployeeDocumentsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ListObject[EmployeeDocument]:
+        """Listar documentos de los empleados
+
+        Los documentos y archivos del expediente, los más recientes primero y sin su texto: para leerlo, pida cada uno.
+
+        GET /v1/employee_documents
+        https://fiscalisto.com/docs/api/referencia/nomina/list-employee-documents
+        """
+        return self._client.list("/v1/employee_documents", params, timeout=timeout, max_retries=max_retries, expand=expand)
+
+    def upload(
+        self,
+        params: UploadEmployeeDocumentParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeDocument:
+        """Subir un archivo al expediente
+
+        Guarda un archivo del empleado, como su identificación, o un documento que ya se firmó en papel. Uno en papel queda con el estado paper, nunca como firmado en Fiscalisto.
+
+        POST /v1/employee_documents/upload
+        https://fiscalisto.com/docs/api/referencia/nomina/upload-employee-document
+        """
+        result: EmployeeDocument = self._client.request(
+            "POST", "/v1/employee_documents/upload", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get_required_files(
+        self,
+        params: GetEmployeeRequiredFilesParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeRequiredFiles:
+        """Ver qué archivos faltan de cada empleado
+
+        Los archivos que pide a todos y, por empleado, cuáles faltan, el estado de su contrato y cuántos documentos esperan una firma.
+
+        GET /v1/employee_documents/required_files
+        https://fiscalisto.com/docs/api/referencia/nomina/get-employee-required-files
+        """
+        result: EmployeeRequiredFiles = self._client.request(
+            "GET", "/v1/employee_documents/required_files", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update_required_files(
+        self,
+        params: UpdateEmployeeRequiredFilesParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeRequiredFiles:
+        """Elegir qué archivos pide a los empleados
+
+        Reemplaza la lista de archivos que pide a todos los empleados del emisor. Los que ya tiene no se borran.
+
+        POST /v1/employee_documents/required_files
+        https://fiscalisto.com/docs/api/referencia/nomina/update-employee-required-files
+        """
+        result: EmployeeRequiredFiles = self._client.request(
+            "POST", "/v1/employee_documents/required_files", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeDocument:
+        """Ver un documento de un empleado
+
+        El documento con su texto, quién lo firmó y cuándo. Mientras es borrador, el texto lleva los datos de hoy.
+
+        GET /v1/employee_documents/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/get-employee-document
+        """
+        result: EmployeeDocument = self._client.request(
+            "GET", f"/v1/employee_documents/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        id: str,
+        params: UpdateEmployeeDocumentParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeDocument:
+        """Cambiar un borrador
+
+        Cambia lo que mande; lo demás queda. Solo mientras es borrador: lo enviado no cambia. Para corregirlo, retírelo y haga otro con replaces.
+
+        POST /v1/employee_documents/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/update-employee-document
+        """
+        result: EmployeeDocument = self._client.request(
+            "POST", f"/v1/employee_documents/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Borrar un borrador o un archivo
+
+        Borra un borrador o un archivo del expediente. Lo que se envió, o se firmó en papel, se retira en lugar de borrarse.
+
+        DELETE /v1/employee_documents/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/delete-employee-document
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/employee_documents/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def send(
+        self,
+        id: str,
+        params: SendEmployeeDocumentParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeDocument:
+        """Enviar un documento a firmar
+
+        Fija el texto y lo manda a «Mi nómina», donde el empleado lo lee y lo firma. Mande el content_hash del borrador que revisó: si cambió, no se envía. No se envía con datos por llenar ni sin el nombre de quien firma por la empresa.
+
+        POST /v1/employee_documents/{id}/send
+        https://fiscalisto.com/docs/api/referencia/nomina/send-employee-document
+        """
+        result: EmployeeDocument = self._client.request(
+            "POST", f"/v1/employee_documents/{_path(id)}/send", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def withdraw(
+        self,
+        id: str,
+        params: WithdrawEmployeeDocumentParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeDocument:
+        """Retirar un documento
+
+        Retira un documento al que le falta una firma, o uno en papel, con su motivo. Ya no se puede firmar y queda en la historia. Uno firmado por todos no se retira: haga otro que lo reemplace.
+
+        POST /v1/employee_documents/{id}/withdraw
+        https://fiscalisto.com/docs/api/referencia/nomina/withdraw-employee-document
+        """
+        result: EmployeeDocument = self._client.request(
+            "POST", f"/v1/employee_documents/{_path(id)}/withdraw", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def download(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> str:
+        """Descargar un documento
+
+        El PDF con las firmas y la huella del texto, el mismo que descarga el empleado. De un archivo subido, ese archivo.
+
+        GET /v1/employee_documents/{id}/file
+        https://fiscalisto.com/docs/api/referencia/nomina/download-employee-document
+        """
+        result: str = self._client.request(
+            "GET", f"/v1/employee_documents/{_path(id)}/file", result="text", timeout=timeout, max_retries=max_retries
+        )
+        return result
+
+
+class EmployeeDocumentTemplatesResource:
+    """Nómina: fiscalisto.employee_document_templates."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateEmployeeDocumentTemplateParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeDocumentTemplate:
+        """Guardar un texto para documentos
+
+        Guarda un texto de su empresa para hacer documentos con él. Sus campos, como {{empleado}}, se llenan con los datos de cada empleado.
+
+        POST /v1/employee_document_templates
+        https://fiscalisto.com/docs/api/referencia/nomina/create-employee-document-template
+        """
+        result: EmployeeDocumentTemplate = self._client.request(
+            "POST", "/v1/employee_document_templates", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListEmployeeDocumentTemplatesParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ListObject[EmployeeDocumentTemplate]:
+        """Listar los textos para documentos
+
+        Los textos que guardó para hacer documentos, por nombre.
+
+        GET /v1/employee_document_templates
+        https://fiscalisto.com/docs/api/referencia/nomina/list-employee-document-templates
+        """
+        return self._client.list("/v1/employee_document_templates", params, timeout=timeout, max_retries=max_retries, expand=expand)
+
+    def get(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeDocumentTemplate:
+        """Ver un texto para documentos
+
+        Un texto con sus campos entre llaves.
+
+        GET /v1/employee_document_templates/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/get-employee-document-template
+        """
+        result: EmployeeDocumentTemplate = self._client.request(
+            "GET", f"/v1/employee_document_templates/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        id: str,
+        params: UpdateEmployeeDocumentTemplateParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeDocumentTemplate:
+        """Cambiar un texto para documentos
+
+        Cambia lo que mande. Los documentos ya hechos con él quedan como están.
+
+        POST /v1/employee_document_templates/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/update-employee-document-template
+        """
+        result: EmployeeDocumentTemplate = self._client.request(
+            "POST", f"/v1/employee_document_templates/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Borrar un texto para documentos
+
+        Lo quita de la lista. Los documentos hechos con él quedan como están.
+
+        DELETE /v1/employee_document_templates/{id}
+        https://fiscalisto.com/docs/api/referencia/nomina/delete-employee-document-template
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/employee_document_templates/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -20590,6 +21499,31 @@ class FiscalistoApi(Core):
     def repse_returns(self) -> RepseReturnsResource:
         """Nómina."""
         return RepseReturnsResource(self)
+
+    @cached_property
+    def risk_cases(self) -> RiskCasesResource:
+        """Nómina."""
+        return RiskCasesResource(self)
+
+    @cached_property
+    def risk_premiums(self) -> RiskPremiumsResource:
+        """Nómina."""
+        return RiskPremiumsResource(self)
+
+    @cached_property
+    def standing_jobs(self) -> StandingJobsResource:
+        """Nómina."""
+        return StandingJobsResource(self)
+
+    @cached_property
+    def employee_documents(self) -> EmployeeDocumentsResource:
+        """Nómina."""
+        return EmployeeDocumentsResource(self)
+
+    @cached_property
+    def employee_document_templates(self) -> EmployeeDocumentTemplatesResource:
+        """Nómina."""
+        return EmployeeDocumentTemplatesResource(self)
 
     @cached_property
     def payroll_org_chart(self) -> PayrollOrgChartResource:
