@@ -219,6 +219,7 @@ if TYPE_CHECKING:
         CreateSandboxParams,
         CreateSatDownloadParams,
         CreateSatReviewParams,
+        CreateSettlementParams,
         CreateStockAdjustmentParams,
         CreateStockCountParams,
         CreateStockTransferParams,
@@ -258,6 +259,7 @@ if TYPE_CHECKING:
         DeleteRoleParams,
         DeleteTaxDeterminationParams,
         Deleted,
+        DeletedSettlement,
         DeletedSupplierProduct,
         DeliverTrainingCertificatesParams,
         DepreciationReconciliation,
@@ -379,6 +381,7 @@ if TYPE_CHECKING:
         GetSatDeclarationCalendarParams,
         GetSatRiskCheckParams,
         GetScheduleSettingsParams,
+        GetSettlementWithholdingsParams,
         GetSupplierPortalSettingsParams,
         GetTaxDeadlinesParams,
         GetTaxDeterminationParams,
@@ -443,6 +446,8 @@ if TYPE_CHECKING:
         LedgerBankAccount,
         LedgerBankAccountList,
         LinkPurchaseOrderInvoiceParams,
+        LinkSettlementDepositParams,
+        LinkSettlementInvoiceParams,
         ListAdvancesParams,
         ListApiKeysParams,
         ListApprovalRequestsParams,
@@ -548,6 +553,8 @@ if TYPE_CHECKING:
         ListSatRetentionsParams,
         ListSatReviewsParams,
         ListSettingChangesParams,
+        ListSettlementOperationsParams,
+        ListSettlementsParams,
         ListStampQueueParams,
         ListStockAdjustmentsParams,
         ListStockCountLinesParams,
@@ -637,6 +644,7 @@ if TYPE_CHECKING:
         PosSession,
         PosSessionList,
         PostBankMovementParams,
+        PostSettlementParams,
         PrepaidExpense,
         PreviewApplyAdvanceParams,
         PreviewExtraordinaryPayrollReceiptParams,
@@ -782,6 +790,10 @@ if TYPE_CHECKING:
         SetTrainingParticipantsParams,
         SetTrainingResultsParams,
         SettingChange,
+        Settlement,
+        SettlementImport,
+        SettlementOperation,
+        SettlementWithholdings,
         SignEfirmaParams,
         StartProductionOrderParams,
         StockAdjustment,
@@ -821,6 +833,7 @@ if TYPE_CHECKING:
         TrainingCourse,
         TrainingCourseDeleted,
         TrialBalance,
+        UnlinkSettlementInvoiceParams,
         UpdateAccountParams,
         UpdateAccountingSettingsParams,
         UpdateAnnualAdjustmentParams,
@@ -2958,6 +2971,257 @@ class BankTransactionsResource:
         """
         result: BankTransaction = self._client.request(
             "POST", f"/v1/bank_transactions/{_path(id)}/reopen", idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class SettlementsResource:
+    """Conciliación bancaria: fiscalisto.settlements."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateSettlementParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> SettlementImport:
+        """Mandar una liquidación
+
+        Lo que explica un depósito de una plataforma, un procesador de pagos o una terminal: sus ventas, comisiones, envíos, devoluciones e impuestos retenidos, cada importe con su signo. opening_balance más la suma de las operaciones, menos payout y closing_balance, debe dar cero; si no, difference dice cuánto falta y no se puede registrar. Lo que ya mandó con el mismo reference no se repite, y una operación que cambió de importe se queda como estaba y sale en warnings.
+
+        POST /v1/settlements
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/create-settlement
+        """
+        result: SettlementImport = self._client.request(
+            "POST", "/v1/settlements", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListSettlementsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ListObject[Settlement]:
+        """Listar liquidaciones
+
+        Las más recientes primero. suggested_deposits y suggested_fee_invoices solo vienen al pedir una (null aquí).
+
+        GET /v1/settlements
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/list-settlements
+        """
+        return self._client.list("/v1/settlements", params, timeout=timeout, max_retries=max_retries, expand=expand)
+
+    def get(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Settlement:
+        """Ver una liquidación
+
+        Con su depósito o los que encajan (suggested_deposits), las facturas de sus ventas y de su comisión, lo que falta y la póliza que se registraría.
+
+        GET /v1/settlements/{id}
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/get-settlement
+        """
+        result: Settlement = self._client.request(
+            "GET", f"/v1/settlements/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> DeletedSettlement:
+        """Eliminar una liquidación
+
+        La borra con sus operaciones, y su depósito vuelve a open. Con póliza contesta settlement_invalid: quítela antes.
+
+        DELETE /v1/settlements/{id}
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/delete-settlement
+        """
+        result: DeletedSettlement = self._client.request(
+            "DELETE", f"/v1/settlements/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def operations(
+        self,
+        id: str,
+        params: ListSettlementOperationsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ListObject[SettlementOperation]:
+        """Listar las operaciones de una liquidación
+
+        En el orden en que se mandaron, cada una con la factura que la ampara.
+
+        GET /v1/settlements/{id}/operations
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/list-settlement-operations
+        """
+        return self._client.list(f"/v1/settlements/{_path(id)}/operations", params, timeout=timeout, max_retries=max_retries, expand=expand)
+
+    def link_deposit(
+        self,
+        id: str,
+        params: LinkSettlementDepositParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Settlement:
+        """Ligar el depósito del banco
+
+        El depósito (btx_…) que esta liquidación explica: del mismo emisor, sin conciliar, en pesos y por el mismo importe. Queda classified como liquidacion. No registra nada.
+
+        POST /v1/settlements/{id}/deposit
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/link-settlement-deposit
+        """
+        result: Settlement = self._client.request(
+            "POST", f"/v1/settlements/{_path(id)}/deposit", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def unlink_deposit(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Settlement:
+        """Quitar el depósito
+
+        El depósito vuelve a open. Con póliza contesta settlement_invalid: quítela antes.
+
+        DELETE /v1/settlements/{id}/deposit
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/unlink-settlement-deposit
+        """
+        result: Settlement = self._client.request(
+            "DELETE", f"/v1/settlements/{_path(id)}/deposit", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def link_invoice(
+        self,
+        id: str,
+        params: LinkSettlementInvoiceParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Settlement:
+        """Ligar una factura a la liquidación
+
+        Con operation, la factura (o nota de crédito) que ampara esa venta o devolución; sin él, la factura que el origen le dio por su comisión. Una factura global ampara muchas ventas, y ninguna más de su total.
+
+        POST /v1/settlements/{id}/invoices
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/link-settlement-invoice
+        """
+        result: Settlement = self._client.request(
+            "POST", f"/v1/settlements/{_path(id)}/invoices", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def unlink_invoice(
+        self,
+        id: str,
+        uuid: str,
+        params: UnlinkSettlementInvoiceParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Settlement:
+        """Quitar una factura de la liquidación
+
+        Sin operation, quita la factura de la comisión; con él, la de esa venta o devolución. La factura no cambia.
+
+        DELETE /v1/settlements/{id}/invoices/{uuid}
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/unlink-settlement-invoice
+        """
+        result: Settlement = self._client.request(
+            "DELETE", f"/v1/settlements/{_path(id)}/invoices/{_path(uuid)}", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def post(
+        self,
+        id: str,
+        params: PostSettlementParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Settlement:
+        """Registrar la póliza de una liquidación
+
+        Registra la póliza de proposed_entry con la fecha del depósito. Las ventas y la comisión ya están en la contabilidad por sus CFDI: la póliza pasa el neto a la cuenta de banco y los impuestos retenidos a su cuenta. Repetirla no crea otra. En un mes cerrado contesta period_closed.
+
+        POST /v1/settlements/{id}/post
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/post-settlement
+        """
+        result: Settlement = self._client.request(
+            "POST", f"/v1/settlements/{_path(id)}/post", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def unpost(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Settlement:
+        """Quitar la póliza de una liquidación
+
+        La póliza sale de la contabilidad; el depósito y las facturas siguen ligados.
+
+        DELETE /v1/settlements/{id}/post
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/unpost-settlement
+        """
+        result: Settlement = self._client.request(
+            "DELETE", f"/v1/settlements/{_path(id)}/post", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def withholdings(
+        self,
+        params: GetSettlementWithholdingsParams,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> SettlementWithholdings:
+        """Ver los impuestos retenidos por plataformas
+
+        Mes por mes, el ISR y el IVA que dicen las liquidaciones contra las constancias de retenciones que recibió (clave 26). En la declaración se acredita lo que dice la constancia.
+
+        GET /v1/settlement_withholdings
+        https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/get-settlement-withholdings
+        """
+        result: SettlementWithholdings = self._client.request(
+            "GET", "/v1/settlement_withholdings", query=params, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -19063,6 +19327,11 @@ class FiscalistoApi(Core):
     def bank_transactions(self) -> BankTransactionsResource:
         """Conciliación bancaria."""
         return BankTransactionsResource(self)
+
+    @cached_property
+    def settlements(self) -> SettlementsResource:
+        """Conciliación bancaria."""
+        return SettlementsResource(self)
 
     @cached_property
     def purchase_receipts(self) -> PurchaseReceiptsResource:

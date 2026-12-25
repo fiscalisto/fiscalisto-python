@@ -609,6 +609,8 @@ __all__ = [
     "CreateSatReviewParams",
     "CreateSatReviewParamsNoticesItem",
     "CreateSatReviewParamsRequestsItem",
+    "CreateSettlementParams",
+    "CreateSettlementParamsOperationsItem",
     "CreateStockAdjustmentParams",
     "CreateStockAdjustmentParamsLinesItem",
     "CreateStockCountParams",
@@ -690,6 +692,7 @@ __all__ = [
     "DeleteRoleParams",
     "DeleteTaxDeterminationParams",
     "Deleted",
+    "DeletedSettlement",
     "DeletedSupplierProduct",
     "DeliverTrainingCertificatesParams",
     "DepreciationReconciliation",
@@ -905,6 +908,7 @@ __all__ = [
     "GetSatDeclarationCalendarParams",
     "GetSatRiskCheckParams",
     "GetScheduleSettingsParams",
+    "GetSettlementWithholdingsParams",
     "GetSupplierPortalSettingsParams",
     "GetTaxDeadlinesParams",
     "GetTaxDeterminationParams",
@@ -1217,6 +1221,8 @@ __all__ = [
     "LedgerBankAccount",
     "LedgerBankAccountList",
     "LinkPurchaseOrderInvoiceParams",
+    "LinkSettlementDepositParams",
+    "LinkSettlementInvoiceParams",
     "ListAdvancesParams",
     "ListApiKeysParams",
     "ListApprovalRequestsParams",
@@ -1322,6 +1328,8 @@ __all__ = [
     "ListSatRetentionsParams",
     "ListSatReviewsParams",
     "ListSettingChangesParams",
+    "ListSettlementOperationsParams",
+    "ListSettlementsParams",
     "ListStampQueueParams",
     "ListStockAdjustmentsParams",
     "ListStockCountLinesParams",
@@ -1545,6 +1553,7 @@ __all__ = [
     "PosSessionList",
     "PosShiftClosedEvent",
     "PostBankMovementParams",
+    "PostSettlementParams",
     "PrepaidExpense",
     "PrepaidExpenseScheduleItem",
     "PreviewApplyAdvanceParams",
@@ -1977,6 +1986,23 @@ __all__ = [
     "SetTrainingResultsParamsResultsItem",
     "SettingChange",
     "SettingChangeList",
+    "Settlement",
+    "SettlementDeposit",
+    "SettlementFeeInvoicesItem",
+    "SettlementImport",
+    "SettlementList",
+    "SettlementMissing",
+    "SettlementOperation",
+    "SettlementOperationList",
+    "SettlementProposedEntryItem",
+    "SettlementSaleInvoicesItem",
+    "SettlementSuggestedDepositsItem",
+    "SettlementSuggestedFeeInvoicesItem",
+    "SettlementTotals",
+    "SettlementWithholdings",
+    "SettlementWithholdingsMonthsItem",
+    "SettlementWithholdingsMonthsItemCertified",
+    "SettlementWithholdingsMonthsItemReported",
     "SignEfirmaParams",
     "StartProductionOrderParams",
     "StartProductionOrderParamsComponentsItem",
@@ -2076,6 +2102,7 @@ __all__ = [
     "TrialBalance",
     "TrialBalanceAccountsItem",
     "TrialBalanceTotals",
+    "UnlinkSettlementInvoiceParams",
     "UpdateAccountParams",
     "UpdateAccountingSettingsParams",
     "UpdateAnnualAdjustmentParams",
@@ -20798,8 +20825,8 @@ class BankTransaction(TypedDict):
     """El RFC de quien depositó, si se sabe."""
     status: Literal["open", "matched", "classified"]
     """open (sin conciliar), matched (pagó facturas) o classified (no es de una factura)."""
-    classification: Literal["venta", "prestamo", "traspaso", "devolucion", "intereses"] | None
-    """classified: venta (aún sin facturar), prestamo, traspaso, devolucion o intereses; si no, null."""
+    classification: Literal["venta", "prestamo", "traspaso", "devolucion", "intereses", "liquidacion"] | None
+    """classified: venta (aún sin facturar), prestamo, traspaso, devolucion, intereses o liquidacion (lo explica una liquidación); si no, null."""
     note: str | None
     """Una nota al clasificarlo, o null."""
     invoices: list[str]
@@ -20832,6 +20859,294 @@ class BankImport(TypedDict):
     """Los retiros que se agregaron (bwd_…): se ven y se registran en /v1/accounting/bank_movements."""
     data: list[BankTransaction]
     """Los depósitos agregados."""
+
+
+class SettlementTotals(TypedDict):
+    """La suma de sus operaciones por tipo, con su signo: positivo lo que el origen debe, negativo lo que quitó."""
+    sale: float
+    """Ventas."""
+    refund: float
+    """Devoluciones."""
+    chargeback: float
+    """Contracargos."""
+    fee: float
+    """Comisiones."""
+    fee_tax: float
+    """IVA de las comisiones."""
+    shipping: float
+    """Envíos que cobró el origen."""
+    isr_withheld: float
+    """ISR retenido."""
+    iva_withheld: float
+    """IVA retenido."""
+    reserve: float
+    """Dinero que el origen retuvo o liberó."""
+    adjustment: float
+    """Ajustes."""
+    unclassified: float
+    """Sin clasificar."""
+
+
+class SettlementDeposit(TypedDict):
+    bank_transaction: str
+    """El depósito (btx_…)."""
+    date: str
+    """Su día."""
+    amount: float
+    """Su importe."""
+    description: str
+    """El concepto del banco."""
+
+
+class SettlementSuggestedDepositsItem(TypedDict):
+    bank_transaction: str
+    """El depósito (btx_…)."""
+    date: str
+    """Su día."""
+    amount: float
+    """Su importe."""
+    description: str
+    """El concepto del banco."""
+    confidence: Literal["high", "medium"]
+    """high si es el único que encaja en la semana siguiente."""
+
+
+class SettlementSaleInvoicesItem(TypedDict):
+    uuid: str
+    """Su UUID."""
+    tax_id: str | None
+    """El RFC del cliente, o del origen en la de su comisión."""
+    legal_name: str | None
+    """Su nombre."""
+    folio: str | None
+    """Su serie y folio."""
+    amount: float
+    """Lo que se le ligó de esta liquidación."""
+    covered: float
+    """De eso, lo que su total alcanza a amparar."""
+    operations: int
+    """Cuántas operaciones ampara."""
+    unavailable: bool
+    """true si se canceló o ya no está en Fiscalisto: no cuenta."""
+    payment_pending: bool
+    """true si es PPD y le falta su complemento de pago."""
+
+
+class SettlementFeeInvoicesItem(TypedDict):
+    uuid: str
+    """Su UUID."""
+    tax_id: str | None
+    """El RFC del cliente, o del origen en la de su comisión."""
+    legal_name: str | None
+    """Su nombre."""
+    folio: str | None
+    """Su serie y folio."""
+    amount: float
+    """Lo que se le ligó de esta liquidación."""
+    covered: float
+    """De eso, lo que su total alcanza a amparar."""
+    operations: int
+    """Cuántas operaciones ampara."""
+    unavailable: bool
+    """true si se canceló o ya no está en Fiscalisto: no cuenta."""
+    payment_pending: bool
+    """true si es PPD y le falta su complemento de pago."""
+
+
+class SettlementSuggestedFeeInvoicesItem(TypedDict):
+    uuid: str
+    """Su UUID."""
+    legal_name: str
+    """Quién la emitió."""
+    folio: str | None
+    """Su serie y folio."""
+    date: str
+    """Su fecha."""
+    total: float
+    """Su total."""
+
+
+class SettlementMissing(TypedDict):
+    """Lo que le falta. No impide registrar la póliza."""
+    sales_without_invoice: float
+    """Ventas sin factura."""
+    refunds_without_credit_note: float
+    """Devoluciones sin nota de crédito."""
+    fees_without_invoice: float
+    """Lo que cobró el origen sin una factura suya. Sin ella no se deduce ni se acredita su IVA."""
+    unclassified: float
+    """Lo que quedó sin clasificar."""
+    payment_complements: int
+    """Facturas PPD sin su complemento de pago."""
+    unavailable_invoices: int
+    """Facturas ligadas que se cancelaron o ya no están."""
+
+
+class SettlementProposedEntryItem(TypedDict):
+    account: str
+    """El número de la cuenta."""
+    account_name: str
+    """Su nombre."""
+    debit: float
+    """Cargo."""
+    credit: float
+    """Abono."""
+
+
+class Settlement(TypedDict):
+    """El depósito neto de una plataforma, un procesador de pagos o una terminal, con las ventas, comisiones e impuestos retenidos que lo explican."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["settlement"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor."""
+    origin: Literal["stripe", "mercado_pago", "clip", "card_terminal", "mercado_libre", "amazon", "tiktok_shop", "uber_eats", "rappi", "didi", "other"]
+    """Quién depositó."""
+    account: str | None
+    """La afiliación, tienda o cuenta en el origen, o null."""
+    reference: str
+    """El identificador del depósito en el origen."""
+    date: str | None
+    """El día en que el origen pagó (AAAA-MM-DD)."""
+    currency: str
+    """La moneda de sus importes."""
+    opening_balance: float
+    """Lo que el origen ya debía."""
+    payout: float
+    """Lo que depositó."""
+    closing_balance: float
+    """Lo que se quedó debiendo."""
+    operations_count: int
+    """Cuántas operaciones tiene."""
+    totals: SettlementTotals
+    """La suma de sus operaciones por tipo, con su signo: positivo lo que el origen debe, negativo lo que quitó."""
+    difference: float
+    """opening_balance más totals, menos payout y closing_balance. Debe ser 0: si no, falta explicar algo."""
+    status: Literal["unbalanced", "awaiting_deposit", "ready_to_post", "outdated", "posted", "reconciled"]
+    """unbalanced (no cuadra), awaiting_deposit (falta su depósito), ready_to_post (lista para registrar), outdated (su póliza ya no coincide), posted (registrada) o reconciled (con su depósito y sin nada que registrar)."""
+    deposit: SettlementDeposit | None
+    """El depósito del banco que explica, o null."""
+    suggested_deposits: list[SettlementSuggestedDepositsItem] | None
+    """Los depósitos sin conciliar que encajan. null en la lista."""
+    sale_invoices: list[SettlementSaleInvoicesItem]
+    """Las facturas y notas de crédito de sus ventas, hasta 100."""
+    sale_invoices_count: int
+    """Cuántas son en total."""
+    fee_invoices: list[SettlementFeeInvoicesItem]
+    """Las facturas que el origen dio por su comisión."""
+    suggested_fee_invoices: list[SettlementSuggestedFeeInvoicesItem] | None
+    """Facturas recibidas que parecen ser de esa comisión. null en la lista."""
+    missing: SettlementMissing
+    """Lo que le falta. No impide registrar la póliza."""
+    manual_entry: str | None
+    """Su póliza (mje_…), o null."""
+    proposed_entry: list[SettlementProposedEntryItem]
+    """La póliza que se registraría hoy. Vacía sin depósito."""
+    notices: list[str]
+    """Avisos, como una retención que no corresponde a las tasas de la ley."""
+    created_at: str | None
+    """Cuándo se creó, ISO 8601 con la hora de la Ciudad de México (-06:00)."""
+
+
+class SettlementImport(TypedDict):
+    """Lo que se agregó, y la liquidación."""
+    object: Literal["settlement_import"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor."""
+    added: int
+    """Operaciones que se agregaron."""
+    duplicates: int
+    """Operaciones que ya estaban y se omitieron."""
+    warnings: list[str]
+    """Lo que cambió en el origen y se dejó como estaba."""
+    settlement: Settlement
+
+
+class DeletedSettlement(TypedDict):
+    """Una liquidación que se eliminó."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["settlement"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    deleted: Literal[True]
+    """Siempre true."""
+
+
+class SettlementOperation(TypedDict):
+    """Una operación de una liquidación."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["settlement_operation"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    settlement: str
+    """Su liquidación (stt_…)."""
+    type: Literal["sale", "refund", "chargeback", "fee", "fee_tax", "shipping", "isr_withheld", "iva_withheld", "reserve", "adjustment", "unclassified"]
+    """Qué es."""
+    amount: float
+    """Su importe, con su signo."""
+    description: str
+    """El concepto, como lo dice el origen."""
+    date: str
+    """Su día (AAAA-MM-DD)."""
+    operation_id: str | None
+    """Su identificador en el origen, o null."""
+    order_id: str | None
+    """Su pedido o ticket, o null."""
+    invoice: str | None
+    """El UUID de la factura que la ampara, o null."""
+
+
+class SettlementWithholdingsMonthsItemReported(TypedDict):
+    """Lo que dicen las liquidaciones."""
+    isr: float
+    """ISR retenido."""
+    iva: float
+    """IVA retenido."""
+
+
+class SettlementWithholdingsMonthsItemCertified(TypedDict):
+    """Lo que dicen las constancias: lo que se puede acreditar."""
+    isr: float
+    """ISR retenido."""
+    iva: float
+    """IVA retenido."""
+
+
+class SettlementWithholdingsMonthsItem(TypedDict):
+    month: str
+    """El mes de las ventas (AAAA-MM)."""
+    reported: SettlementWithholdingsMonthsItemReported
+    """Lo que dicen las liquidaciones."""
+    certified: SettlementWithholdingsMonthsItemCertified
+    """Lo que dicen las constancias: lo que se puede acreditar."""
+    certificates: int
+    """Cuántas constancias hay de ese mes."""
+    status: Literal["matched", "missing", "different"]
+    """matched (iguales), missing (falta la constancia) o different (dicen otro importe)."""
+
+
+class SettlementWithholdings(TypedDict):
+    """Los impuestos que retuvieron las plataformas en el año, contra sus constancias."""
+    object: Literal["settlement_withholdings"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor."""
+    year: int
+    """El año."""
+    months: list[SettlementWithholdingsMonthsItem]
+    """Los meses con retenciones, en orden."""
 
 
 class PurchaseReceiptStore(TypedDict):
@@ -23410,6 +23725,28 @@ class BankTransactionList(TypedDict):
     object: Literal["list"]
     """Qué tipo de objeto es («invoice», «customer»…)."""
     data: list[BankTransaction]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class SettlementList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[Settlement]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class SettlementOperationList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[SettlementOperation]
     """Los objetos de esta página."""
     has_more: bool
     """true si hay más: pida la siguiente con starting_after igual al id del último."""
@@ -28218,6 +28555,108 @@ class ClassifyBankTransactionParams(TypedDict):
     """venta (una venta que aún no se factura), prestamo, traspaso (entre cuentas propias), devolucion o intereses (los que paga el banco; ingreso acumulable)."""
     note: NotRequired[str]
     """Una nota para su equipo (de dónde vino, por qué)."""
+
+
+class CreateSettlementParamsOperationsItem(TypedDict):
+    type: Literal["sale", "refund", "chargeback", "fee", "fee_tax", "shipping", "isr_withheld", "iva_withheld", "reserve", "adjustment", "unclassified"]
+    """sale (venta), refund (devolución), chargeback (contracargo), fee (comisión), fee_tax (IVA de la comisión), shipping (envío que cobra el origen), isr_withheld (ISR retenido), iva_withheld (IVA retenido), reserve (dinero que el origen retiene o libera), adjustment (ajuste) o unclassified."""
+    amount: float
+    """Con su signo: positivo lo que el origen le debe por esto (una venta), negativo lo que le quita (una comisión, un impuesto retenido, una devolución)."""
+    description: NotRequired[str]
+    """El concepto, como lo dice el origen."""
+    date: NotRequired[str]
+    """El día de la operación (AAAA-MM-DD). Por omisión, date. El de una venta dice el mes de sus retenciones."""
+    operation_id: NotRequired[str]
+    """El identificador de la operación en el origen. Con él, la misma operación nunca se guarda dos veces."""
+    order_id: NotRequired[str]
+    """El pedido o ticket de la venta: liga sola la factura del que ya se facturó en Fiscalisto."""
+
+
+class CreateSettlementParams(TypedDict):
+    issuer: NotRequired[str]
+    """Emisor (iss_…). Si la llave tiene un solo emisor o la cuenta tiene uno solo, puede omitirse."""
+    origin: Literal["stripe", "mercado_pago", "clip", "card_terminal", "mercado_libre", "amazon", "tiktok_shop", "uber_eats", "rappi", "didi", "other"]
+    """Quién depositó: stripe, mercado_pago, clip, card_terminal (la terminal de un banco), mercado_libre, amazon, tiktok_shop, uber_eats, rappi, didi u other."""
+    account: NotRequired[str]
+    """La afiliación, tienda o cuenta en el origen, si el emisor tiene varias."""
+    reference: str
+    """El identificador del depósito en el origen (po_… en Stripe). Con el mismo reference, origin y account se completa la misma liquidación."""
+    date: str
+    """El día en que el origen pagó (AAAA-MM-DD)."""
+    payout: float
+    """Lo que el origen depositó en el banco."""
+    currency: NotRequired[str]
+    """MXN por omisión. Solo una liquidación en pesos se liga a su depósito y se registra."""
+    opening_balance: NotRequired[float]
+    """Lo que el origen ya debía antes de estas operaciones. Por omisión 0."""
+    closing_balance: NotRequired[float]
+    """Lo que el origen se quedó debiendo después del depósito. Por omisión 0."""
+    operations: list[CreateSettlementParamsOperationsItem]
+    """Lo que explica el depósito, hasta 5,000 por solicitud. Si son más, mande las demás en otra con el mismo reference."""
+
+
+# Los parámetros de GET /v1/settlements.
+ListSettlementsParams = TypedDict(
+    "ListSettlementsParams",
+    {
+        "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
+        "issuer": "NotRequired[str]",
+        "origin": "NotRequired[Literal[\"stripe\", \"mercado_pago\", \"clip\", \"card_terminal\", \"mercado_libre\", \"amazon\", \"tiktok_shop\", \"uber_eats\", \"rappi\", \"didi\", \"other\"]]",
+        "stage": "NotRequired[Literal[\"awaiting_deposit\", \"unposted\", \"posted\"]]",
+        "date[gte]": "NotRequired[str]",
+        "date[gt]": "NotRequired[str]",
+        "date[lte]": "NotRequired[str]",
+        "date[lt]": "NotRequired[str]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class ListSettlementOperationsParams(TypedDict):
+    """Los parámetros de GET /v1/settlements/{id}/operations."""
+    limit: NotRequired[int]
+    """Cuántos por página, de 1 a 100. Por omisión 10."""
+    starting_after: NotRequired[str]
+    """El id del último de la página anterior, para la siguiente."""
+    type: NotRequired[Literal["sale", "refund", "chargeback", "fee", "fee_tax", "shipping", "isr_withheld", "iva_withheld", "reserve", "adjustment", "unclassified"]]
+    """Solo las de este tipo."""
+    without_invoice: NotRequired[bool]
+    """true para ver solo las ventas y devoluciones sin su factura."""
+
+
+class LinkSettlementDepositParams(TypedDict):
+    bank_transaction: str
+    """El depósito (btx_…): del mismo emisor, sin conciliar y por el mismo importe. suggested_deposits trae los que encajan."""
+
+
+class LinkSettlementInvoiceParams(TypedDict):
+    invoice: str
+    """La factura: el UUID de cualquiera, o inv_… de una que emitió con Fiscalisto."""
+    operation: NotRequired[str]
+    """La venta o devolución que ampara (el id de GET /v1/settlements/{id}/operations). Sin él, invoice es la factura de la comisión que le dio el origen."""
+
+
+class UnlinkSettlementInvoiceParams(TypedDict):
+    """Los parámetros de DELETE /v1/settlements/{id}/invoices/{uuid}."""
+    operation: NotRequired[str]
+    """La operación de la que se quita (su id)."""
+
+
+class PostSettlementParams(TypedDict):
+    rebuild: NotRequired[bool]
+    """true para rehacer una póliza que ya no coincide con la liquidación (status outdated)."""
+
+
+class GetSettlementWithholdingsParams(TypedDict):
+    """Los parámetros de GET /v1/settlement_withholdings."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    year: int
+    """El año."""
 
 
 class CreatePurchaseReceiptParamsFieldsItem(TypedDict):
