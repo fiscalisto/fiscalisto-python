@@ -243,11 +243,13 @@ if TYPE_CHECKING:
         CreateTagParams,
         CreateTaxDeterminationParams,
         CreateTestClockParams,
+        CreateTicketBatchParams,
         CreateTicketParams,
         CreateTrainingCourseParams,
         CreateVatRefundRequestParams,
         CreateWarehouseParams,
         CreateWebhookEndpointParams,
+        Creditable,
         CrmOpportunity,
         CrmOpportunityDetail,
         CrmStageList,
@@ -371,6 +373,7 @@ if TYPE_CHECKING:
         GetInventoryReportParams,
         GetInventorySettingsParams,
         GetInvoiceCancellationReceiptParams,
+        GetInvoiceCreditableParams,
         GetInvoiceParams,
         GetInvoicePdfParams,
         GetInvoiceXmlParams,
@@ -681,6 +684,7 @@ if TYPE_CHECKING:
         PostSettlementParams,
         PrepaidExpense,
         PreviewApplyAdvanceParams,
+        PreviewCreditNoteParams,
         PreviewExtraordinaryPayrollReceiptParams,
         PreviewPaymentParams,
         PreviewPayrollReceiptParams,
@@ -865,6 +869,7 @@ if TYPE_CHECKING:
         TestRuleParams,
         TestWebhookEndpointParams,
         Ticket,
+        TicketBatch,
         Training,
         TrainingCertificateList,
         TrainingCourse,
@@ -967,6 +972,7 @@ if TYPE_CHECKING:
         UpdateSupplierPortalRequirementParams,
         UpdateSupplierPortalSettingsParams,
         UpdateTagParams,
+        UpdateTicketParams,
         UpdateTrainingCourseParams,
         UpdateTrainingSettingsParams,
         UpdateVatRefundRequestParams,
@@ -1376,7 +1382,7 @@ class IssuersResource:
     ) -> Issuer:
         """Archivar un emisor
 
-        Deja de timbrar; sus comprobantes se quedan.
+        Deja de timbrar; sus comprobantes se quedan. Archivarlo no borra su CSD ni su e.firma: siguen guardados, cifrados, para poder cancelar sus facturas. Para borrarlos, antes o después de archivarlo, use DELETE /v1/issuers/{id}/certificates y DELETE /v1/issuers/{id}/efirma.
 
         DELETE /v1/issuers/{id}
         https://fiscalisto.com/docs/api/referencia/emisores/archive-issuer
@@ -1398,13 +1404,33 @@ class IssuersResource:
     ) -> Issuer:
         """Subir el CSD
 
-        El certificado de sello digital (.cer y .key en base64) y la contraseña de la llave. Se guarda cifrado y solo se usa para sellar. En pruebas se revisa pero se timbra con el CSD de pruebas del SAT.
+        El certificado de sello digital (.cer y .key en base64) y la contraseña de la llave. Se guarda cifrado y solo se usa para sellar; puede borrarlo con DELETE. En pruebas se revisa pero se timbra con el CSD de pruebas del SAT.
 
         POST /v1/issuers/{id}/certificates
         https://fiscalisto.com/docs/api/referencia/emisores/upload-certificate
         """
         result: Issuer = self._client.request(
             "POST", f"/v1/issuers/{_path(id)}/certificates", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete_certificate(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Issuer:
+        """Borrar el CSD
+
+        Borra para siempre el CSD del emisor: el certificado, la llave y la contraseña, y la copia registrada con el PAC deja de poder usarse. Desde ese momento no timbra ni cancela, tampoco lo programado, lo recurrente ni lo que esté en cola, que falla con el aviso de que falta el CSD; lo que ya se estaba enviando termina. Sus comprobantes se quedan. También funciona con un emisor archivado. Repetirla contesta lo mismo. Para volver a timbrar suba otro CSD. Manda el evento issuer.certificate_deleted. En pruebas el emisor queda en needs_certificate hasta que mande un CSD.
+
+        DELETE /v1/issuers/{id}/certificates
+        https://fiscalisto.com/docs/api/referencia/emisores/delete-certificate
+        """
+        result: Issuer = self._client.request(
+            "DELETE", f"/v1/issuers/{_path(id)}/certificates", timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -1546,7 +1572,7 @@ class IssuersResource:
     ) -> Issuer:
         """Firmar el contrato con el PAC
 
-        Una sola vez por RFC antes de timbrar en producción: firma el contrato de servicio del PAC con la e.firma del emisor. La e.firma se usa en memoria para esa firma y no se guarda, salvo que mande keep_for_downloads: true para pedirle al SAT las facturas del emisor (POST /v1/sat_downloads); entonces se guarda cifrada y puede borrarla con DELETE. En pruebas no firma nada ni se guarda: con keep_for_downloads se revisa igual y queda su vencimiento en sat_downloads.efirma_expires_at.
+        Una sola vez por RFC antes de timbrar en producción: firma el contrato de servicio del PAC con la e.firma del emisor. La e.firma se usa en memoria para esa firma y no se guarda, salvo que mande keep_for_downloads: true para pedirle al SAT las facturas del emisor (POST /v1/sat_downloads); entonces se guarda cifrada y puede borrarla con DELETE. En pruebas no firma nada ni se guarda, pero se revisa igual (también acepta las e.firma de prueba del SAT): con keep_for_downloads queda su vencimiento en sat_downloads.efirma_expires_at.
 
         POST /v1/issuers/{id}/efirma
         https://fiscalisto.com/docs/api/referencia/emisores/sign-efirma
@@ -1566,7 +1592,7 @@ class IssuersResource:
     ) -> Issuer:
         """Borrar la e.firma guardada
 
-        Borra la e.firma que guardó con keep_for_downloads. El emisor sigue timbrando; ya no puede pedir descargas al SAT hasta que la mande de nuevo.
+        Borra para siempre la e.firma que guardó con keep_for_downloads: el certificado, la llave y la contraseña. El emisor sigue timbrando; ya no puede pedir descargas al SAT hasta que la mande de nuevo. También funciona con un emisor archivado, que la conserva hasta que la borre. Repetirla contesta lo mismo.
 
         DELETE /v1/issuers/{id}/efirma
         https://fiscalisto.com/docs/api/referencia/emisores/delete-efirma
@@ -2271,6 +2297,27 @@ class InvoicesResource:
         """
         result: InvoiceOnlinePayment = self._client.request(
             "POST", f"/v1/invoices/{_path(id)}/online_payment", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def creditable(
+        self,
+        id: str,
+        params: GetInvoiceCreditableParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Creditable:
+        """Ver lo que queda por acreditar de una factura
+
+        Cuánto acreditaron sus notas de crédito, cuánto queda antes y después de impuestos, las unidades que quedan por devolver de cada concepto y los ids de las notas.
+
+        GET /v1/invoices/{id}/creditable
+        https://fiscalisto.com/docs/api/referencia/pagos-y-notas-de-credito/get-invoice-creditable
+        """
+        result: Creditable = self._client.request(
+            "GET", f"/v1/invoices/{_path(id)}/creditable", query=params, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -3529,13 +3576,34 @@ class CreditNotesResource:
     ) -> Invoice:
         """Timbrar una nota de crédito
 
-        Un egreso (tipo E) relacionado 01 (o 03, devolución) a una factura, con su IVA y retenciones en la misma proporción. amount es antes de impuestos.
+        Un egreso (tipo E) relacionado 01 (o 03, devolución) a una factura, con su IVA y retenciones. Mande amount (antes de impuestos, repartido entre toda la factura), total (con impuestos) o items (las unidades o el descuento de ciertos conceptos). Nunca acredita más de lo que queda de la factura ni de cada concepto.
 
         POST /v1/credit_notes
         https://fiscalisto.com/docs/api/referencia/pagos-y-notas-de-credito/create-credit-note
         """
         result: Invoice = self._client.request(
             "POST", "/v1/credit_notes", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def preview(
+        self,
+        params: PreviewCreditNoteParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> InvoicePreview:
+        """Revisar una nota de crédito sin timbrar
+
+        El mismo cuerpo y las mismas revisiones que POST /v1/credit_notes, sin timbrar: los conceptos, los impuestos y el total de la nota, y el XML sin sellar. No pide Idempotency-Key y sirve con una llave de solo lectura.
+
+        POST /v1/credit_notes/preview
+        https://fiscalisto.com/docs/api/referencia/pagos-y-notas-de-credito/preview-credit-note
+        """
+        result: InvoicePreview = self._client.request(
+            "POST", "/v1/credit_notes/preview", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -15367,7 +15435,7 @@ class TicketsResource:
     ) -> Ticket:
         """Registrar un ticket
 
-        Una venta que su comprador factura él mismo: con el código (code) y el total en el portal del emisor (url, que puede incrustar en su página con fiscalisto.js), da sus datos fiscales y la factura se timbra al momento con los timbres de su cuenta. Lo que nadie factura entra solo en la factura global del periodo. Registrar otra vez el mismo folio con el mismo total contesta el ticket que ya existe (los reintentos son seguros); con otro total, 409. Una venta de varios conceptos (el folio de un hotel) va en lines, cada uno con su clave SAT, descripción, impuestos y monto.
+        Una venta que su comprador factura él mismo: con el código (code) y el total en el portal del emisor (url, que puede incrustar en su página con fiscalisto.js), da sus datos fiscales y la factura se timbra al momento con los timbres de su cuenta. Lo que nadie factura entra solo en la factura global del periodo. Registrar otra vez la misma venta con su folio contesta el ticket que ya existe (los reintentos son seguros); con otro total, forma de pago, fecha, sucursal o conceptos, o si ese ticket se canceló, 409 `ticket_folio_taken` y no se registra nada. Para corregirlo, POST /v1/tickets/{id}. Una venta de varios conceptos (el folio de un hotel) va en lines, cada uno con su clave SAT, descripción, impuestos y monto.
 
         POST /v1/tickets
         https://fiscalisto.com/docs/api/referencia/autofactura/create-ticket
@@ -15394,6 +15462,27 @@ class TicketsResource:
         """
         return self._client.list("/v1/tickets", params, timeout=timeout, max_retries=max_retries, expand=expand)
 
+    def create_batch(
+        self,
+        params: CreateTicketBatchParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> TicketBatch:
+        """Registrar varios tickets
+
+        Hasta 1,000 ventas en una solicitud, cada una como en POST /v1/tickets y con su propia respuesta en `results`, en el orden en que las mandó: `created`, `existing` (la misma venta ya estaba registrada) o `failed` con su error, sin detener a las demás. Repetir la solicitud es seguro: cada folio se registra una vez. Un campo mal escrito en cualquiera rechaza toda la solicitud con `400`, y `param` dice en cuál.
+
+        POST /v1/ticket_batches
+        https://fiscalisto.com/docs/api/referencia/autofactura/create-ticket-batch
+        """
+        result: TicketBatch = self._client.request(
+            "POST", "/v1/ticket_batches", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
     def get(
         self,
         id: str,
@@ -15411,6 +15500,28 @@ class TicketsResource:
         """
         result: Ticket = self._client.request(
             "GET", f"/v1/tickets/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        id: str,
+        params: UpdateTicketParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Ticket:
+        """Corregir un ticket
+
+        Corrige una venta registrada con un error (total, conceptos, forma de pago, fecha, sucursal, quién pagó) mientras nadie la ha facturado: conserva su folio y su código. También cambia su plazo (`invoiceable_until`) o lo asocia a una factura que ya timbró por esa venta (`invoice`). Si ya se facturó o entró en una factura global, contesta `ticket_not_pending`: cancele primero ese CFDI. Un ticket de una caja, o los importes de uno de su tienda en línea o de Stripe, se corrigen donde se hizo la venta.
+
+        POST /v1/tickets/{id}
+        https://fiscalisto.com/docs/api/referencia/autofactura/update-ticket
+        """
+        result: Ticket = self._client.request(
+            "POST", f"/v1/tickets/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
