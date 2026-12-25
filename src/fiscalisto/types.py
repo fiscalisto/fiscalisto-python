@@ -291,6 +291,25 @@ __all__ = [
     "CollectionSettingsTemplatesThankYou",
     "CollectionWhatsapp",
     "CommentPurchaseOrderParams",
+    "CompanyFile",
+    "CompanyFileAdministratorsItem",
+    "CompanyFileAdministratorsItemMissingItem",
+    "CompanyFileBeneficialOwnersItem",
+    "CompanyFileBeneficialOwnersItemMissingItem",
+    "CompanyFileBeneficialOwnersItemReasonsItem",
+    "CompanyFileConfirmationsItem",
+    "CompanyFileDutiesItem",
+    "CompanyFileEntitiesItem",
+    "CompanyFileEntitiesItemMissingItem",
+    "CompanyFileFilingsItem",
+    "CompanyFileOpenChainsItem",
+    "CompanyFileShareClassesItem",
+    "CompanyFileShareholdersItem",
+    "CompanyMeeting",
+    "CompanyMeetingAgendaItem",
+    "CompanyMeetingAttendeesItem",
+    "CompanyMeetingChecksItem",
+    "CompanyMeetingList",
     "CompanyReport",
     "CompanyReportCounterpartyNoticesItem",
     "CompanyReportCustomers",
@@ -305,6 +324,8 @@ __all__ = [
     "CompanyReportSuppliersPartiesItem",
     "CompanyReportTotals",
     "CompanyReportYearsItem",
+    "CompanyRole",
+    "CompanyRoleList",
     "ComparativeStatements",
     "ComparativeStatementsBalanceSheetItem",
     "ComparativeStatementsBalanceSheetItemLinesItem",
@@ -326,6 +347,7 @@ __all__ = [
     "CompleteProductionOrderParams",
     "CompleteProductionOrderParamsOtherCostsItem",
     "ComplianceOpinion",
+    "ConfirmBeneficialOwnersParams",
     "ConnectIdseParams",
     "ConnectIdseParamsRepresentative",
     "ConsolidatedStatements",
@@ -384,6 +406,11 @@ __all__ = [
     "CreateClimateActionParams",
     "CreateClimateSurveyParams",
     "CreateClimateSurveyParamsQuestionsItem",
+    "CreateCompanyFilingParams",
+    "CreateCompanyMeetingParams",
+    "CreateCompanyMeetingParamsAgendaItem",
+    "CreateCompanyMeetingParamsPresentItem",
+    "CreateCompanyRoleParams",
     "CreateConsolidationEliminationParams",
     "CreateConsolidationEliminationParamsLinesItem",
     "CreateCostCenterParams",
@@ -437,6 +464,7 @@ __all__ = [
     "CreateJobFormParamsQuestionsItemRequirement",
     "CreateJobFormParamsQuestionsItemRules",
     "CreateLedgerAccountParams",
+    "CreateLegalPartyParams",
     "CreateManualEntryParams",
     "CreateManualEntryParamsLinesItem",
     "CreateMaterialityDossierParams",
@@ -444,6 +472,9 @@ __all__ = [
     "CreateOrdersFromRequisitionsParams",
     "CreateOrdersFromRequisitionsParamsLinesItem",
     "CreateOrgChartAreaParams",
+    "CreateOwnershipLinkParams",
+    "CreatePartnerLoanParams",
+    "CreatePartnerLoanPaymentParams",
     "CreatePaymentParams",
     "CreatePaymentParamsDocumentsItem",
     "CreatePayoutParams",
@@ -611,6 +642,7 @@ __all__ = [
     "CreateSatReviewParamsRequestsItem",
     "CreateSettlementParams",
     "CreateSettlementParamsOperationsItem",
+    "CreateShareMovementParams",
     "CreateStockAdjustmentParams",
     "CreateStockAdjustmentParamsLinesItem",
     "CreateStockCountParams",
@@ -681,6 +713,7 @@ __all__ = [
     "DecidePortalSupplierParams",
     "DecideSupplierInvoiceEarlyPaymentParams",
     "DecideSupplierPriceRequestParams",
+    "DeleteCompanyFilingParams",
     "DeleteCostCenterParams",
     "DeleteCostOfSalesParams",
     "DeleteFxRevaluationParams",
@@ -705,6 +738,7 @@ __all__ = [
     "DisposeFixedAssetParams",
     "DistributePtuParams",
     "DistributePtuParamsEmployeesItem",
+    "DownloadCompanyFileParams",
     "DuplicateInvoiceParams",
     "ElectronicAccountingReceipts",
     "ElectronicAccountingReceiptsReceiptsItem",
@@ -839,6 +873,7 @@ __all__ = [
     "GetAttendanceParams",
     "GetAttendanceSettingsParams",
     "GetAutomaticEntryParams",
+    "GetBeneficialOwnersPdfParams",
     "GetBooksExportParams",
     "GetBudgetParams",
     "GetCashFlowAnnualReturnParams",
@@ -848,6 +883,8 @@ __all__ = [
     "GetClosedPeriodChangesParams",
     "GetClosedPeriodParams",
     "GetCollectionSettingsParams",
+    "GetCompanyFileParams",
+    "GetCompanyMeetingDocumentParams",
     "GetCompanyReportParams",
     "GetComparativeStatementsParams",
     "GetConsolidatedStatementsParams",
@@ -882,6 +919,7 @@ __all__ = [
     "GetInvoiceParams",
     "GetInvoicePdfParams",
     "GetInvoiceXmlParams",
+    "GetLegalReserveParams",
     "GetNonprofitAnnualReturnParams",
     "GetOnlinePaymentSettingsParams",
     "GetOpeningBalancesParams",
@@ -909,6 +947,7 @@ __all__ = [
     "GetSatRiskCheckParams",
     "GetScheduleSettingsParams",
     "GetSettlementWithholdingsParams",
+    "GetShareRegistryPdfParams",
     "GetSupplierPortalSettingsParams",
     "GetTaxDeadlinesParams",
     "GetTaxDeterminationParams",
@@ -1220,6 +1259,9 @@ __all__ = [
     "LedgerAccountList",
     "LedgerBankAccount",
     "LedgerBankAccountList",
+    "LegalParty",
+    "LegalPartyList",
+    "LegalReserve",
     "LinkPurchaseOrderInvoiceParams",
     "LinkSettlementDepositParams",
     "LinkSettlementInvoiceParams",
@@ -1244,6 +1286,8 @@ __all__ = [
     "ListClimateComplaintsParams",
     "ListClimateSurveysParams",
     "ListCollectionRemindersParams",
+    "ListCompanyMeetingsParams",
+    "ListCompanyRolesParams",
     "ListConsolidationEliminationsParams",
     "ListCostCentersParams",
     "ListCrmOpportunitiesParams",
@@ -1275,11 +1319,14 @@ __all__ = [
     "ListJournalEntriesParams",
     "ListLedgerAccountsParams",
     "ListLedgerBankAccountsParams",
+    "ListLegalPartiesParams",
     "ListManualEntriesParams",
     "ListManualEntryFilesParams",
     "ListMaterialityInvoicesParams",
     "ListMaterialitySuppliersParams",
     "ListMembersParams",
+    "ListOwnershipLinksParams",
+    "ListPartnerLoansParams",
     "ListPayableInvoicesParams",
     "ListPayeeAccountsParams",
     "ListPaymentPlanTemplatesParams",
@@ -1330,6 +1377,7 @@ __all__ = [
     "ListSettingChangesParams",
     "ListSettlementOperationsParams",
     "ListSettlementsParams",
+    "ListShareMovementsParams",
     "ListStampQueueParams",
     "ListStockAdjustmentsParams",
     "ListStockCountLinesParams",
@@ -1405,11 +1453,17 @@ __all__ = [
     "OrgChart",
     "OrgChartAreasItem",
     "OrgChartPeopleItem",
+    "OwnershipLink",
+    "OwnershipLinkList",
     "PartnerClient",
     "PartnerClientList",
     "PartnerLedgerEntry",
     "PartnerLedgerEntryClient",
     "PartnerLedgerEntryList",
+    "PartnerLoan",
+    "PartnerLoanList",
+    "PartnerLoanPaymentsItem",
+    "PartnerLoanRequirementsItem",
     "PartnerPayout",
     "PartnerPayoutList",
     "PartnerSummary",
@@ -2003,7 +2057,11 @@ __all__ = [
     "SettlementWithholdingsMonthsItem",
     "SettlementWithholdingsMonthsItemCertified",
     "SettlementWithholdingsMonthsItemReported",
+    "ShareMovement",
+    "ShareMovementList",
     "SignEfirmaParams",
+    "StartCompanyFileParams",
+    "StartCompanyFileParamsPeopleItem",
     "StartProductionOrderParams",
     "StartProductionOrderParamsComponentsItem",
     "StockAdjustment",
@@ -2141,6 +2199,12 @@ __all__ = [
     "UpdateCollectionSettingsParamsTemplatesDueToday",
     "UpdateCollectionSettingsParamsTemplatesOverdue",
     "UpdateCollectionSettingsParamsTemplatesThankYou",
+    "UpdateCompanyFileParams",
+    "UpdateCompanyFileParamsShareClassesItem",
+    "UpdateCompanyMeetingParams",
+    "UpdateCompanyMeetingParamsAgendaItem",
+    "UpdateCompanyMeetingParamsPresentItem",
+    "UpdateCompanyRoleParams",
     "UpdateConsolidationEliminationParams",
     "UpdateConsolidationEliminationParamsLinesItem",
     "UpdateCostCenterParams",
@@ -2259,6 +2323,7 @@ __all__ = [
     "UpdateJobFormParamsQuestionsItemRules",
     "UpdateLedgerAccountParams",
     "UpdateLedgerBankAccountParams",
+    "UpdateLegalPartyParams",
     "UpdateManualEntryParams",
     "UpdateManualEntryParamsLinesItem",
     "UpdateMemberParams",
@@ -2270,6 +2335,8 @@ __all__ = [
     "UpdateOnlinePaymentSettingsParamsRulesStripeChannels",
     "UpdateOrgChartAreaParams",
     "UpdateOrgChartPersonParams",
+    "UpdateOwnershipLinkParams",
+    "UpdatePartnerLoanParams",
     "UpdatePayrollTaxSettingsParams",
     "UpdatePayrollVacancyParams",
     "UpdatePosKdsOrderParams",
@@ -2369,6 +2436,7 @@ __all__ = [
     "UpdateSelfInvoicingParamsPortalStyleTextsSuccessTitle",
     "UpdateSelfInvoicingParamsPortalStyleTextsTitle",
     "UpdateSelfInvoicingParamsPortalStyleWays",
+    "UpdateShareMovementParams",
     "UpdateStoreConnectionParams",
     "UpdateStoreConnectionParamsSettings",
     "UpdateSupplierGroupParams",
@@ -12965,6 +13033,576 @@ class SatReview(TypedDict):
     """La última respuesta armada (POST /v1/sat_reviews/{id}/answer), o null. Se descarga con GET /v1/sat_reviews/{id}/answer."""
     notes: str | None
     """Sus notas, o null."""
+    created_at: str
+    """Cuándo se registró."""
+    updated_at: str
+    """Su último cambio."""
+
+
+class CompanyFileShareClassesItem(TypedDict):
+    name: str
+    """Su nombre; vacío si solo hay una."""
+    nominal_value: float | None
+    """Lo que vale cada acción, en pesos, o null."""
+    votes_per_share: float
+    """Votos de cada acción."""
+    variable: bool
+    """Si es de la parte variable del capital."""
+
+
+class CompanyFileShareholdersItem(TypedDict):
+    legal_party: str
+    """La persona o empresa (lgp_…)."""
+    name: str
+    """Su nombre."""
+    shares: int
+    """Cuántas acciones tiene; 0 en partes sociales."""
+    amount: float
+    """Su parte del capital, en pesos."""
+    capital_percent: float
+    """Qué parte del capital es, de 0 a 100."""
+    votes_percent: float
+    """Qué parte de los votos, como los cuenta la ley de su tipo de sociedad."""
+
+
+class CompanyFileBeneficialOwnersItemReasonsItem(TypedDict):
+    type: Literal["benefit", "decisions", "votes", "management", "trust"]
+    """benefit (obtiene el beneficio), decisions (impone decisiones), votes (más del 15% de los votos), management (dirige la administración) o trust (es parte del fideicomiso)."""
+    law: str
+    """El artículo o regla."""
+
+
+class CompanyFileBeneficialOwnersItemMissingItem(TypedDict):
+    field: str
+    """El campo de la persona (birth_date, tax_id…)."""
+    name: str
+    """Cómo se llama en la app."""
+    law: str
+    """La fracción de la regla 2.8.1.22 de la RMF que lo pide."""
+
+
+class CompanyFileBeneficialOwnersItem(TypedDict):
+    legal_party: str
+    """La persona o empresa (lgp_…)."""
+    name: str
+    """Su nombre."""
+    tax_id: str | None
+    """Su RFC, o null."""
+    reasons: list[CompanyFileBeneficialOwnersItemReasonsItem]
+    """Por qué lo es."""
+    capital_percent: float | None
+    """Qué parte del capital tiene, sumando todas sus cadenas; null si no se puede saber."""
+    votes_percent: float
+    """Qué parte de los votos controla."""
+    direct: bool
+    """Si es socio de la empresa."""
+    indirect: bool
+    """Si lo es por medio de otra empresa."""
+    chains: list[list[str]]
+    """Por medio de quién, cada cadena por nombres."""
+    missing: list[CompanyFileBeneficialOwnersItemMissingItem]
+    """Los datos que pide la regla 2.8.1.22 y todavía no tiene."""
+
+
+class CompanyFileAdministratorsItemMissingItem(TypedDict):
+    field: str
+    """El campo de la persona (birth_date, tax_id…)."""
+    name: str
+    """Cómo se llama en la app."""
+    law: str
+    """La fracción de la regla 2.8.1.22 de la RMF que lo pide."""
+
+
+class CompanyFileAdministratorsItem(TypedDict):
+    legal_party: str
+    """La persona o empresa (lgp_…)."""
+    name: str
+    """Su nombre."""
+    roles: list[Literal["administrator", "director", "secretary", "examiner", "legal_representative"]]
+    """Sus cargos."""
+    missing: list[CompanyFileAdministratorsItemMissingItem]
+    """Los datos que pide la regla 2.8.1.22 y todavía no tiene."""
+
+
+class CompanyFileEntitiesItemMissingItem(TypedDict):
+    field: str
+    """El campo de la persona (birth_date, tax_id…)."""
+    name: str
+    """Cómo se llama en la app."""
+    law: str
+    """La fracción de la regla 2.8.1.22 de la RMF que lo pide."""
+
+
+class CompanyFileEntitiesItem(TypedDict):
+    legal_party: str
+    """La persona o empresa (lgp_…)."""
+    name: str
+    """Su nombre."""
+    missing: list[CompanyFileEntitiesItemMissingItem]
+    """Los datos que pide la regla 2.8.1.22 y todavía no tiene."""
+
+
+class CompanyFileOpenChainsItem(TypedDict):
+    legal_party: str
+    """La persona o empresa (lgp_…)."""
+    name: str
+    """Su nombre."""
+    missing_percent: float
+    """De qué parte no se sabe de quién es."""
+
+
+class CompanyFileConfirmationsItem(TypedDict):
+    id: str
+    """La confirmación (ofc_…), para descargar su PDF."""
+    confirmed_on: str
+    """Cuándo se confirmó."""
+
+
+class CompanyFileDutiesItem(TypedDict):
+    key: str
+    """Su clave, para marcarlo como presentado."""
+    type: Literal["confirm_owners", "update_owners", "complete_data", "complete_chain", "partners_notice", "foreign_partners", "registry_notice", "reduction_notice", "annual_meeting", "notarize", "partner_count", "cash_notice", "overdue_loan"]
+    """Qué pendiente es."""
+    title: str
+    """Qué hay que hacer."""
+    detail: str
+    """Por qué y cómo."""
+    due_on: str | None
+    """Hasta cuándo, o null si la ley no da fecha."""
+    law: str
+    """El artículo o regla que lo pide."""
+    files: bool
+    """true si se presenta fuera de Fiscalisto y se marca con POST /v1/company_file/filings; los demás desaparecen al completar el expediente."""
+
+
+class CompanyFileFilingsItem(TypedDict):
+    key: str
+    """La clave del pendiente que se presentó."""
+    filed_on: str
+    """Cuándo se presentó."""
+    receipt: str | None
+    """El folio del acuse, o null."""
+
+
+class CompanyFile(TypedDict):
+    """El expediente de una persona moral: su sociedad, socios, beneficiarios controladores y pendientes."""
+    object: Literal["company_file"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    name: str
+    """Su razón social."""
+    tax_id: str
+    """Su RFC."""
+    started: bool
+    """false mientras no se han capturado socios: POST /v1/company_file/start."""
+    type: Literal["sa", "sapi", "srl", "sas", "sc", "ac", "cooperative", "other"] | None
+    """Tipo de sociedad: sa, sapi, srl, sas, sc, ac, cooperative u other; mientras no lo diga, el que se lee de su razón social, o null."""
+    variable_capital: bool
+    """Si es de capital variable (de C.V.)."""
+    incorporated_on: str | None
+    """La fecha de la escritura constitutiva, o null."""
+    deed: str | None
+    """Su escritura constitutiva, o null."""
+    registry: str | None
+    """Su folio mercantil, o null."""
+    administration: Literal["sole", "board"]
+    """sole (administrador único o gerente) o board (consejo)."""
+    share_classes: list[CompanyFileShareClassesItem]
+    """Las series de acciones."""
+    share_custody: str | None
+    """Dónde se guardan los títulos, o null."""
+    notice_days: int | None
+    """Días de convocatoria que piden sus estatutos; null: los de la ley."""
+    written_resolutions: bool
+    """Si sus estatutos permiten resoluciones unánimes fuera de asamblea."""
+    procedure: str | None
+    """Cómo identifica a sus beneficiarios controladores (regla 2.8.1.21); null: el modelo de Fiscalisto."""
+    share_capital: float
+    """Capital social hoy, en pesos."""
+    shareholders: list[CompanyFileShareholdersItem]
+    """Quiénes son los socios hoy, según los movimientos de capital."""
+    beneficial_owners: list[CompanyFileBeneficialOwnersItem]
+    """Sus beneficiarios controladores hoy (CFF 32-B Quáter y regla 2.8.1.20)."""
+    administrators: list[CompanyFileAdministratorsItem]
+    """Quién la administra, cuyos datos también pide la regla 2.8.1.22."""
+    entities: list[CompanyFileEntitiesItem]
+    """Las empresas y fideicomisos de la cadena, cuyos datos pide el último párrafo de la regla."""
+    open_chains: list[CompanyFileOpenChainsItem]
+    """Empresas socias de las que falta decir quién está detrás: agréguelo con POST /v1/ownership_links."""
+    confirmed_on: str | None
+    """Cuándo se confirmaron por última vez, o null."""
+    changed_on: str | None
+    """Desde cuándo cambiaron después de confirmarlos, o null: hay 15 días naturales para actualizarlos (CFF 32-B Quinquies)."""
+    confirmations: list[CompanyFileConfirmationsItem]
+    """Las constancias que quedaron, de la más reciente a la más antigua."""
+    duties: list[CompanyFileDutiesItem]
+    """Lo que falta, con su fecha y su artículo."""
+    filings: list[CompanyFileFilingsItem]
+    """Los avisos que ya se marcaron como presentados."""
+
+
+class LegalReserve(TypedDict):
+    """La reserva legal de un ejercicio (LGSM 20)."""
+    object: Literal["legal_reserve"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    year: int
+    """El ejercicio."""
+    has_books: bool
+    """false si no hay pólizas de ese ejercicio: todo sale en 0."""
+    profit: float
+    """La utilidad neta del ejercicio, en pesos; negativa si hubo pérdida."""
+    share_capital: float
+    """El capital social al cierre del ejercicio, en pesos."""
+    equity: float
+    """El capital contable al cierre, en pesos."""
+    reserve: float
+    """Lo que ya tiene la reserva legal, en pesos."""
+    target: float
+    """Lo que tiene que juntar: la quinta parte del capital social."""
+    set_aside: float
+    """Lo que hay que separar de la utilidad del ejercicio, en pesos."""
+    reason: Literal["not_required", "no_capital", "no_profit", "complete", "set_aside"]
+    """set_aside (hay que separar), complete (ya está completa), no_profit (no hubo utilidad), no_capital (falta el capital social) o not_required (su tipo de sociedad no la lleva)."""
+    capital_lost_percent: float | None
+    """Qué parte del capital social se han llevado las pérdidas, o null sin pólizas."""
+    blocks_dividends: bool | None
+    """Si hay que reponer o reducir el capital antes de repartir dividendos (LGSM 18), o null sin pólizas."""
+    dissolution_cause: bool | None
+    """Si ya se perdieron dos terceras partes del capital, causa de disolución (LGSM 229, fracción V), o null sin pólizas."""
+
+
+class LegalParty(TypedDict):
+    """Una persona, empresa o fideicomiso del expediente, con los datos de la regla 2.8.1.22 de la RMF."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["legal_party"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor (iss_…)."""
+    type: Literal["individual", "company", "trust"]
+    """individual, company o trust (fideicomiso)."""
+    name: str
+    """Nombre completo o razón social."""
+    tax_id: str | None
+    """Su RFC, o null."""
+    alias: str | None
+    """Su alias, o null."""
+    birth_date: str | None
+    """Fecha de nacimiento, o null."""
+    death_date: str | None
+    """Fecha de fallecimiento, o null."""
+    sex: Literal["female", "male", "other"] | None
+    """female, male, other o null."""
+    birth_country: str | None
+    """País de nacimiento, en clave de tres letras, o null."""
+    nationalities: list[str] | None
+    """Sus nacionalidades, en clave de tres letras, o null."""
+    curp: str | None
+    """CURP o su equivalente en otro país, o null."""
+    tax_residence_country: str | None
+    """País donde es residente para efectos fiscales, o null."""
+    id_type: str | None
+    """Qué identificación oficial es, o null."""
+    id_number: str | None
+    """El número de la identificación, o null."""
+    foreign_tax_id: str | None
+    """Su número de identificación fiscal en otro país, o null."""
+    marital_status: Literal["single", "married", "domestic_partnership", "divorced", "widowed"] | None
+    """single, married, domestic_partnership (concubinato), divorced, widowed o null."""
+    partner_name: str | None
+    """Nombre del cónyuge o concubino, o null."""
+    partner_tax_id: str | None
+    """RFC del cónyuge o concubino, o null."""
+    property_regime: Literal["community_property", "separate_property", "other"] | None
+    """community_property (sociedad conyugal), separate_property (separación de bienes), other o null."""
+    email: str | None
+    """Su correo, o null."""
+    phone: str | None
+    """Su teléfono, o null."""
+    home_address: str | None
+    """Domicilio particular, o null."""
+    tax_address: str | None
+    """Domicilio fiscal, o null."""
+    relationship: str | None
+    """Su relación con la empresa, o null."""
+    share_custody: str | None
+    """Dónde están depositadas sus acciones, o null."""
+    incorporation_country: str | None
+    """País donde se constituyó, si es una empresa, o null."""
+    representative: str | None
+    """Quién la representa, si es una empresa, o null."""
+    chain_end_reason: str | None
+    """Por qué no hay personas físicas detrás, si es una empresa, o null."""
+    created_at: str
+    """Cuándo se agregó."""
+    updated_at: str
+    """Su último cambio."""
+
+
+class ShareMovement(TypedDict):
+    """Un movimiento del capital social."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["share_movement"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor (iss_…)."""
+    type: Literal["incorporation", "increase", "reduction", "transfer", "payment"]
+    """incorporation, increase, reduction, transfer o payment."""
+    date: str
+    """Cuándo fue."""
+    from_party: str | None
+    """Quién transmite o reduce (lgp_…), o null."""
+    from_name: str | None
+    """Su nombre, o null."""
+    to_party: str | None
+    """Quién recibe o paga (lgp_…), o null."""
+    to_name: str | None
+    """Su nombre, o null."""
+    share_class: str
+    """La serie; vacía si solo hay una."""
+    shares: int
+    """Cuántas acciones; 0 en partes sociales."""
+    amount: float
+    """Capital social, en pesos."""
+    paid_amount: float
+    """Cuánto se había pagado en ese momento, en pesos."""
+    meeting: str | None
+    """La asamblea que lo aprobó (cmt_…), o null."""
+    note: str | None
+    """Su nota, o null."""
+    created_at: str
+    """Cuándo se registró."""
+
+
+class OwnershipLink(TypedDict):
+    """Quién está detrás de una empresa de la cadena, o quién manda sin ser socio."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["ownership_link"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor (iss_…)."""
+    owner: str
+    """Quién tiene la participación o el control (lgp_…)."""
+    owner_name: str | None
+    """Su nombre, o null."""
+    owned: str | None
+    """De qué empresa de la cadena (lgp_…); de la propia empresa, o null."""
+    owned_name: str | None
+    """El nombre de esa empresa, o null."""
+    capital_percent: float | None
+    """Qué parte del capital tiene, o null."""
+    votes_percent: float | None
+    """Qué parte de los votos, si es distinta de la del capital, o null."""
+    control: Literal["decisions", "management"] | None
+    """decisions (puede imponer decisiones), management (dirige la administración) o null."""
+    starts_on: str | None
+    """Desde cuándo, o null."""
+    ends_on: str | None
+    """Hasta cuándo, o null si sigue."""
+    note: str | None
+    """Su nota, o null."""
+    created_at: str
+    """Cuándo se registró."""
+
+
+class CompanyRole(TypedDict):
+    """Un cargo en la empresa, con sus fechas."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["company_role"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor (iss_…)."""
+    legal_party: str
+    """La persona o empresa (lgp_…)."""
+    name: str | None
+    """Su nombre, o null."""
+    role: Literal["administrator", "director", "secretary", "examiner", "legal_representative"]
+    """administrator (administrador único o gerente), director (miembro del consejo), secretary, examiner (comisario) o legal_representative."""
+    starts_on: str | None
+    """Desde cuándo, o null."""
+    ends_on: str | None
+    """Hasta cuándo, o null si sigue."""
+    created_at: str
+    """Cuándo se registró."""
+
+
+class CompanyMeetingAgendaItem(TypedDict):
+    topic: Literal["financial_statements", "results", "legal_reserve", "dividends", "administrators", "compensation", "share_capital", "bylaws", "dissolution", "share_transfer", "other"]
+    """El asunto."""
+    text: str
+    """Cómo dice el orden del día."""
+    resolution: str | None
+    """Qué se decidió, o null."""
+    in_favor_percent: float | None
+    """Votos a favor, de todos los de la sociedad, o null."""
+
+
+class CompanyMeetingAttendeesItem(TypedDict):
+    legal_party: str
+    """La persona o empresa (lgp_…)."""
+    name: str
+    """Su nombre ese día."""
+    capital_percent: float
+    """Su parte del capital ese día."""
+    votes_percent: float
+    """Su parte de los votos ese día."""
+    present: bool
+    """Si asistió."""
+    proxy: str | None
+    """Quién lo representó, o null."""
+
+
+class CompanyMeetingChecksItem(TypedDict):
+    result: Literal["ok", "review", "may_be_void"]
+    """ok, review (revíselo) o may_be_void (lo que se decida puede ser nulo)."""
+    detail: str
+    """Qué se revisó."""
+    law: str
+    """El artículo."""
+
+
+class CompanyMeeting(TypedDict):
+    """Una asamblea o resolución por escrito."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["company_meeting"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor (iss_…)."""
+    type: Literal["ordinary", "extraordinary", "written"]
+    """ordinary, extraordinary o written (resolución por escrito)."""
+    status: Literal["scheduled", "held", "canceled"]
+    """scheduled, held o canceled."""
+    date: str
+    """El día de la asamblea."""
+    time: str | None
+    """La hora, como 17:00, o null."""
+    place: str | None
+    """Dónde, o null."""
+    year: int | None
+    """El ejercicio cuyos resultados aprueba, o null."""
+    call: int
+    """1 en primera convocatoria, 2 en segunda."""
+    noticed_on: str | None
+    """Cuándo se publicó la convocatoria, o null."""
+    notice_by: str | None
+    """El último día para publicar la convocatoria según la ley o sus estatutos, o null."""
+    agenda: list[CompanyMeetingAgendaItem]
+    """El orden del día."""
+    attendees: list[CompanyMeetingAttendeesItem]
+    """Los socios que había ese día y si asistieron."""
+    chair: str | None
+    """Quién presidió, o null."""
+    secretary: str | None
+    """Quién fue secretario, o null."""
+    deed: str | None
+    """La escritura con que se protocolizó, o null."""
+    notes: str | None
+    """Sus notas, o null."""
+    checks: list[CompanyMeetingChecksItem]
+    """Convocatoria, quórum, votos y protocolización contra la ley."""
+    created_at: str
+    """Cuándo se registró."""
+    updated_at: str
+    """Su último cambio."""
+
+
+class PartnerLoanRequirementsItem(TypedDict):
+    met: bool
+    """Si lo cumple."""
+    detail: str
+    """Qué pide la ley."""
+    law: str
+    """El inciso."""
+
+
+class PartnerLoanPaymentsItem(TypedDict):
+    id: str
+    """El pago (plp_…)."""
+    date: str
+    """Cuándo se pagó."""
+    principal: float
+    """Cuánto fue a capital, en pesos."""
+    interest: float
+    """Cuánto fue a interés, en pesos."""
+    note: str | None
+    """Su nota, o null."""
+
+
+class PartnerLoan(TypedDict):
+    """Dinero entre la empresa y un socio: un préstamo o una aportación para futuros aumentos. Es un registro: no mueve dinero."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["partner_loan"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor (iss_…)."""
+    type: Literal["to_partner", "from_partner", "future_capital"]
+    """to_partner (la empresa le prestó a un socio), from_partner (un socio le prestó a la empresa) o future_capital (aportación para futuros aumentos de capital)."""
+    legal_party: str
+    """La persona o empresa (lgp_…)."""
+    name: str
+    """Su nombre."""
+    amount: float
+    """El monto, en pesos."""
+    date: str
+    """Cuándo se entregó."""
+    due_on: str | None
+    """Cuándo tiene que quedar pagado, o null."""
+    monthly_rate_percent: float
+    """Interés mensual pactado, en porcentaje."""
+    schedule: Literal["single", "monthly"]
+    """single (al final) o monthly."""
+    ordinary_course: bool
+    """Si es consecuencia normal de las operaciones de la empresa."""
+    cash: bool
+    """Si se entregó en efectivo."""
+    purpose: str | None
+    """Para qué es, o null."""
+    balance: float
+    """El capital que falta por pagar, en pesos."""
+    interest_due: float
+    """El interés ganado hasta hoy que no se ha pagado, en pesos."""
+    overdue_amount: float
+    """Lo que ya debía estar pagado y no lo está, en pesos."""
+    overdue_since: str | None
+    """Desde cuándo hay algo vencido, o null."""
+    dividend: bool
+    """Si hoy se consideraría dividendo por faltarle un requisito (LISR 140, fracción II)."""
+    requirements: list[PartnerLoanRequirementsItem]
+    """Lo que tiene que cumplir para no ser dividendo."""
+    corporate_tax: float
+    """Lo más que pagaría la empresa de ISR si fuera dividendo que no viene de CUFIN (LISR 10), en pesos."""
+    withholding_tax: float
+    """El 10% que se retendría al socio si fuera dividendo, en pesos."""
+    distributable_remainder: bool
+    """Si en una persona moral no lucrativa sería remanente distribuible (LISR 79)."""
+    cash_notice_by: str | None
+    """Hasta cuándo avisar al SAT de lo recibido en efectivo por más de $600,000 (LISR 76, fracción XVI), o null."""
+    payments: list[PartnerLoanPaymentsItem]
+    """Lo que se ha pagado."""
     created_at: str
     """Cuándo se registró."""
     updated_at: str
@@ -24326,6 +24964,72 @@ class SatReviewList(TypedDict):
     """La ruta de esta lista."""
 
 
+class LegalPartyList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[LegalParty]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class ShareMovementList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[ShareMovement]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class OwnershipLinkList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[OwnershipLink]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class CompanyRoleList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[CompanyRole]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class CompanyMeetingList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[CompanyMeeting]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class PartnerLoanList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[PartnerLoan]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
 class WarehouseList(TypedDict):
     object: Literal["list"]
     """Qué tipo de objeto es («invoice», «customer»…)."""
@@ -34407,6 +35111,603 @@ class UpdateSatReviewParams(TypedDict):
     """El monto que señala el SAT, en pesos, si señala uno."""
     notes: NotRequired[str | None]
     """Sus notas."""
+
+
+class GetCompanyFileParams(TypedDict):
+    """Los parámetros de GET /v1/company_file."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+
+
+class UpdateCompanyFileParamsShareClassesItem(TypedDict):
+    name: NotRequired[str]
+    """Su nombre, como A o B; vacío si solo hay una."""
+    nominal_value: NotRequired[float | None]
+    """Lo que vale cada acción, en pesos; null si no tienen valor nominal o son partes sociales."""
+    votes_per_share: NotRequired[float]
+    """Votos de cada acción en todos los asuntos; 0 si tiene voto limitado."""
+    variable: NotRequired[bool]
+    """true si es de la parte variable del capital."""
+
+
+class UpdateCompanyFileParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…), que tiene que ser persona moral. Por omisión, su único emisor."""
+    type: NotRequired[Literal["sa", "sapi", "srl", "sas", "sc", "ac", "cooperative", "other"]]
+    """Tipo de sociedad: sa, sapi, srl, sas, sc, ac, cooperative u other. De él salen las reglas de votos, asambleas y reserva legal."""
+    variable_capital: NotRequired[bool]
+    """true si es de capital variable (de C.V.)."""
+    incorporated_on: NotRequired[str | None]
+    """La fecha de la escritura constitutiva."""
+    deed: NotRequired[str | None]
+    """Número de escritura, notario y fecha, como quiera que salgan."""
+    registry: NotRequired[str | None]
+    """Folio mercantil electrónico."""
+    administration: NotRequired[Literal["sole", "board"]]
+    """sole (administrador único o gerente) o board (consejo)."""
+    share_classes: NotRequired[list[UpdateCompanyFileParamsShareClassesItem]]
+    """Las series de acciones: reemplaza la lista. Una con movimientos no se puede quitar."""
+    share_custody: NotRequired[str | None]
+    """Dónde se guardan los títulos (regla 2.8.1.22, fracción XVII)."""
+    notice_days: NotRequired[int | None]
+    """Días antes de la asamblea que piden sus estatutos para convocar; null: los de la ley."""
+    written_resolutions: NotRequired[bool]
+    """true si sus estatutos permiten resoluciones unánimes fuera de asamblea (LGSM 178)."""
+    procedure: NotRequired[str | None]
+    """Cómo identifica la empresa a sus beneficiarios controladores (regla 2.8.1.21); null: el modelo de Fiscalisto."""
+
+
+class StartCompanyFileParamsPeopleItem(TypedDict):
+    type: NotRequired[Literal["individual", "company", "trust"]]
+    """individual, company o trust (fideicomiso)."""
+    name: str
+    """Nombre completo, razón social o número de fideicomiso."""
+    tax_id: NotRequired[str | None]
+    """Su RFC, si tiene."""
+    shares: NotRequired[int]
+    """Cuántas acciones tiene, en una sociedad por acciones."""
+    amount: NotRequired[float]
+    """Su parte del capital en pesos, si son partes sociales o acciones sin valor nominal."""
+    administers: NotRequired[bool]
+    """true si es administrador único, gerente o miembro del consejo."""
+
+
+class StartCompanyFileParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…), que tiene que ser persona moral. Por omisión, su único emisor."""
+    type: Literal["sa", "sapi", "srl", "sas", "sc", "ac", "cooperative", "other"]
+    """Tipo de sociedad: sa, sapi, srl, sas, sc, ac, cooperative u other. De él salen las reglas de votos, asambleas y reserva legal."""
+    variable_capital: NotRequired[bool]
+    """true si es de capital variable (de C.V.)."""
+    incorporated_on: str
+    """La fecha de la escritura constitutiva."""
+    administration: NotRequired[Literal["sole", "board"]]
+    """sole (administrador único o gerente) o board (consejo)."""
+    nominal_value: NotRequired[float | None]
+    """Lo que vale cada acción, en pesos, en una sociedad por acciones."""
+    people: list[StartCompanyFileParamsPeopleItem]
+    """Los socios desde la constitución y quien la administra."""
+
+
+class ConfirmBeneficialOwnersParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…), que tiene que ser persona moral. Por omisión, su único emisor."""
+
+
+class GetBeneficialOwnersPdfParams(TypedDict):
+    """Los parámetros de GET /v1/company_file/beneficial_owners/pdf."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    confirmation: NotRequired[str]
+    """Una confirmación (ofc_…) de confirmations. Por omisión, los de hoy."""
+
+
+class GetShareRegistryPdfParams(TypedDict):
+    """Los parámetros de GET /v1/company_file/share_registry/pdf."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+
+
+class DownloadCompanyFileParams(TypedDict):
+    """Los parámetros de GET /v1/company_file/download."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+
+
+class CreateCompanyFilingParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…), que tiene que ser persona moral. Por omisión, su único emisor."""
+    key: str
+    """La key del pendiente, como viene en duties de GET /v1/company_file (los de files: true)."""
+    filed_on: NotRequired[str]
+    """Cuándo se presentó. Por omisión, hoy."""
+    receipt: NotRequired[str | None]
+    """El folio del acuse."""
+
+
+class DeleteCompanyFilingParams(TypedDict):
+    """Los parámetros de DELETE /v1/company_file/filings/{id}."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+
+
+class GetLegalReserveParams(TypedDict):
+    """Los parámetros de GET /v1/legal_reserve."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    year: NotRequired[int]
+    """El ejercicio. Por omisión, el año pasado."""
+
+
+class CreateLegalPartyParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…), que tiene que ser persona moral. Por omisión, su único emisor."""
+    type: NotRequired[Literal["individual", "company", "trust"]]
+    """individual, company o trust (fideicomiso)."""
+    name: str
+    """Nombre completo, razón social o número de fideicomiso."""
+    tax_id: NotRequired[str | None]
+    """Su RFC, si tiene."""
+    alias: NotRequired[str | None]
+    """Alias, si usa uno."""
+    birth_date: NotRequired[str | None]
+    """Fecha de nacimiento."""
+    death_date: NotRequired[str | None]
+    """Fecha de fallecimiento."""
+    sex: NotRequired[Literal["female", "male", "other"] | None]
+    """female, male u other, como en su identificación."""
+    birth_country: NotRequired[str | None]
+    """País de nacimiento, en clave de tres letras (MEX, USA)."""
+    nationalities: NotRequired[list[str] | None]
+    """Todas sus nacionalidades, en clave de tres letras."""
+    curp: NotRequired[str | None]
+    """CURP o su equivalente en otro país."""
+    tax_residence_country: NotRequired[str | None]
+    """País donde es residente para efectos fiscales."""
+    id_type: NotRequired[str | None]
+    """Qué identificación oficial es (INE, pasaporte…)."""
+    id_number: NotRequired[str | None]
+    """El número de la identificación."""
+    foreign_tax_id: NotRequired[str | None]
+    """Su número de identificación fiscal, si es de otro país y no tiene RFC."""
+    marital_status: NotRequired[Literal["single", "married", "domestic_partnership", "divorced", "widowed"] | None]
+    """single, married, domestic_partnership (concubinato), divorced o widowed."""
+    partner_name: NotRequired[str | None]
+    """Nombre del cónyuge o concubino."""
+    partner_tax_id: NotRequired[str | None]
+    """RFC del cónyuge o concubino."""
+    property_regime: NotRequired[Literal["community_property", "separate_property", "other"] | None]
+    """Régimen del matrimonio: community_property (sociedad conyugal), separate_property (separación de bienes) u other."""
+    email: NotRequired[str | None]
+    """Su correo."""
+    phone: NotRequired[str | None]
+    """Su teléfono."""
+    home_address: NotRequired[str | None]
+    """Domicilio particular."""
+    tax_address: NotRequired[str | None]
+    """Domicilio fiscal."""
+    relationship: NotRequired[str | None]
+    """Su relación con la empresa o el carácter con el que actúa."""
+    share_custody: NotRequired[str | None]
+    """Dónde están depositadas sus acciones, si no las guarda la empresa."""
+    incorporation_country: NotRequired[str | None]
+    """País donde se constituyó, si es una empresa o fideicomiso."""
+    representative: NotRequired[str | None]
+    """Quién la representa, si es una empresa o fideicomiso."""
+    chain_end_reason: NotRequired[str | None]
+    """Por qué no hay personas físicas detrás de esta empresa (cotiza en bolsa, es del gobierno…): con esto la cadena termina en ella."""
+
+
+# Los parámetros de GET /v1/legal_parties.
+ListLegalPartiesParams = TypedDict(
+    "ListLegalPartiesParams",
+    {
+        "issuer": "NotRequired[str]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class UpdateLegalPartyParams(TypedDict):
+    name: NotRequired[str]
+    """Nombre completo, razón social o número de fideicomiso."""
+    tax_id: NotRequired[str | None]
+    """Su RFC, si tiene."""
+    alias: NotRequired[str | None]
+    """Alias, si usa uno."""
+    birth_date: NotRequired[str | None]
+    """Fecha de nacimiento."""
+    death_date: NotRequired[str | None]
+    """Fecha de fallecimiento."""
+    sex: NotRequired[Literal["female", "male", "other"] | None]
+    """female, male u other, como en su identificación."""
+    birth_country: NotRequired[str | None]
+    """País de nacimiento, en clave de tres letras (MEX, USA)."""
+    nationalities: NotRequired[list[str] | None]
+    """Todas sus nacionalidades, en clave de tres letras."""
+    curp: NotRequired[str | None]
+    """CURP o su equivalente en otro país."""
+    tax_residence_country: NotRequired[str | None]
+    """País donde es residente para efectos fiscales."""
+    id_type: NotRequired[str | None]
+    """Qué identificación oficial es (INE, pasaporte…)."""
+    id_number: NotRequired[str | None]
+    """El número de la identificación."""
+    foreign_tax_id: NotRequired[str | None]
+    """Su número de identificación fiscal, si es de otro país y no tiene RFC."""
+    marital_status: NotRequired[Literal["single", "married", "domestic_partnership", "divorced", "widowed"] | None]
+    """single, married, domestic_partnership (concubinato), divorced o widowed."""
+    partner_name: NotRequired[str | None]
+    """Nombre del cónyuge o concubino."""
+    partner_tax_id: NotRequired[str | None]
+    """RFC del cónyuge o concubino."""
+    property_regime: NotRequired[Literal["community_property", "separate_property", "other"] | None]
+    """Régimen del matrimonio: community_property (sociedad conyugal), separate_property (separación de bienes) u other."""
+    email: NotRequired[str | None]
+    """Su correo."""
+    phone: NotRequired[str | None]
+    """Su teléfono."""
+    home_address: NotRequired[str | None]
+    """Domicilio particular."""
+    tax_address: NotRequired[str | None]
+    """Domicilio fiscal."""
+    relationship: NotRequired[str | None]
+    """Su relación con la empresa o el carácter con el que actúa."""
+    share_custody: NotRequired[str | None]
+    """Dónde están depositadas sus acciones, si no las guarda la empresa."""
+    incorporation_country: NotRequired[str | None]
+    """País donde se constituyó, si es una empresa o fideicomiso."""
+    representative: NotRequired[str | None]
+    """Quién la representa, si es una empresa o fideicomiso."""
+    chain_end_reason: NotRequired[str | None]
+    """Por qué no hay personas físicas detrás de esta empresa (cotiza en bolsa, es del gobierno…): con esto la cadena termina en ella."""
+    type: NotRequired[Literal["individual", "company", "trust"]]
+    """individual, company o trust (fideicomiso)."""
+
+
+class CreateShareMovementParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…), que tiene que ser persona moral. Por omisión, su único emisor."""
+    type: Literal["incorporation", "increase", "reduction", "transfer", "payment"]
+    """incorporation (constitución), increase (aumento), reduction (disminución), transfer (venta, donación o herencia) o payment (pago de acciones suscritas)."""
+    date: str
+    """Cuándo fue."""
+    from_party: NotRequired[str | None]
+    """Quién transmite o reduce (lgp_…), en transfer y reduction."""
+    to_party: NotRequired[str | None]
+    """Quién recibe (lgp_…), en incorporation, increase y transfer; quién paga, en payment."""
+    share_class: NotRequired[str]
+    """La serie; vacía si solo hay una."""
+    shares: NotRequired[int]
+    """Cuántas acciones. Con valor nominal, de aquí sale el monto."""
+    amount: NotRequired[float]
+    """Capital en pesos, si son partes sociales o acciones sin valor nominal."""
+    paid_amount: NotRequired[float | None]
+    """Cuánto se ha pagado, si no se pagó todo; null: todo."""
+    meeting: NotRequired[str | None]
+    """La asamblea que lo aprobó (cmt_…)."""
+    note: NotRequired[str | None]
+    """Una nota suya."""
+
+
+# Los parámetros de GET /v1/share_movements.
+ListShareMovementsParams = TypedDict(
+    "ListShareMovementsParams",
+    {
+        "issuer": "NotRequired[str]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class UpdateShareMovementParams(TypedDict):
+    type: NotRequired[Literal["incorporation", "increase", "reduction", "transfer", "payment"]]
+    """incorporation (constitución), increase (aumento), reduction (disminución), transfer (venta, donación o herencia) o payment (pago de acciones suscritas)."""
+    date: NotRequired[str]
+    """Cuándo fue."""
+    from_party: NotRequired[str | None]
+    """Quién transmite o reduce (lgp_…), en transfer y reduction."""
+    to_party: NotRequired[str | None]
+    """Quién recibe (lgp_…), en incorporation, increase y transfer; quién paga, en payment."""
+    share_class: NotRequired[str]
+    """La serie; vacía si solo hay una."""
+    shares: NotRequired[int]
+    """Cuántas acciones. Con valor nominal, de aquí sale el monto."""
+    amount: NotRequired[float]
+    """Capital en pesos, si son partes sociales o acciones sin valor nominal."""
+    paid_amount: NotRequired[float | None]
+    """Cuánto se ha pagado, si no se pagó todo; null: todo."""
+    meeting: NotRequired[str | None]
+    """La asamblea que lo aprobó (cmt_…)."""
+    note: NotRequired[str | None]
+    """Una nota suya."""
+
+
+class CreateOwnershipLinkParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…), que tiene que ser persona moral. Por omisión, su único emisor."""
+    owner: str
+    """Quién tiene la participación o el control (lgp_…)."""
+    owned: NotRequired[str | None]
+    """De qué empresa o fideicomiso de la cadena (lgp_…); null: de la propia empresa."""
+    capital_percent: NotRequired[float | None]
+    """Qué parte del capital tiene, de 0 a 100."""
+    votes_percent: NotRequired[float | None]
+    """Qué parte de los votos, solo si es distinta de la del capital."""
+    control: NotRequired[Literal["decisions", "management"] | None]
+    """Si manda sin ser socio: decisions (puede imponer decisiones o nombrar a la mayoría de quienes administran) o management (dirige la administración o la estrategia)."""
+    starts_on: NotRequired[str | None]
+    """Desde cuándo."""
+    ends_on: NotRequired[str | None]
+    """Hasta cuándo; null si sigue."""
+    note: NotRequired[str | None]
+    """Una nota suya."""
+
+
+# Los parámetros de GET /v1/ownership_links.
+ListOwnershipLinksParams = TypedDict(
+    "ListOwnershipLinksParams",
+    {
+        "issuer": "NotRequired[str]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class UpdateOwnershipLinkParams(TypedDict):
+    owner: NotRequired[str]
+    """Quién tiene la participación o el control (lgp_…)."""
+    owned: NotRequired[str | None]
+    """De qué empresa o fideicomiso de la cadena (lgp_…); null: de la propia empresa."""
+    capital_percent: NotRequired[float | None]
+    """Qué parte del capital tiene, de 0 a 100."""
+    votes_percent: NotRequired[float | None]
+    """Qué parte de los votos, solo si es distinta de la del capital."""
+    control: NotRequired[Literal["decisions", "management"] | None]
+    """Si manda sin ser socio: decisions (puede imponer decisiones o nombrar a la mayoría de quienes administran) o management (dirige la administración o la estrategia)."""
+    starts_on: NotRequired[str | None]
+    """Desde cuándo."""
+    ends_on: NotRequired[str | None]
+    """Hasta cuándo; null si sigue."""
+    note: NotRequired[str | None]
+    """Una nota suya."""
+
+
+class CreateCompanyRoleParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…), que tiene que ser persona moral. Por omisión, su único emisor."""
+    legal_party: str
+    """Quién (lgp_…)."""
+    role: Literal["administrator", "director", "secretary", "examiner", "legal_representative"]
+    """administrator (administrador único o gerente), director (miembro del consejo), secretary, examiner (comisario) o legal_representative."""
+    starts_on: NotRequired[str | None]
+    """Desde cuándo."""
+    ends_on: NotRequired[str | None]
+    """Hasta cuándo; null si sigue."""
+
+
+# Los parámetros de GET /v1/company_roles.
+ListCompanyRolesParams = TypedDict(
+    "ListCompanyRolesParams",
+    {
+        "issuer": "NotRequired[str]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class UpdateCompanyRoleParams(TypedDict):
+    legal_party: NotRequired[str]
+    """Quién (lgp_…)."""
+    role: NotRequired[Literal["administrator", "director", "secretary", "examiner", "legal_representative"]]
+    """administrator (administrador único o gerente), director (miembro del consejo), secretary, examiner (comisario) o legal_representative."""
+    starts_on: NotRequired[str | None]
+    """Desde cuándo."""
+    ends_on: NotRequired[str | None]
+    """Hasta cuándo; null si sigue."""
+
+
+class CreateCompanyMeetingParamsAgendaItem(TypedDict):
+    topic: Literal["financial_statements", "results", "legal_reserve", "dividends", "administrators", "compensation", "share_capital", "bylaws", "dissolution", "share_transfer", "other"]
+    """El asunto: de él sale cuántos votos pide la ley y si hay que protocolizar el acta."""
+    text: NotRequired[str]
+    """Con sus palabras; sin esto, el nombre del asunto."""
+    resolution: NotRequired[str]
+    """Qué se decidió."""
+    in_favor_percent: NotRequired[float | None]
+    """Votos a favor, de todos los votos de la sociedad."""
+
+
+class CreateCompanyMeetingParamsPresentItem(TypedDict):
+    legal_party: str
+    """Quién fue (lgp_…)."""
+    proxy: NotRequired[str | None]
+    """Quién lo representó, si no fue él."""
+
+
+class CreateCompanyMeetingParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…), que tiene que ser persona moral. Por omisión, su único emisor."""
+    type: Literal["ordinary", "extraordinary", "written"]
+    """ordinary, extraordinary o written (resolución unánime por escrito, sin asamblea)."""
+    status: NotRequired[Literal["scheduled", "held", "canceled"]]
+    """scheduled (por omisión), held (ya se celebró) o canceled."""
+    date: str
+    """El día de la asamblea."""
+    time: NotRequired[str | None]
+    """La hora, como 17:00."""
+    place: NotRequired[str | None]
+    """Dónde."""
+    year: NotRequired[int | None]
+    """El ejercicio cuyos resultados aprueba."""
+    call: NotRequired[Literal[1] | Literal[2]]
+    """1 en primera convocatoria (por omisión), 2 en segunda."""
+    noticed_on: NotRequired[str | None]
+    """Cuándo se publicó la convocatoria; null si no hubo."""
+    agenda: NotRequired[list[CreateCompanyMeetingParamsAgendaItem]]
+    """El orden del día: reemplaza la lista."""
+    present: NotRequired[list[CreateCompanyMeetingParamsPresentItem]]
+    """Los socios que asistieron: reemplaza la lista. Los demás con acciones ese día quedan como ausentes."""
+    chair: NotRequired[str | None]
+    """Quién presidió."""
+    secretary: NotRequired[str | None]
+    """Quién fue secretario."""
+    deed: NotRequired[str | None]
+    """La escritura con que se protocolizó y su inscripción."""
+    notes: NotRequired[str | None]
+    """Sus notas."""
+
+
+# Los parámetros de GET /v1/company_meetings.
+ListCompanyMeetingsParams = TypedDict(
+    "ListCompanyMeetingsParams",
+    {
+        "issuer": "NotRequired[str]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class UpdateCompanyMeetingParamsAgendaItem(TypedDict):
+    topic: Literal["financial_statements", "results", "legal_reserve", "dividends", "administrators", "compensation", "share_capital", "bylaws", "dissolution", "share_transfer", "other"]
+    """El asunto: de él sale cuántos votos pide la ley y si hay que protocolizar el acta."""
+    text: NotRequired[str]
+    """Con sus palabras; sin esto, el nombre del asunto."""
+    resolution: NotRequired[str]
+    """Qué se decidió."""
+    in_favor_percent: NotRequired[float | None]
+    """Votos a favor, de todos los votos de la sociedad."""
+
+
+class UpdateCompanyMeetingParamsPresentItem(TypedDict):
+    legal_party: str
+    """Quién fue (lgp_…)."""
+    proxy: NotRequired[str | None]
+    """Quién lo representó, si no fue él."""
+
+
+class UpdateCompanyMeetingParams(TypedDict):
+    type: NotRequired[Literal["ordinary", "extraordinary", "written"]]
+    """ordinary, extraordinary o written (resolución unánime por escrito, sin asamblea)."""
+    status: NotRequired[Literal["scheduled", "held", "canceled"]]
+    """scheduled (por omisión), held (ya se celebró) o canceled."""
+    date: NotRequired[str]
+    """El día de la asamblea."""
+    time: NotRequired[str | None]
+    """La hora, como 17:00."""
+    place: NotRequired[str | None]
+    """Dónde."""
+    year: NotRequired[int | None]
+    """El ejercicio cuyos resultados aprueba."""
+    call: NotRequired[Literal[1] | Literal[2]]
+    """1 en primera convocatoria (por omisión), 2 en segunda."""
+    noticed_on: NotRequired[str | None]
+    """Cuándo se publicó la convocatoria; null si no hubo."""
+    agenda: NotRequired[list[UpdateCompanyMeetingParamsAgendaItem]]
+    """El orden del día: reemplaza la lista."""
+    present: NotRequired[list[UpdateCompanyMeetingParamsPresentItem]]
+    """Los socios que asistieron: reemplaza la lista. Los demás con acciones ese día quedan como ausentes."""
+    chair: NotRequired[str | None]
+    """Quién presidió."""
+    secretary: NotRequired[str | None]
+    """Quién fue secretario."""
+    deed: NotRequired[str | None]
+    """La escritura con que se protocolizó y su inscripción."""
+    notes: NotRequired[str | None]
+    """Sus notas."""
+
+
+class GetCompanyMeetingDocumentParams(TypedDict):
+    """Los parámetros de GET /v1/company_meetings/{id}/document."""
+    type: NotRequired[Literal["notice", "attendance", "minutes"]]
+    """notice (convocatoria), attendance (lista de asistencia) o minutes (acta, por omisión)."""
+
+
+class CreatePartnerLoanParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…), que tiene que ser persona moral. Por omisión, su único emisor."""
+    type: Literal["to_partner", "from_partner", "future_capital"]
+    """to_partner (la empresa le prestó a un socio), from_partner (un socio le prestó a la empresa) o future_capital (aportación para futuros aumentos de capital)."""
+    legal_party: str
+    """El socio (lgp_…)."""
+    amount: float
+    """El monto, en pesos."""
+    date: str
+    """Cuándo se entregó el dinero."""
+    due_on: NotRequired[str | None]
+    """Cuándo tiene que quedar pagado."""
+    monthly_rate_percent: NotRequired[float]
+    """Interés mensual pactado: 1.38 es 1.38% al mes."""
+    schedule: NotRequired[Literal["single", "monthly"]]
+    """single (un solo pago al final, por omisión) o monthly."""
+    ordinary_course: NotRequired[bool]
+    """true si es consecuencia normal de las operaciones de la empresa (LISR 140, fracción II, inciso a)."""
+    cash: NotRequired[bool]
+    """true si se entregó en efectivo."""
+    purpose: NotRequired[str | None]
+    """Para qué es."""
+
+
+# Los parámetros de GET /v1/partner_loans.
+ListPartnerLoansParams = TypedDict(
+    "ListPartnerLoansParams",
+    {
+        "issuer": "NotRequired[str]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
+
+
+class UpdatePartnerLoanParams(TypedDict):
+    type: NotRequired[Literal["to_partner", "from_partner", "future_capital"]]
+    """to_partner (la empresa le prestó a un socio), from_partner (un socio le prestó a la empresa) o future_capital (aportación para futuros aumentos de capital)."""
+    legal_party: NotRequired[str]
+    """El socio (lgp_…)."""
+    amount: NotRequired[float]
+    """El monto, en pesos."""
+    date: NotRequired[str]
+    """Cuándo se entregó el dinero."""
+    due_on: NotRequired[str | None]
+    """Cuándo tiene que quedar pagado."""
+    monthly_rate_percent: NotRequired[float]
+    """Interés mensual pactado: 1.38 es 1.38% al mes."""
+    schedule: NotRequired[Literal["single", "monthly"]]
+    """single (un solo pago al final, por omisión) o monthly."""
+    ordinary_course: NotRequired[bool]
+    """true si es consecuencia normal de las operaciones de la empresa (LISR 140, fracción II, inciso a)."""
+    cash: NotRequired[bool]
+    """true si se entregó en efectivo."""
+    purpose: NotRequired[str | None]
+    """Para qué es."""
+
+
+class CreatePartnerLoanPaymentParams(TypedDict):
+    date: str
+    """Cuándo se pagó."""
+    principal: NotRequired[float]
+    """Cuánto fue a capital, en pesos."""
+    interest: NotRequired[float]
+    """Cuánto fue a interés, en pesos."""
+    note: NotRequired[str | None]
+    """Una nota suya."""
 
 
 class GetSatRiskCheckParams(TypedDict):

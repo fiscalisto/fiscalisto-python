@@ -111,12 +111,18 @@ if TYPE_CHECKING:
         CollectionSettings,
         CollectionWhatsapp,
         CommentPurchaseOrderParams,
+        CompanyFile,
+        CompanyMeeting,
+        CompanyMeetingList,
         CompanyReport,
+        CompanyRole,
+        CompanyRoleList,
         ComparativeStatements,
         CompareSuaCedulaParams,
         CompleteCrmTaskParams,
         CompleteProductionOrderParams,
         ComplianceOpinion,
+        ConfirmBeneficialOwnersParams,
         ConnectIdseParams,
         ConsolidatedStatements,
         ConsolidationElimination,
@@ -138,6 +144,9 @@ if TYPE_CHECKING:
         CreateCashForecastItemParams,
         CreateClimateActionParams,
         CreateClimateSurveyParams,
+        CreateCompanyFilingParams,
+        CreateCompanyMeetingParams,
+        CreateCompanyRoleParams,
         CreateConsolidationEliminationParams,
         CreateCostCenterParams,
         CreateCostOfSalesParams,
@@ -175,11 +184,15 @@ if TYPE_CHECKING:
         CreateIssuerParams,
         CreateJobFormParams,
         CreateLedgerAccountParams,
+        CreateLegalPartyParams,
         CreateManualEntryParams,
         CreateMaterialityDossierParams,
         CreateMaterialityEvidenceRequestParams,
         CreateOrdersFromRequisitionsParams,
         CreateOrgChartAreaParams,
+        CreateOwnershipLinkParams,
+        CreatePartnerLoanParams,
+        CreatePartnerLoanPaymentParams,
         CreatePaymentParams,
         CreatePayoutParams,
         CreatePayrollApprovalParams,
@@ -220,6 +233,7 @@ if TYPE_CHECKING:
         CreateSatDownloadParams,
         CreateSatReviewParams,
         CreateSettlementParams,
+        CreateShareMovementParams,
         CreateStockAdjustmentParams,
         CreateStockCountParams,
         CreateStockTransferParams,
@@ -248,6 +262,7 @@ if TYPE_CHECKING:
         DecidePortalSupplierParams,
         DecideSupplierInvoiceEarlyPaymentParams,
         DecideSupplierPriceRequestParams,
+        DeleteCompanyFilingParams,
         DeleteCostCenterParams,
         DeleteCostOfSalesParams,
         DeleteFxRevaluationParams,
@@ -267,6 +282,7 @@ if TYPE_CHECKING:
         DismissPendingItemParams,
         DisposeFixedAssetParams,
         DistributePtuParams,
+        DownloadCompanyFileParams,
         DuplicateInvoiceParams,
         ElectronicAccountingReceipts,
         Employee,
@@ -312,6 +328,7 @@ if TYPE_CHECKING:
         GetAttendanceParams,
         GetAttendanceSettingsParams,
         GetAutomaticEntryParams,
+        GetBeneficialOwnersPdfParams,
         GetBooksExportParams,
         GetBudgetParams,
         GetCashFlowAnnualReturnParams,
@@ -321,6 +338,8 @@ if TYPE_CHECKING:
         GetClosedPeriodChangesParams,
         GetClosedPeriodParams,
         GetCollectionSettingsParams,
+        GetCompanyFileParams,
+        GetCompanyMeetingDocumentParams,
         GetCompanyReportParams,
         GetComparativeStatementsParams,
         GetConsolidatedStatementsParams,
@@ -355,6 +374,7 @@ if TYPE_CHECKING:
         GetInvoiceParams,
         GetInvoicePdfParams,
         GetInvoiceXmlParams,
+        GetLegalReserveParams,
         GetNonprofitAnnualReturnParams,
         GetOnlinePaymentSettingsParams,
         GetOpeningBalancesParams,
@@ -382,6 +402,7 @@ if TYPE_CHECKING:
         GetSatRiskCheckParams,
         GetScheduleSettingsParams,
         GetSettlementWithholdingsParams,
+        GetShareRegistryPdfParams,
         GetSupplierPortalSettingsParams,
         GetTaxDeadlinesParams,
         GetTaxDeterminationParams,
@@ -445,6 +466,9 @@ if TYPE_CHECKING:
         LedgerAccountList,
         LedgerBankAccount,
         LedgerBankAccountList,
+        LegalParty,
+        LegalPartyList,
+        LegalReserve,
         LinkPurchaseOrderInvoiceParams,
         LinkSettlementDepositParams,
         LinkSettlementInvoiceParams,
@@ -469,6 +493,8 @@ if TYPE_CHECKING:
         ListClimateComplaintsParams,
         ListClimateSurveysParams,
         ListCollectionRemindersParams,
+        ListCompanyMeetingsParams,
+        ListCompanyRolesParams,
         ListConsolidationEliminationsParams,
         ListCostCentersParams,
         ListCrmOpportunitiesParams,
@@ -500,11 +526,14 @@ if TYPE_CHECKING:
         ListJournalEntriesParams,
         ListLedgerAccountsParams,
         ListLedgerBankAccountsParams,
+        ListLegalPartiesParams,
         ListManualEntriesParams,
         ListManualEntryFilesParams,
         ListMaterialityInvoicesParams,
         ListMaterialitySuppliersParams,
         ListMembersParams,
+        ListOwnershipLinksParams,
+        ListPartnerLoansParams,
         ListPayableInvoicesParams,
         ListPayeeAccountsParams,
         ListPaymentPlanTemplatesParams,
@@ -555,6 +584,7 @@ if TYPE_CHECKING:
         ListSettingChangesParams,
         ListSettlementOperationsParams,
         ListSettlementsParams,
+        ListShareMovementsParams,
         ListStampQueueParams,
         ListStockAdjustmentsParams,
         ListStockCountLinesParams,
@@ -602,6 +632,10 @@ if TYPE_CHECKING:
         OpeningBalances,
         OrderRulesParams,
         OrgChart,
+        OwnershipLink,
+        OwnershipLinkList,
+        PartnerLoan,
+        PartnerLoanList,
         PausePayoutsParams,
         PayableInvoice,
         PayeeAccountList,
@@ -794,7 +828,10 @@ if TYPE_CHECKING:
         SettlementImport,
         SettlementOperation,
         SettlementWithholdings,
+        ShareMovement,
+        ShareMovementList,
         SignEfirmaParams,
+        StartCompanyFileParams,
         StartProductionOrderParams,
         StockAdjustment,
         StockCount,
@@ -856,6 +893,9 @@ if TYPE_CHECKING:
         UpdateClimateSurveyParams,
         UpdateClimateSurveyReportParams,
         UpdateCollectionSettingsParams,
+        UpdateCompanyFileParams,
+        UpdateCompanyMeetingParams,
+        UpdateCompanyRoleParams,
         UpdateConsolidationEliminationParams,
         UpdateCostCenterParams,
         UpdateCrmOpportunityParams,
@@ -887,11 +927,14 @@ if TYPE_CHECKING:
         UpdateJobFormParams,
         UpdateLedgerAccountParams,
         UpdateLedgerBankAccountParams,
+        UpdateLegalPartyParams,
         UpdateManualEntryParams,
         UpdateMemberParams,
         UpdateOnlinePaymentSettingsParams,
         UpdateOrgChartAreaParams,
         UpdateOrgChartPersonParams,
+        UpdateOwnershipLinkParams,
+        UpdatePartnerLoanParams,
         UpdatePayrollTaxSettingsParams,
         UpdatePayrollVacancyParams,
         UpdatePosKdsOrderParams,
@@ -918,6 +961,7 @@ if TYPE_CHECKING:
         UpdateSatReviewParams,
         UpdateScheduleSettingsParams,
         UpdateSelfInvoicingParams,
+        UpdateShareMovementParams,
         UpdateStoreConnectionParams,
         UpdateSupplierGroupParams,
         UpdateSupplierPortalRequirementParams,
@@ -9919,6 +9963,964 @@ class SatReviewsResource:
         """
         result: bytes = self._client.request(
             "GET", f"/v1/sat_reviews/{_path(id)}/answer", result="bytes", timeout=timeout, max_retries=max_retries
+        )
+        return result
+
+
+class CompanyFileResource:
+    """Cumplimiento SAT: fiscalisto.company_file."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def get(
+        self,
+        params: GetCompanyFileParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyFile:
+        """Ver el expediente de la empresa
+
+        Como Expediente de la empresa: los datos de la sociedad, sus socios y capital social, quiénes son sus beneficiarios controladores hoy y por qué (CFF 32-B Ter y regla 2.8.1.20 de la RMF), qué datos les faltan y sus pendientes, cada uno con su fecha y su artículo. started es false mientras no se ha capturado nada: empiece con POST /v1/company_file/start.
+
+        GET /v1/company_file
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/get-company-file
+        """
+        result: CompanyFile = self._client.request(
+            "GET", "/v1/company_file", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        params: UpdateCompanyFileParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyFile:
+        """Actualizar los datos de la sociedad
+
+        Cambia solo lo que manda: tipo, escritura, folio mercantil, administración, series de acciones, días de convocatoria de sus estatutos o su procedimiento para identificar a los beneficiarios controladores. share_classes reemplaza la lista.
+
+        POST /v1/company_file
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/update-company-file
+        """
+        result: CompanyFile = self._client.request(
+            "POST", "/v1/company_file", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def start(
+        self,
+        params: StartCompanyFileParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyFile:
+        """Iniciar el expediente
+
+        Como «Iniciar expediente»: guarda de una vez el tipo de sociedad, la constitución, los socios con lo que tienen desde entonces y quién la administra. Solo cuando el expediente está vacío; después, use /v1/legal_parties y /v1/share_movements. En una sociedad por acciones dé shares y nominal_value; en las demás, amount.
+
+        POST /v1/company_file/start
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/start-company-file
+        """
+        result: CompanyFile = self._client.request(
+            "POST", "/v1/company_file/start", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def confirm(
+        self,
+        params: ConfirmBeneficialOwnersParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyFile:
+        """Confirmar los beneficiarios controladores
+
+        Como «Confirmar»: deja constancia de quiénes son hoy, con sus datos como están, como parte de la contabilidad (CFF 32-B Ter y 32-B Quinquies). Si algo cambia después, changed_on dice desde cuándo: hay 15 días naturales para actualizarlos. No manda nada al SAT.
+
+        POST /v1/company_file/confirm
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/confirm-beneficial-owners
+        """
+        result: CompanyFile = self._client.request(
+            "POST", "/v1/company_file/confirm", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def beneficial_owners_pdf(
+        self,
+        params: GetBeneficialOwnersPdfParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> bytes:
+        """Descargar los beneficiarios controladores
+
+        El PDF que pide el SAT: cada beneficiario controlador con los datos de la regla 2.8.1.22, su cadena y el procedimiento con que se identificó. Con confirmation, como estaba ese día. Queda en la bitácora.
+
+        GET /v1/company_file/beneficial_owners/pdf
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/get-beneficial-owners-pdf
+        """
+        result: bytes = self._client.request(
+            "GET", "/v1/company_file/beneficial_owners/pdf", query=params, result="bytes", timeout=timeout, max_retries=max_retries
+        )
+        return result
+
+    def share_registry_pdf(
+        self,
+        params: GetShareRegistryPdfParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> bytes:
+        """Descargar el libro de socios
+
+        El PDF del registro de acciones o libro de socios (LGSM 73 y 128) y del libro de variaciones de capital (LGSM 219). Queda en la bitácora.
+
+        GET /v1/company_file/share_registry/pdf
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/get-share-registry-pdf
+        """
+        result: bytes = self._client.request(
+            "GET", "/v1/company_file/share_registry/pdf", query=params, result="bytes", timeout=timeout, max_retries=max_retries
+        )
+        return result
+
+    def download(
+        self,
+        params: DownloadCompanyFileParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> bytes:
+        """Descargar el expediente completo
+
+        Un ZIP con los PDF, las actas, los contratos y los documentos que se subieron en la app. Queda en la bitácora.
+
+        GET /v1/company_file/download
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/download-company-file
+        """
+        result: bytes = self._client.request(
+            "GET", "/v1/company_file/download", query=params, result="bytes", timeout=timeout, max_retries=max_retries
+        )
+        return result
+
+    def create_filing(
+        self,
+        params: CreateCompanyFilingParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyFile:
+        """Marcar un aviso como presentado
+
+        Como «Ya lo presenté»: el pendiente deja de pedirse y de avisarse. Fiscalisto no presenta nada: el aviso se hace en el SAT o en la Secretaría de Economía.
+
+        POST /v1/company_file/filings
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/create-company-filing
+        """
+        result: CompanyFile = self._client.request(
+            "POST", "/v1/company_file/filings", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete_filing(
+        self,
+        id: str,
+        params: DeleteCompanyFilingParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Volver a poner pendiente un aviso
+
+        Quita la marca de presentado; {id} es su key, como viene en filings.
+
+        DELETE /v1/company_file/filings/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/delete-company-filing
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/company_file/filings/{_path(id)}", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class LegalReserveResource:
+    """Cumplimiento SAT: fiscalisto.legal_reserve."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def get(
+        self,
+        params: GetLegalReserveParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> LegalReserve:
+        """Ver la reserva legal
+
+        Cuánto debe separar la asamblea de la utilidad de un ejercicio para la reserva legal: 5% cada año hasta juntar la quinta parte del capital social (LGSM 20), con lo que dicen sus pólizas, y si las pérdidas impiden repartir dividendos (LGSM 18). Es un cálculo: no crea la póliza.
+
+        GET /v1/legal_reserve
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/get-legal-reserve
+        """
+        result: LegalReserve = self._client.request(
+            "GET", "/v1/legal_reserve", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class LegalPartiesResource:
+    """Cumplimiento SAT: fiscalisto.legal_parties."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateLegalPartyParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> LegalParty:
+        """Agregar una persona al expediente
+
+        Un socio, beneficiario controlador, administrador o empresa de la cadena, con lo que pide la regla 2.8.1.22 de la RMF. Mande lo que tenga: GET /v1/company_file dice qué falta. Lo que tiene de la empresa va en /v1/share_movements, y quién está detrás de una empresa, en /v1/ownership_links.
+
+        POST /v1/legal_parties
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/create-legal-party
+        """
+        result: LegalParty = self._client.request(
+            "POST", "/v1/legal_parties", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListLegalPartiesParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> LegalPartyList:
+        """Listar personas del expediente
+
+        Socios, beneficiarios controladores, administradores y las empresas o fideicomisos de la cadena. Una página.
+
+        GET /v1/legal_parties
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/list-legal-parties
+        """
+        result: LegalPartyList = self._client.request(
+            "GET", "/v1/legal_parties", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> LegalParty:
+        """Ver una persona del expediente
+
+        Una persona, empresa o fideicomiso con sus datos.
+
+        GET /v1/legal_parties/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/get-legal-party
+        """
+        result: LegalParty = self._client.request(
+            "GET", f"/v1/legal_parties/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        id: str,
+        params: UpdateLegalPartyParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> LegalParty:
+        """Actualizar una persona del expediente
+
+        Cambia solo lo que manda; null borra el dato.
+
+        POST /v1/legal_parties/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/update-legal-party
+        """
+        result: LegalParty = self._client.request(
+            "POST", f"/v1/legal_parties/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Quitar una persona del expediente
+
+        Solo si se agregó por error: una persona con movimientos, participaciones, cargos o préstamos no se puede quitar. Si dejó de ser socia, registre la transmisión.
+
+        DELETE /v1/legal_parties/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/delete-legal-party
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/legal_parties/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class ShareMovementsResource:
+    """Cumplimiento SAT: fiscalisto.share_movements."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateShareMovementParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ShareMovement:
+        """Registrar un movimiento de capital
+
+        Una constitución, aumento, disminución, transmisión de acciones o partes sociales, o el pago de acciones suscritas. Un cambio de socios trae avisos (al RFC en 30 días hábiles, a la Secretaría de Economía): vea duties en GET /v1/company_file.
+
+        POST /v1/share_movements
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/create-share-movement
+        """
+        result: ShareMovement = self._client.request(
+            "POST", "/v1/share_movements", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListShareMovementsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ShareMovementList:
+        """Listar movimientos de capital
+
+        Todos los movimientos del capital social, del más antiguo al más reciente: de ellos salen los socios, sus porcentajes y los libros. Una página.
+
+        GET /v1/share_movements
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/list-share-movements
+        """
+        result: ShareMovementList = self._client.request(
+            "GET", "/v1/share_movements", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ShareMovement:
+        """Ver un movimiento de capital
+
+        Un movimiento del capital social.
+
+        GET /v1/share_movements/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/get-share-movement
+        """
+        result: ShareMovement = self._client.request(
+            "GET", f"/v1/share_movements/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        id: str,
+        params: UpdateShareMovementParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ShareMovement:
+        """Corregir un movimiento de capital
+
+        Cambia solo lo que manda. No se guarda si después alguien quedaría con menos acciones de las que transmitió.
+
+        POST /v1/share_movements/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/update-share-movement
+        """
+        result: ShareMovement = self._client.request(
+            "POST", f"/v1/share_movements/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Borrar un movimiento de capital
+
+        Solo si se capturó por error; sus documentos se conservan. No se puede si los movimientos que siguen dejan de cuadrar.
+
+        DELETE /v1/share_movements/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/delete-share-movement
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/share_movements/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class OwnershipLinksResource:
+    """Cumplimiento SAT: fiscalisto.ownership_links."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateOwnershipLinkParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> OwnershipLink:
+        """Decir quién está detrás de una empresa socia
+
+        Cuánto tiene una persona (owner) de otra empresa de la cadena (owned), o el control que ejerce sin ser socia de la empresa (owned null y control). Lo que un socio tiene directamente de la empresa va en /v1/share_movements.
+
+        POST /v1/ownership_links
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/create-ownership-link
+        """
+        result: OwnershipLink = self._client.request(
+            "POST", "/v1/ownership_links", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListOwnershipLinksParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> OwnershipLinkList:
+        """Listar participaciones de la cadena
+
+        Quién está detrás de cada empresa o fideicomiso socio, y quién manda sin ser socio. Una página.
+
+        GET /v1/ownership_links
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/list-ownership-links
+        """
+        result: OwnershipLinkList = self._client.request(
+            "GET", "/v1/ownership_links", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> OwnershipLink:
+        """Ver una participación
+
+        Una participación o control de la cadena.
+
+        GET /v1/ownership_links/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/get-ownership-link
+        """
+        result: OwnershipLink = self._client.request(
+            "GET", f"/v1/ownership_links/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        id: str,
+        params: UpdateOwnershipLinkParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> OwnershipLink:
+        """Actualizar una participación
+
+        Cambia solo lo que manda. Si terminó, dé ends_on en vez de borrarla.
+
+        POST /v1/ownership_links/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/update-ownership-link
+        """
+        result: OwnershipLink = self._client.request(
+            "POST", f"/v1/ownership_links/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Borrar una participación
+
+        Solo si se capturó por error; si terminó, dé ends_on.
+
+        DELETE /v1/ownership_links/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/delete-ownership-link
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/ownership_links/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class CompanyRolesResource:
+    """Cumplimiento SAT: fiscalisto.company_roles."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateCompanyRoleParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyRole:
+        """Registrar un cargo
+
+        Administrador único o gerente, miembro del consejo, secretario, comisario o representante legal. Quien administra es el beneficiario controlador cuando no resulta nadie más (regla 2.8.1.20).
+
+        POST /v1/company_roles
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/create-company-role
+        """
+        result: CompanyRole = self._client.request(
+            "POST", "/v1/company_roles", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListCompanyRolesParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyRoleList:
+        """Listar cargos
+
+        Quién administra, vigila y representa a la empresa, con sus fechas. Una página.
+
+        GET /v1/company_roles
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/list-company-roles
+        """
+        result: CompanyRoleList = self._client.request(
+            "GET", "/v1/company_roles", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyRole:
+        """Ver un cargo
+
+        Un cargo en la empresa.
+
+        GET /v1/company_roles/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/get-company-role
+        """
+        result: CompanyRole = self._client.request(
+            "GET", f"/v1/company_roles/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        id: str,
+        params: UpdateCompanyRoleParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyRole:
+        """Actualizar un cargo
+
+        Cambia solo lo que manda. Cuando termina, dé ends_on.
+
+        POST /v1/company_roles/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/update-company-role
+        """
+        result: CompanyRole = self._client.request(
+            "POST", f"/v1/company_roles/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Borrar un cargo
+
+        Solo si se capturó por error; si terminó, dé ends_on.
+
+        DELETE /v1/company_roles/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/delete-company-role
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/company_roles/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class CompanyMeetingsResource:
+    """Cumplimiento SAT: fiscalisto.company_meetings."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateCompanyMeetingParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyMeeting:
+        """Convocar o registrar una asamblea
+
+        Fecha, orden del día, quién asistió y qué se decidió. checks dice si la convocatoria, el quórum y los votos cumplen la ley de su tipo de sociedad (LGSM 186 a 194; 77 a 83 en una S. de R.L.; 268 a 273 en una S.A.S.) o sus estatutos.
+
+        POST /v1/company_meetings
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/create-company-meeting
+        """
+        result: CompanyMeeting = self._client.request(
+            "POST", "/v1/company_meetings", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListCompanyMeetingsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyMeetingList:
+        """Listar asambleas
+
+        Las asambleas y resoluciones por escrito, primero las más recientes. Una página, hasta 500.
+
+        GET /v1/company_meetings
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/list-company-meetings
+        """
+        result: CompanyMeetingList = self._client.request(
+            "GET", "/v1/company_meetings", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyMeeting:
+        """Ver una asamblea
+
+        Una asamblea con su revisión contra la ley.
+
+        GET /v1/company_meetings/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/get-company-meeting
+        """
+        result: CompanyMeeting = self._client.request(
+            "GET", f"/v1/company_meetings/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        id: str,
+        params: UpdateCompanyMeetingParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CompanyMeeting:
+        """Actualizar una asamblea
+
+        Cambia solo lo que manda; agenda y present reemplazan la lista. Al celebrarse, mande status held con las resoluciones y quién asistió.
+
+        POST /v1/company_meetings/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/update-company-meeting
+        """
+        result: CompanyMeeting = self._client.request(
+            "POST", f"/v1/company_meetings/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Borrar una asamblea
+
+        Solo si se capturó por error; si no se celebró, use status canceled. No se puede si aprobó movimientos de capital.
+
+        DELETE /v1/company_meetings/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/delete-company-meeting
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/company_meetings/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def document(
+        self,
+        id: str,
+        params: GetCompanyMeetingDocumentParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> str:
+        """Descargar un documento de la asamblea
+
+        Un borrador en Word de la convocatoria, la lista de asistencia o el acta, con lo capturado. Queda en la bitácora.
+
+        GET /v1/company_meetings/{id}/document
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/get-company-meeting-document
+        """
+        result: str = self._client.request(
+            "GET", f"/v1/company_meetings/{_path(id)}/document", query=params, result="text", timeout=timeout, max_retries=max_retries
+        )
+        return result
+
+
+class PartnerLoansResource:
+    """Cumplimiento SAT: fiscalisto.partner_loans."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreatePartnerLoanParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PartnerLoan:
+        """Registrar un préstamo con un socio
+
+        Un préstamo de la empresa a un socio, de un socio a la empresa, o una aportación para futuros aumentos de capital. dividend dice si hoy se consideraría dividendo porque le falta un requisito de la fracción II del artículo 140 de la LISR, y cash_notice_by hasta cuándo avisar al SAT si se recibieron más de $600,000 en efectivo. Es un registro: no mueve dinero.
+
+        POST /v1/partner_loans
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/create-partner-loan
+        """
+        result: PartnerLoan = self._client.request(
+            "POST", "/v1/partner_loans", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListPartnerLoansParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PartnerLoanList:
+        """Listar préstamos con socios
+
+        Los préstamos entre la empresa y sus socios y las aportaciones para futuros aumentos, primero los más recientes. Una página, hasta 500.
+
+        GET /v1/partner_loans
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/list-partner-loans
+        """
+        result: PartnerLoanList = self._client.request(
+            "GET", "/v1/partner_loans", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PartnerLoan:
+        """Ver un préstamo con un socio
+
+        Un préstamo con lo que falta por pagar y su revisión contra la LISR.
+
+        GET /v1/partner_loans/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/get-partner-loan
+        """
+        result: PartnerLoan = self._client.request(
+            "GET", f"/v1/partner_loans/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        id: str,
+        params: UpdatePartnerLoanParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PartnerLoan:
+        """Corregir un préstamo
+
+        Cambia solo lo que manda.
+
+        POST /v1/partner_loans/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/update-partner-loan
+        """
+        result: PartnerLoan = self._client.request(
+            "POST", f"/v1/partner_loans/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Borrar un préstamo
+
+        Solo si se capturó por error: borra también sus pagos. Sus documentos se conservan.
+
+        DELETE /v1/partner_loans/{id}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/delete-partner-loan
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/partner_loans/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def create_payment(
+        self,
+        id: str,
+        params: CreatePartnerLoanPaymentParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PartnerLoan:
+        """Registrar un pago del préstamo
+
+        Cuánto se pagó de capital y cuánto de interés. Contesta el préstamo. Es un registro: no mueve dinero.
+
+        POST /v1/partner_loans/{id}/payments
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/create-partner-loan-payment
+        """
+        result: PartnerLoan = self._client.request(
+            "POST", f"/v1/partner_loans/{_path(id)}/payments", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete_payment(
+        self,
+        id: str,
+        payment: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PartnerLoan:
+        """Borrar un pago del préstamo
+
+        Solo si se capturó por error. Contesta el préstamo sin ese pago.
+
+        DELETE /v1/partner_loans/{id}/payments/{payment}
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/delete-partner-loan-payment
+        """
+        result: PartnerLoan = self._client.request(
+            "DELETE", f"/v1/partner_loans/{_path(id)}/payments/{_path(payment)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def contract(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> str:
+        """Descargar el contrato del préstamo
+
+        Un borrador en Word del contrato de mutuo, con las condiciones capturadas. Queda en la bitácora.
+
+        GET /v1/partner_loans/{id}/contract
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/get-partner-loan-contract
+        """
+        result: str = self._client.request(
+            "GET", f"/v1/partner_loans/{_path(id)}/contract", result="text", timeout=timeout, max_retries=max_retries
         )
         return result
 
@@ -19662,6 +20664,46 @@ class FiscalistoApi(Core):
     def sat_reviews(self) -> SatReviewsResource:
         """Cumplimiento SAT."""
         return SatReviewsResource(self)
+
+    @cached_property
+    def company_file(self) -> CompanyFileResource:
+        """Cumplimiento SAT."""
+        return CompanyFileResource(self)
+
+    @cached_property
+    def legal_reserve(self) -> LegalReserveResource:
+        """Cumplimiento SAT."""
+        return LegalReserveResource(self)
+
+    @cached_property
+    def legal_parties(self) -> LegalPartiesResource:
+        """Cumplimiento SAT."""
+        return LegalPartiesResource(self)
+
+    @cached_property
+    def share_movements(self) -> ShareMovementsResource:
+        """Cumplimiento SAT."""
+        return ShareMovementsResource(self)
+
+    @cached_property
+    def ownership_links(self) -> OwnershipLinksResource:
+        """Cumplimiento SAT."""
+        return OwnershipLinksResource(self)
+
+    @cached_property
+    def company_roles(self) -> CompanyRolesResource:
+        """Cumplimiento SAT."""
+        return CompanyRolesResource(self)
+
+    @cached_property
+    def company_meetings(self) -> CompanyMeetingsResource:
+        """Cumplimiento SAT."""
+        return CompanyMeetingsResource(self)
+
+    @cached_property
+    def partner_loans(self) -> PartnerLoansResource:
+        """Cumplimiento SAT."""
+        return PartnerLoansResource(self)
 
     @cached_property
     def sat_risk_check(self) -> SatRiskCheckResource:
