@@ -5377,6 +5377,10 @@ class Employee(TypedDict):
     """Fracción del sueldo que aportan al fondo de ahorro la empresa y el trabajador por igual (percepción 005)."""
     contract_type: str
     """Tipo de contrato (TipoContrato), c_TipoContrato. Por omisión 01, por tiempo indeterminado."""
+    contract_end_date: str | None
+    """Día en que termina un contrato con fin (contract_type 02 a 06), en formato AAAA-MM-DD; null si no tiene."""
+    manual_work: bool
+    """Si desempeña un trabajo material: su salario se paga al menos cada semana (LFT art. 88)."""
     workday_type: str
     """Tipo de jornada (TipoJornada), c_TipoJornada. Por omisión 01, diurna."""
     regime_type: str
@@ -19161,7 +19165,7 @@ class TaxDeadlinesDeadlinesItemSatRecord(TypedDict):
 
 class TaxDeadlinesDeadlinesItem(TypedDict):
     obligation: str
-    """mensual, diot, balanza, anual, informativa, partes_relacionadas, constancias_retenciones…"""
+    """mensual, diot, balanza, cobros_efectivo, anual, informativa, partes_relacionadas, constancias_retenciones…"""
     step: str
     """El paso que la marca en POST /v1/accounting/close_steps."""
     period: str
@@ -19176,6 +19180,8 @@ class TaxDeadlinesDeadlinesItem(TypedDict):
     """Días hábiles hasta due_on; negativo si venció."""
     basis: str
     """Su fundamento."""
+    detail: str | None
+    """Por qué se debe esta vez, cuando no es de todos los meses: en cobros_efectivo, las facturas cobradas en efectivo por más de $100,000; o null."""
     to_confirm: str | None
     """Lo que falta saber para decir si se debe, o null."""
     depends_on_income_of: int | None
@@ -29336,6 +29342,10 @@ class CreateEmployeeParams(TypedDict):
     """Fondo de ahorro: fracción del sueldo de cada recibo que aporta la empresa y el trabajador por igual, hasta 0.13 (LISR art. 27 fr. XI). Va como percepción 005 y como deducciones 004 (claves FAT y FAE) de ambas aportaciones. 0 por omisión."""
     contract_type: NotRequired[Literal["01", "02", "03", "04", "05", "06", "07", "08"]]
     """Tipo de contrato (TipoContrato), c_TipoContrato. Por omisión 01, por tiempo indeterminado."""
+    contract_end_date: NotRequired[str | None]
+    """Día en que termina un contrato con fin (contract_type 02 a 06), en formato AAAA-MM-DD. Sirve para avisar antes de que venza. Con otro tipo de contrato se guarda null."""
+    manual_work: NotRequired[bool]
+    """true si desempeña un trabajo material: su salario se paga al menos cada semana (LFT art. 88). false por omisión."""
     workday_type: NotRequired[str]
     """Tipo de jornada (TipoJornada), c_TipoJornada. Por omisión 01, diurna."""
     periodicity: NotRequired[str]
@@ -29425,6 +29435,10 @@ class CreateEmployeeImportParamsEmployeesItem(TypedDict):
     """Fondo de ahorro: fracción del sueldo de cada recibo que aporta la empresa y el trabajador por igual, hasta 0.13 (LISR art. 27 fr. XI). Va como percepción 005 y como deducciones 004 (claves FAT y FAE) de ambas aportaciones. 0 por omisión."""
     contract_type: NotRequired[Literal["01", "02", "03", "04", "05", "06", "07", "08"]]
     """Tipo de contrato (TipoContrato), c_TipoContrato. Por omisión 01, por tiempo indeterminado."""
+    contract_end_date: NotRequired[str | None]
+    """Día en que termina un contrato con fin (contract_type 02 a 06), en formato AAAA-MM-DD. Sirve para avisar antes de que venza. Con otro tipo de contrato se guarda null."""
+    manual_work: NotRequired[bool]
+    """true si desempeña un trabajo material: su salario se paga al menos cada semana (LFT art. 88). false por omisión."""
     workday_type: NotRequired[str]
     """Tipo de jornada (TipoJornada), c_TipoJornada. Por omisión 01, diurna."""
     periodicity: NotRequired[str]
@@ -29532,6 +29546,10 @@ class UpdateEmployeeParams(TypedDict):
     """Fondo de ahorro: fracción del sueldo de cada recibo que aporta la empresa y el trabajador por igual, hasta 0.13 (LISR art. 27 fr. XI). Va como percepción 005 y como deducciones 004 (claves FAT y FAE) de ambas aportaciones. 0 por omisión."""
     contract_type: NotRequired[Literal["01", "02", "03", "04", "05", "06", "07", "08"]]
     """Tipo de contrato (TipoContrato), c_TipoContrato. Por omisión 01, por tiempo indeterminado."""
+    contract_end_date: NotRequired[str | None]
+    """Día en que termina un contrato con fin (contract_type 02 a 06), en formato AAAA-MM-DD. Sirve para avisar antes de que venza. Con otro tipo de contrato se guarda null."""
+    manual_work: NotRequired[bool]
+    """true si desempeña un trabajo material: su salario se paga al menos cada semana (LFT art. 88). false por omisión."""
     workday_type: NotRequired[str]
     """Tipo de jornada (TipoJornada), c_TipoJornada. Por omisión 01, diurna."""
     periodicity: NotRequired[str]
