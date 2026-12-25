@@ -170,6 +170,9 @@ class ErrorCode:
     EMAIL_FAILED: Final = "email_failed"
     """No se pudo mandar el correo; lo demás sí se hizo: el comprobante está timbrado o la cotización quedó enviada (su url funciona). Repita el envío con su ruta /send."""
 
+    EMPLOYEE_EXISTS: Final = "employee_exists"
+    """Ya hay un empleado con ese RFC o ese número en el emisor. employee es su id (emp_…): úselo, o cámbielo con POST /v1/employees/{id}."""
+
     ENDPOINT_DISABLED: Final = "endpoint_disabled"
     """Ese webhook está apagado, así que no se le puede reenviar un evento. Enciéndalo con disabled: false y reenvíe."""
 
@@ -208,6 +211,12 @@ class ErrorCode:
 
     FINDING_RESOLVED: Final = "finding_resolved"
     """El hallazgo ya no aplica: lo que lo causó cambió (status resolved). No hay nada que revisar."""
+
+    GLOBAL_INVOICE_FAILED: Final = "global_invoice_failed"
+    """La factura global no se timbró: el mensaje dice por qué. Sus tickets siguen pendientes; corrija y genérela de nuevo."""
+
+    GLOBAL_INVOICE_INVALID: Final = "global_invoice_invalid"
+    """La factura global no se puede generar: el periodo no ha terminado, no tiene tickets sin facturar, o la que quiere reintentar no está pendiente. El mensaje dice cuál."""
 
     IDEMPOTENCY_KEY_INVALID: Final = "idempotency_key_invalid"
     """Idempotency-Key es de 1 a 255 caracteres ASCII, sin acentos ni ñ: el id de su pedido o un UUID. Lo que timbra o prepara un pago pide 8 o más: el mensaje dice cuántos llegaron."""
@@ -672,6 +681,7 @@ ErrorCodeValue = Literal[
     "efirma_invalid",
     "efirma_required",
     "email_failed",
+    "employee_exists",
     "endpoint_disabled",
     "endpoint_exists",
     "endpoint_limit",
@@ -685,6 +695,8 @@ ErrorCodeValue = Literal[
     "export_not_ready",
     "feature_not_in_plan",
     "finding_resolved",
+    "global_invoice_failed",
+    "global_invoice_invalid",
     "idempotency_key_invalid",
     "idempotency_key_missing",
     "idempotency_key_reused",

@@ -32,7 +32,12 @@ __all__ = [
     "AnnualAdjustment",
     "AnnualAdjustmentEmployeesItem",
     "AnnualReturn",
+    "AnnualReturnAmendment",
     "AnnualReturnCaptured",
+    "AnnualReturnCapturedAmendment",
+    "AnnualReturnCapturedForeignTax",
+    "AnnualReturnCapturedForeignTaxCountriesItem",
+    "AnnualReturnCapturedForeignTaxPendingItem",
     "AnnualReturnCapturedItemsItem",
     "AnnualReturnCapturedLossesItem",
     "AnnualReturnCapturedPendingDeductionsItem",
@@ -48,8 +53,12 @@ __all__ = [
     "AnnualReturnCarryForward",
     "AnnualReturnCarryForwardLossesItem",
     "AnnualReturnCarryForwardPendingDeductionsItem",
+    "AnnualReturnForeignTax",
+    "AnnualReturnForeignTaxCountriesItem",
+    "AnnualReturnForeignTaxPendingItem",
     "AnnualReturnInterestLimit",
     "AnnualReturnItemsItem",
+    "AnnualReturnLatePayment",
     "AnnualReturnLimit78b",
     "AnnualReturnLimit78bPendingDeductionsItem",
     "AnnualReturnLosses",
@@ -57,6 +66,7 @@ __all__ = [
     "AnnualReturnNetTaxProfit",
     "AnnualReturnNewLoss",
     "AnnualReturnNextYear",
+    "AnnualReturnNextYearForeignTaxItem",
     "AnnualReturnNextYearLossesItem",
     "AnnualReturnNextYearPendingDeductionsItem",
     "AnnualReturnNextYearTaxCreditsItem",
@@ -179,6 +189,7 @@ __all__ = [
     "CancelRetentionParams",
     "CancelSalesOrderDeliveryParams",
     "CancelSalesOrderParams",
+    "CancelSatInvoiceParams",
     "CancelSatRetentionParams",
     "CancellationRequest",
     "CancellationRequestIssuedBy",
@@ -188,7 +199,19 @@ __all__ = [
     "CandidateAnswersItemFile",
     "CandidateList",
     "CarryForwardAnnualReturnParams",
+    "CarryForwardIndividualAnnualReturnParams",
     "CashFlow",
+    "CashFlowAnnualReturn",
+    "CashFlowAnnualReturnCaptured",
+    "CashFlowAnnualReturnCapturedLossesItem",
+    "CashFlowAnnualReturnCapturedMembersItem",
+    "CashFlowAnnualReturnInvestments",
+    "CashFlowAnnualReturnLinesItem",
+    "CashFlowAnnualReturnMembersItem",
+    "CashFlowAnnualReturnNewLoss",
+    "CashFlowAnnualReturnPrimarySectorUnreceipted",
+    "CashFlowAnnualReturnPriorLossesItem",
+    "CashFlowAnnualReturnTransportUnreceipted",
     "CashFlowFinancing",
     "CashFlowFinancingLinesItem",
     "CashFlowInvesting",
@@ -379,6 +402,8 @@ __all__ = [
     "CreateDirectPurchaseParamsLinesItem",
     "CreateDirectPurchaseParamsSeller",
     "CreateEmployeeDeductionParams",
+    "CreateEmployeeImportParams",
+    "CreateEmployeeImportParamsEmployeesItem",
     "CreateEmployeeParams",
     "CreateEmployeeRaiseParams",
     "CreateEntryTemplateParams",
@@ -391,7 +416,9 @@ __all__ = [
     "CreateExportParams",
     "CreateExtraordinaryPayrollReceiptParams",
     "CreateFixedAssetParams",
+    "CreateForeignSupplierParams",
     "CreateFxRevaluationParams",
+    "CreateGlobalInvoiceParams",
     "CreateIdseSubmissionParams",
     "CreateImssFilesParams",
     "CreateImssMovementParams",
@@ -412,6 +439,8 @@ __all__ = [
     "CreateLedgerAccountParams",
     "CreateManualEntryParams",
     "CreateManualEntryParamsLinesItem",
+    "CreateMaterialityDossierParams",
+    "CreateMaterialityEvidenceRequestParams",
     "CreateOrdersFromRequisitionsParams",
     "CreateOrdersFromRequisitionsParamsLinesItem",
     "CreateOrgChartAreaParams",
@@ -432,6 +461,10 @@ __all__ = [
     "CreatePayrollBatchParamsExternalReceiptsItem",
     "CreatePayrollBatchParamsPeriod",
     "CreatePayrollBatchParamsReceiptsItem",
+    "CreatePayrollBatchParamsReceiptsItemIncidents",
+    "CreatePayrollBatchParamsReceiptsItemIncidentsBonusesItem",
+    "CreatePayrollBatchParamsReceiptsItemIncidentsDisabilityPay",
+    "CreatePayrollBatchParamsReceiptsItemIncidentsRetroactive",
     "CreatePayrollBatchParamsReceiptsItemPeriod",
     "CreatePayrollPayoutParams",
     "CreatePayrollProvisionParams",
@@ -447,11 +480,13 @@ __all__ = [
     "CreatePosKdsOrderParams",
     "CreatePosKdsOrderParamsItemsItem",
     "CreatePosLoyaltyAccountParams",
+    "CreatePosRegisterParams",
     "CreatePosReturnParams",
     "CreatePosReturnParamsItemsItem",
     "CreatePosSaleParams",
     "CreatePosSaleParamsGlobalDiscount",
     "CreatePosSaleParamsItemsItem",
+    "CreatePosSaleParamsItemsItemLocalTaxesItem",
     "CreatePosSaleParamsPaymentsItem",
     "CreatePriceListParams",
     "CreatePriceListParamsItemsItem",
@@ -559,6 +594,7 @@ __all__ = [
     "CreateRuleParamsFollowUpsItemActionsItemColumns",
     "CreateSalesOrderDeliveryParams",
     "CreateSalesOrderDeliveryParamsItemsItem",
+    "CreateSalesOrderDeliveryParamsItemsItemLotsItem",
     "CreateSalesOrderParams",
     "CreateSalesOrderParamsCustomer",
     "CreateSalesOrderParamsCustomerForeign",
@@ -584,6 +620,7 @@ __all__ = [
     "CreateSupplierPortalRequirementParams",
     "CreateTagParams",
     "CreateTaxDeterminationParams",
+    "CreateTaxDeterminationParamsIepsByClassItem",
     "CreateTestClockParams",
     "CreateTicketParams",
     "CreateTicketParamsBuyer",
@@ -620,6 +657,7 @@ __all__ = [
     "CrossChecksVatBalanceInFavor",
     "CrossChecksVatBalanceInFavorPeriodsItem",
     "Customer",
+    "CustomerAddenda",
     "CustomerCollection",
     "CustomerCreatedEvent",
     "CustomerDataRequest",
@@ -662,12 +700,16 @@ __all__ = [
     "DiotLinesItemReturns",
     "DismissPendingItemParams",
     "DisposeFixedAssetParams",
+    "DistributePtuParams",
+    "DistributePtuParamsEmployeesItem",
     "DuplicateInvoiceParams",
     "ElectronicAccountingReceipts",
     "ElectronicAccountingReceiptsReceiptsItem",
     "Employee",
     "EmployeeDeduction",
     "EmployeeDeductionList",
+    "EmployeeImport",
+    "EmployeeImportEmployeesItem",
     "EmployeeList",
     "EmployeeNoticeSettings",
     "EmployeePortal",
@@ -739,6 +781,7 @@ __all__ = [
     "ExtraordinaryPayrollReceiptPreviewPeriod",
     "ExtraordinaryPayrollReceiptPreviewSeparation",
     "ExtraordinaryPayrollReceiptPreviewTotals",
+    "ExtraordinaryPayrollReceiptPreviewWarningsItem",
     "FillPayrollVacancyParams",
     "FinancialRatios",
     "FinancialRatiosInputs",
@@ -769,6 +812,15 @@ __all__ = [
     "FixedAsset",
     "FixedAssetDisposal",
     "FixedAssetList",
+    "ForeignOperation",
+    "ForeignOperationGoods",
+    "ForeignOperationList",
+    "ForeignOperationOriginalAmounts",
+    "ForeignOperationOriginalAmountsGoods",
+    "ForeignOperationOriginalAmountsServices",
+    "ForeignOperationServices",
+    "ForeignSupplier",
+    "ForeignSupplierList",
     "FxRevaluation",
     "FxRevaluationBankAccountsItem",
     "FxRevaluationCurrenciesItem",
@@ -786,6 +838,7 @@ __all__ = [
     "GetAutomaticEntryParams",
     "GetBooksExportParams",
     "GetBudgetParams",
+    "GetCashFlowAnnualReturnParams",
     "GetCashFlowParams",
     "GetCashForecastParams",
     "GetClimateParams",
@@ -817,6 +870,7 @@ __all__ = [
     "GetHiringParams",
     "GetIepsCustomersFileParams",
     "GetIepsCustomersParams",
+    "GetIncomeTaxSettingsParams",
     "GetIndividualAnnualReturnParams",
     "GetInflationAdjustmentParams",
     "GetInventoryReportParams",
@@ -860,6 +914,8 @@ __all__ = [
     "GetTrialBalanceParams",
     "GetVariableSalaryParams",
     "GetVatRefundParams",
+    "GlobalInvoice",
+    "GlobalInvoiceList",
     "HireCandidateParams",
     "Hiring",
     "HiringVacanciesItem",
@@ -893,6 +949,8 @@ __all__ = [
     "IepsCustomers",
     "IepsCustomersQuartersItem",
     "IepsCustomersQuartersItemCustomersItem",
+    "ImportLedgerAccountsParams",
+    "ImportLedgerAccountsParamsAccountsItem",
     "ImportManualEntriesParams",
     "ImportManualEntriesParamsEntriesItem",
     "ImportManualEntriesParamsEntriesItemLinesItem",
@@ -906,12 +964,28 @@ __all__ = [
     "ImssMovementIdseSubmission",
     "ImssMovementImssRejection",
     "ImssMovementList",
+    "IncomeTaxSettings",
+    "IncomeTaxSettingsRental",
     "IncomeUpTo4m",
     "IndividualAnnualReturn",
+    "IndividualAnnualReturnAmendedReturn",
+    "IndividualAnnualReturnAssetSaleCalculationsItem",
+    "IndividualAnnualReturnAssetSaleCalculationsItemParts",
+    "IndividualAnnualReturnAssetSaleCalculationsItemPartsConstruction",
+    "IndividualAnnualReturnAssetSaleCalculationsItemPartsLand",
+    "IndividualAnnualReturnBusinessLosses",
+    "IndividualAnnualReturnBusinessLossesNewLoss",
+    "IndividualAnnualReturnBusinessLossesNextYearItem",
+    "IndividualAnnualReturnBusinessLossesRowsItem",
     "IndividualAnnualReturnCapture",
+    "IndividualAnnualReturnCaptureAmendedReturn",
     "IndividualAnnualReturnCaptureAssetAcquisition",
     "IndividualAnnualReturnCaptureAssetSalesItem",
+    "IndividualAnnualReturnCaptureAssetSalesItemCalculation",
+    "IndividualAnnualReturnCaptureAssetSalesItemCalculationImprovementsItem",
+    "IndividualAnnualReturnCaptureAssetSalesItemCalculationLaterConstruction",
     "IndividualAnnualReturnCaptureBusinessActivity",
+    "IndividualAnnualReturnCaptureBusinessActivityPriorLossesByYearItem",
     "IndividualAnnualReturnCaptureDividends",
     "IndividualAnnualReturnCaptureForeignIncomeItem",
     "IndividualAnnualReturnCaptureInterest",
@@ -927,14 +1001,18 @@ __all__ = [
     "IndividualAnnualReturnCaptureResico",
     "IndividualAnnualReturnCaptureSalaries",
     "IndividualAnnualReturnCaptureStockExchange",
+    "IndividualAnnualReturnCarryForward",
+    "IndividualAnnualReturnCarryForwardLossesItem",
     "IndividualAnnualReturnChaptersItem",
     "IndividualAnnualReturnChaptersItemLinesItem",
     "IndividualAnnualReturnChaptersItemSourcesItem",
     "IndividualAnnualReturnCredits",
     "IndividualAnnualReturnInstallments",
+    "IndividualAnnualReturnLatePayment",
     "IndividualAnnualReturnPersonalDeductions",
     "IndividualAnnualReturnPersonalDeductionsSourcesItem",
     "IndividualAnnualReturnResico",
+    "IndividualAnnualReturnResicoLatePayment",
     "IndividualAnnualReturnResicoSourcesItem",
     "IndividualAnnualReturnSatPrefillItem",
     "IndividualAnnualReturnStockExchange",
@@ -1133,6 +1211,8 @@ __all__ = [
     "JournalEntryLinesItem",
     "JournalEntryList",
     "LedgerAccount",
+    "LedgerAccountImport",
+    "LedgerAccountImportDataItem",
     "LedgerAccountList",
     "LedgerBankAccount",
     "LedgerBankAccountList",
@@ -1174,6 +1254,9 @@ __all__ = [
     "ListExportsParams",
     "ListFindingsParams",
     "ListFixedAssetsParams",
+    "ListForeignOperationsParams",
+    "ListForeignSuppliersParams",
+    "ListGlobalInvoicesParams",
     "ListIdseEmisionesParams",
     "ListIdseLotesParams",
     "ListIdseSubmissionsParams",
@@ -1274,6 +1357,7 @@ __all__ = [
     "MarkSatInvoicePaidParams",
     "MarkSupplierInvoicePaidParams",
     "MatchBankTransactionParams",
+    "MaterialityEvidenceRequest",
     "MaterialityInvoice",
     "MaterialityInvoiceEvidenceItem",
     "MaterialityInvoiceList",
@@ -1336,6 +1420,10 @@ __all__ = [
     "PaymentPlanTemplate",
     "PaymentPlanTemplateList",
     "PaymentPlanTemplateStepsItem",
+    "PaymentPreview",
+    "PaymentPreviewCustomer",
+    "PaymentPreviewDocumentsItem",
+    "PaymentPreviewDocumentsItemTaxesItem",
     "Payout",
     "PayoutApprovedEvent",
     "PayoutCanceledEvent",
@@ -1463,6 +1551,8 @@ __all__ = [
     "PreviewApplyAdvanceParamsAdditionalAdvancesItem",
     "PreviewApplyAdvanceParamsRemainder",
     "PreviewExtraordinaryPayrollReceiptParams",
+    "PreviewPaymentParams",
+    "PreviewPaymentParamsDocumentsItem",
     "PreviewPayrollReceiptParams",
     "PreviewPayrollReceiptParamsIncidents",
     "PreviewPayrollReceiptParamsIncidentsBonusesItem",
@@ -1486,6 +1576,8 @@ __all__ = [
     "ProductionOrderComponentsItem",
     "ProductionOrderList",
     "ProductionOrderOtherCostsItem",
+    "PtuDistribution",
+    "PtuDistributionEmployeesItem",
     "PublishPayrollVacancyParams",
     "PurchaseApprovalSteps",
     "PurchaseApprovalStepsStepsItem",
@@ -1582,6 +1674,7 @@ __all__ = [
     "RemoveSupplierProductParams",
     "RenumberAccountsParams",
     "RenumberAccountsParamsMappingItem",
+    "ReopenSatInvoiceFindingsParams",
     "ReopenSupplierInvoiceDifferencesParams",
     "ReorderSuggestion",
     "ReorderSuggestionList",
@@ -1610,8 +1703,30 @@ __all__ = [
     "ResetTestDataParams",
     "ResicoAnnualReturn",
     "ResicoAnnualReturnCaptured",
+    "ResicoAnnualReturnCapturedLossesItem",
+    "ResicoAnnualReturnCapturedTaxAccounts",
+    "ResicoAnnualReturnCapturedTaxAccountsMovementsItem",
+    "ResicoAnnualReturnCapturedTaxAccountsOpening",
+    "ResicoAnnualReturnCapturedTaxAccountsPendingDividendTaxItem",
+    "ResicoAnnualReturnGeneralRegimeInventory",
+    "ResicoAnnualReturnLatePayment",
     "ResicoAnnualReturnLinesItem",
+    "ResicoAnnualReturnNetTaxProfit",
+    "ResicoAnnualReturnNewLoss",
+    "ResicoAnnualReturnPriorLossesItem",
+    "ResicoAnnualReturnTaxAccounts",
+    "ResicoAnnualReturnTaxAccountsMovementsItem",
+    "ResicoAnnualReturnTaxAccountsMovementsItemBalances",
+    "ResicoAnnualReturnTaxAccountsNextYear",
+    "ResicoAnnualReturnTaxAccountsNextYearNegativeNetTaxProfit",
+    "ResicoAnnualReturnTaxAccountsNextYearPendingDividendTaxItem",
+    "ResicoAnnualReturnTaxAccountsOpening",
+    "ResicoAnnualReturnTaxAccountsYearEnd",
     "ResolveAttendanceRequestParams",
+    "Restock",
+    "RestockCreditNoteParams",
+    "RestockCreditNoteParamsItemsItem",
+    "RestockItemsItem",
     "Retention",
     "RetentionBatch",
     "RetentionBatchCompletedEvent",
@@ -1649,6 +1764,7 @@ __all__ = [
     "ReviewResultCommentsItem",
     "ReviewResultCompetenciesItem",
     "ReviewResultRelationsItem",
+    "ReviewSatInvoiceFindingsParams",
     "Role",
     "RoleList",
     "RollApiKeyParams",
@@ -1730,6 +1846,8 @@ __all__ = [
     "SatFindingCounterpartyList",
     "SatFindingList",
     "SatInvoice",
+    "SatInvoiceCancellation",
+    "SatInvoiceFindingsItem",
     "SatInvoiceIssuedBy",
     "SatInvoiceIssuedTo",
     "SatInvoiceList",
@@ -1762,6 +1880,10 @@ __all__ = [
     "SatRiskCheck",
     "SatRiskCheckChecksItem",
     "SaveAnnualReturnParams",
+    "SaveAnnualReturnParamsAmendment",
+    "SaveAnnualReturnParamsForeignTax",
+    "SaveAnnualReturnParamsForeignTaxCountriesItem",
+    "SaveAnnualReturnParamsForeignTaxPendingItem",
     "SaveAnnualReturnParamsItemsItem",
     "SaveAnnualReturnParamsLossesItem",
     "SaveAnnualReturnParamsPendingDeductionsItem",
@@ -1777,10 +1899,21 @@ __all__ = [
     "SaveBookDepreciationRateParams",
     "SaveBudgetParams",
     "SaveBudgetParamsLinesItem",
+    "SaveCashFlowAnnualReturnParams",
+    "SaveCashFlowAnnualReturnParamsLossesItem",
+    "SaveCashFlowAnnualReturnParamsMembersItem",
+    "SaveForeignOperationParams",
+    "SaveForeignOperationParamsGoods",
+    "SaveForeignOperationParamsServices",
     "SaveIndividualAnnualReturnParams",
+    "SaveIndividualAnnualReturnParamsAmendedReturn",
     "SaveIndividualAnnualReturnParamsAssetAcquisition",
     "SaveIndividualAnnualReturnParamsAssetSalesItem",
+    "SaveIndividualAnnualReturnParamsAssetSalesItemCalculation",
+    "SaveIndividualAnnualReturnParamsAssetSalesItemCalculationImprovementsItem",
+    "SaveIndividualAnnualReturnParamsAssetSalesItemCalculationLaterConstruction",
     "SaveIndividualAnnualReturnParamsBusinessActivity",
+    "SaveIndividualAnnualReturnParamsBusinessActivityPriorLossesByYearItem",
     "SaveIndividualAnnualReturnParamsDividends",
     "SaveIndividualAnnualReturnParamsForeignIncomeItem",
     "SaveIndividualAnnualReturnParamsInterest",
@@ -1803,6 +1936,11 @@ __all__ = [
     "SavePaymentPlanTemplateParamsStepsItem",
     "SavePayrollDepartmentParams",
     "SaveResicoAnnualReturnParams",
+    "SaveResicoAnnualReturnParamsLossesItem",
+    "SaveResicoAnnualReturnParamsTaxAccounts",
+    "SaveResicoAnnualReturnParamsTaxAccountsMovementsItem",
+    "SaveResicoAnnualReturnParamsTaxAccountsOpening",
+    "SaveResicoAnnualReturnParamsTaxAccountsPendingDividendTaxItem",
     "SaveSupplierProductParams",
     "ScheduleSettings",
     "ScheduleSupplierInvoiceParams",
@@ -1898,6 +2036,7 @@ __all__ = [
     "TaxDeadlinesDeadlinesItemSatRecord",
     "TaxDeadlinesIncomeQuestionsItem",
     "TaxDetermination",
+    "TaxDeterminationIepsByClassItem",
     "TaxDiscrepancy",
     "TaxDiscrepancyMonthsItem",
     "TaxIdValidation",
@@ -1908,6 +2047,7 @@ __all__ = [
     "TaxStatusCertificateTaxSystemsItem",
     "TestClock",
     "TestClockAdvanced",
+    "TestClockAdvancedFailedItem",
     "TestClockReadyEvent",
     "TestDataReset",
     "TestRuleParams",
@@ -1979,6 +2119,7 @@ __all__ = [
     "UpdateCostCenterParams",
     "UpdateCrmOpportunityParams",
     "UpdateCrmOpportunityParamsNextTask",
+    "UpdateCustomerAddendaParams",
     "UpdateCustomerCollectionParams",
     "UpdateCustomerGroupParams",
     "UpdateCustomerParams",
@@ -1996,8 +2137,11 @@ __all__ = [
     "UpdateExpensePolicyParams",
     "UpdateExpensePolicyParamsLimitsValue",
     "UpdateExpenseReportParams",
+    "UpdateForeignSupplierParams",
     "UpdateHiringSettingsParams",
     "UpdateImssMovementParams",
+    "UpdateIncomeTaxSettingsParams",
+    "UpdateIncomeTaxSettingsParamsRental",
     "UpdateInventorySettingsParams",
     "UpdateInvoiceNumberingParams",
     "UpdateInvoiceParams",
@@ -2102,6 +2246,7 @@ __all__ = [
     "UpdatePayrollTaxSettingsParams",
     "UpdatePayrollVacancyParams",
     "UpdatePosKdsOrderParams",
+    "UpdatePosRegisterParams",
     "UpdatePrepaidExpenseParams",
     "UpdatePriceListParams",
     "UpdatePriceListParamsItemsItem",
@@ -3576,7 +3721,7 @@ class AttendanceSite(TypedDict):
     calculation_rules: AttendanceSiteCalculationRules
     """Las tolerancias y el redondeo que aplican ahí: los suyos, si no los de la empresa."""
     kiosk_url: str | None
-    """El enlace de su checador (tableta), o null si no tiene."""
+    """El enlace de su checador (tableta), o null si no tiene o si quien creó la llave no puede editar Nómina."""
     archived: bool
     """true si está archivado."""
 
@@ -5059,13 +5204,15 @@ class Customer(TypedDict):
     email: str | None
     """Correo del cliente (varios separados por comas), a donde van sus facturas."""
     use: str | None
-    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 con régimen 616."""
+    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 si el régimen del cliente no lo admite, como 605 y 616."""
     foreign: CustomerForeign | None
     """Si es extranjero: su país de residencia (ResidenciaFiscal, c_Pais) y su número de registro tributario (NumRegIdTrib), con el RFC genérico XEXX010101000."""
     ieps_taxpayer: bool
     """true si el cliente es contribuyente de IEPS: el IEPS va desglosado en vez de sumado al precio, salvo el del alcohol, tabacos y nicotina (tasas 0.5, 2, 0.32 y 1), que va en el precio siempre (LIEPS art. 19 fr. II)."""
     credit_days: int | None
     """Días de crédito que se le dan, de 0 a 365, o null para no cambiar los del cliente."""
+    credit_limit: float | None
+    """Su límite de crédito, en pesos; null: sin límite."""
     quote_valid_days: int | None
     """Días que vale una cotización nueva (1 a 366). En un cliente o grupo, null usa los de su grupo o los de la empresa (Ajustes › Horarios)."""
     payment_terms: str | None
@@ -5082,6 +5229,22 @@ class Customer(TypedDict):
     """Cuándo se creó, ISO 8601 con la hora de la Ciudad de México (-06:00)."""
     updated_at: str | None
     """Cuándo cambió por última vez, ISO 8601 (-06:00)."""
+
+
+class CustomerAddenda(TypedDict):
+    """La addenda que pide un cliente, con sus datos fijos."""
+    object: Literal["customer_addenda"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor."""
+    customer: str
+    """El cliente (cus_…)."""
+    type: str | None
+    """Qué addenda pide (walmart, soriana, pemex…); null: ninguna."""
+    values: dict[str, str]
+    """Sus datos fijos, como el número de proveedor."""
 
 
 class ProductLocalTaxesItem(TypedDict):
@@ -5484,6 +5647,13 @@ class PayrollReceiptPreview(TypedDict):
     """Cómo se calculó cada línea de ISR, subsidio para el empleo e IMSS: base, tasa o renglón de la tarifa, la operación y el artículo de la ley. Son las mismas cifras del recibo, no un recálculo."""
 
 
+class ExtraordinaryPayrollReceiptPreviewWarningsItem(TypedDict):
+    code: Literal["payroll_rates_pending"]
+    """payroll_rates_pending: se paga con la tarifa del ISR o el subsidio que la ley mantiene en vigor, aún sin confirmar en el DOF para su fecha de pago."""
+    message: str
+    """Qué pasó y cómo corregirlo, para una persona."""
+
+
 class ExtraordinaryPayrollReceiptPreviewPeriod(TypedDict):
     """El periodo (FechaInicialPago, FechaFinalPago) de un recibo extraordinario es un solo día: payment_date (aguinaldo, PTU) o el último día trabajado (finiquito); payment_date es FechaPago."""
     start: str
@@ -5642,6 +5812,8 @@ class ExtraordinaryPayrollReceiptPreview(TypedDict):
     """Mándelo en POST /v1/payroll_receipts/extraordinary para timbrar exactamente este recibo: si al timbrar se calcula otro, contesta 409 payroll_calculation_changed sin timbrar."""
     simulation: bool
     """true si se calculó con un end_date supuesto (simulación): el empleado no se dio de baja y este cálculo no se puede timbrar."""
+    warnings: list[ExtraordinaryPayrollReceiptPreviewWarningsItem]
+    """Lo que conviene saber antes de timbrarlo; no impide hacerlo. Vacío si no hay nada."""
     employee: str
     """El empleado (emp_…)."""
     kind: Literal["aguinaldo", "ptu", "finiquito"]
@@ -5848,7 +6020,7 @@ class InvoicePreview(TypedDict):
     customer: InvoicePreviewCustomer
     """Cliente (Receptor): el id de uno de su catálogo (cus_…) o sus datos en un objeto."""
     use: str | None
-    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 con régimen 616."""
+    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 si el régimen del cliente no lo admite, como 605 y 616."""
     payment_form: str | None
     """Forma de pago (FormaPago), clave de c_FormaPago: 01 efectivo, 03 transferencia, 04 tarjeta de crédito, 28 débito, 99 por definir… Obligatoria con PUE; con PPD es 99."""
     payment_method: str | None
@@ -5875,6 +6047,115 @@ class InvoicePreview(TypedDict):
     """Solo en POST /v1/advances/{id}/apply/preview: cuánto se aplicaría de cada anticipo."""
 
 
+class PaymentPreviewCustomer(TypedDict):
+    """Cliente (Receptor): el id de uno de su catálogo (cus_…) o sus datos en un objeto."""
+    tax_id: str
+    """RFC (Rfc), 12 caracteres una persona moral y 13 una física."""
+    legal_name: str
+    """Nombre o razón social tal como está en la constancia de situación fiscal, sin el régimen de capital (sin «S.A. de C.V.»)."""
+    tax_system: str | None
+    """Régimen fiscal (RegimenFiscal), clave de c_RegimenFiscal: 601, 612, 626… Obligatorio salvo con XEXX010101000, que lleva 616 si lo omite."""
+    zip: str | None
+    """Código postal del domicilio fiscal del cliente (DomicilioFiscalReceptor), 5 dígitos. Obligatorio salvo con XEXX010101000, que lleva el del lugar de expedición si lo omite."""
+
+
+class PaymentPreviewDocumentsItemTaxesItem(TypedDict):
+    tax: Literal["iva", "isr", "ieps"]
+    """Impuesto: isr, iva o ieps (ImpuestoRet 001, 002, 003)."""
+    withheld: bool
+    """Total retenido (MontoTotRet)."""
+    rate: float | None
+    """Tasa en por ciento (TasadeTraslado o TasadeRetencion)."""
+    base: float
+    """Base del impuesto retenido (BaseRet)."""
+    amount: float
+    """Monto retenido (MontoRet)."""
+
+
+class PaymentPreviewDocumentsItem(TypedDict):
+    uuid: str
+    """Folio fiscal que asigna el SAT (UUID del Timbre Fiscal Digital), en mayúsculas."""
+    series: str | None
+    """Serie de la factura pagada."""
+    folio: str | None
+    """Folio de la factura pagada."""
+    currency: str
+    """Moneda de la factura pagada (MonedaDR)."""
+    partiality: int
+    """Número de parcialidad (NumParcialidad)."""
+    previous_balance: float
+    """Saldo anterior de la factura (ImpSaldoAnt)."""
+    amount: float
+    """Lo que se paga de esa factura (ImpPagado), en la moneda de la factura."""
+    remaining: float
+    """Saldo insoluto después de este pago (ImpSaldoInsoluto)."""
+    equivalence: float
+    """Unidades de la moneda de la factura por una de la del pago (EquivalenciaDR); 1 si es la misma."""
+    taxes: list[PaymentPreviewDocumentsItemTaxesItem]
+    """Los impuestos de la factura que cubre este pago (ImpuestosDR). rate null: exento."""
+
+
+class PaymentPreview(TypedDict):
+    """Un complemento de pago revisado y sin timbrar: lo que se timbraría ahora con POST /v1/payments y el mismo cuerpo."""
+    object: Literal["payment_preview"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor (iss_…)."""
+    branch: str | None
+    """Sucursal (brn_…) desde donde se factura: su código postal va en LugarExpedicion, su dirección en el PDF y, si las tiene, sus series. Sin ella, el domicilio fiscal del emisor (la Matriz)."""
+    customer: PaymentPreviewCustomer
+    """Cliente (Receptor): el id de uno de su catálogo (cus_…) o sus datos en un objeto."""
+    date: str
+    """Fecha de emisión (Fecha), hora de la Ciudad de México."""
+    payment_form: str
+    """Forma de pago (FormaPago), clave de c_FormaPago: 01 efectivo, 03 transferencia, 04 tarjeta de crédito, 28 débito, 99 por definir… Obligatoria con PUE; con PPD es 99."""
+    currency: str
+    """Moneda, clave ISO 4217 de c_Moneda (MXN, USD, EUR…). Por omisión MXN."""
+    exchange_rate: float | None
+    """Tipo de cambio a pesos (TipoCambio). Obligatorio si la moneda no es MXN; use el del DOF del día anterior."""
+    amount: float
+    """Importe."""
+    operation_number: str | None
+    """Número de operación del pago (NumOperacion), como el rastreo SPEI."""
+    replaces: str | None
+    """El UUID del complemento que sustituye, si mandó `replaces`."""
+    documents: list[PaymentPreviewDocumentsItem]
+    """Las facturas que paga (DoctoRelacionado)."""
+    warnings: list[str]
+    """Lo que conviene revisar antes de timbrar, como un tipo de cambio lejos del oficial; no impide timbrar."""
+
+
+class RestockItemsItem(TypedDict):
+    line: int
+    """La línea, para `items` al recibirla: 0 es la primera."""
+    product: str | None
+    """El producto (prd_…)."""
+    description: str | None
+    """Descripción del concepto (Descripcion), hasta 1,000 caracteres."""
+    quantity: float
+    """Las unidades que regresa la nota. Si la nota es por importe, las que vendió la factura."""
+    quantity_received: float
+    """Las que ya entraron al almacén."""
+
+
+class Restock(TypedDict):
+    """La devolución de un cliente en Compras y gastos › Por recibir: lo que regresa una nota de crédito relacionada 03."""
+    object: Literal["restock"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    credit_note: str
+    """La nota de crédito (inv_…)."""
+    warehouse: str | None
+    """El almacén (whs_…) al que entra si no manda otro."""
+    status: Literal["pending", "partially_received", "received", "canceled", "closed"]
+    """pending: nada ha entrado; partially_received: falta algo; received: entró todo; canceled: la nota se canceló; closed: se cerró en la app sin recibir más."""
+    items: list[RestockItemsItem]
+    """Los productos con existencias que regresan."""
+
+
 # Las facturas de un emisor en un periodo, en un ZIP o en Excel.
 Export = TypedDict(
     "Export",
@@ -5888,6 +6169,7 @@ Export = TypedDict(
         "direction": "Literal[\"issued\", \"received\"]",
         "from": "str | None",
         "to": "str | None",
+        "materiality_supplier": "str | None",
         "type": "Literal[\"I\", \"E\", \"P\", \"T\", \"N\"] | None",
         "status": "Literal[\"processing\", \"completed\", \"failed\", \"expired\"]",
         "invoice_count": "float",
@@ -6050,13 +6332,17 @@ class InvoiceBatchInvoicesItem(TypedDict):
     status: Literal["processing", "valid", "failed"]
     """processing, valid (timbrada) o failed (no se timbró; ver error)."""
     invoice: str | None
-    """La factura timbrada (inv_…)."""
+    """La factura (inv_…): la timbrada, o la que el SAT rechazó (status dice cuál)."""
     uuid: str | None
     """Folio fiscal que asigna el SAT (UUID del Timbre Fiscal Digital), en mayúsculas."""
     total: float
     """Total en la moneda del comprobante (Total)."""
     error: str | None
-    """Por qué no se timbró."""
+    """Por qué no se timbró, en español."""
+    sat_code: str | None
+    """El código con que el SAT o el PAC la rechazó (CFDI40145…); null si no la rechazaron ellos."""
+    param: str | None
+    """El dato de esa factura que hay que corregir (customer, use, items, issuer), si el código lo dice."""
     warnings: NotRequired[list[str]]
     """Solo en la respuesta de POST /v1/invoice_batches: los avisos de esta factura antes de timbrarla, los mismos que daría POST /v1/invoices. Se timbra como se mandó."""
 
@@ -6112,7 +6398,7 @@ class PayrollBatchReceiptsItem(TypedDict):
     status: Literal["processing", "valid", "failed"]
     """Estado del objeto."""
     invoice: str | None
-    """El recibo (inv_…, una factura tipo N); también el que el SAT rechazó."""
+    """El recibo (inv_…, una factura tipo N): el timbrado, el que el SAT rechazó o el que espera la respuesta del PAC. null si todavía no se manda a timbrar o no llegó a ser factura."""
     uuid: str | None
     """Folio fiscal que asigna el SAT (UUID del Timbre Fiscal Digital), en mayúsculas."""
     total: float | None
@@ -6136,7 +6422,7 @@ class PayrollBatch(TypedDict):
     calculation: Literal["fiscalisto", "external"]
     """fiscalisto: Fiscalisto calculó cada recibo (receipts); external: se timbraron los importes de su sistema (external_receipts)."""
     status: Literal["processing", "completed"]
-    """processing: timbrando. completed: ya no queda ningún recibo por timbrar."""
+    """processing: timbrando. completed: ya se intentaron todos los recibos; alguno puede seguir esperando la respuesta del PAC (processing mayor que 0)."""
     total: int
     """Cuántos recibos tiene el lote."""
     stamped: int
@@ -6144,7 +6430,7 @@ class PayrollBatch(TypedDict):
     failed: int
     """Cuántos no se timbraron (cada uno con su error)."""
     processing: int
-    """Cuántos faltan por timbrar."""
+    """Cuántos faltan: los que no se han mandado a timbrar y los que esperan la respuesta del PAC. Con el lote completed, cada uno de estos termina con su invoice.stamped o invoice.failed."""
     created_at: str | None
     """Cuándo se creó, ISO 8601 con la hora de la Ciudad de México (-06:00)."""
     completed_at: str | None
@@ -6224,6 +6510,8 @@ class PayrollBankFilePaymentsItem(TypedDict):
     """El neto a pagar: la suma de sus recibos con esa fecha de pago."""
     clabe: str
     """La CLABE a donde se paga."""
+    clabe_changed: bool
+    """true si la CLABE del empleado cambió desde su última nómina pagada: confírmela con la persona antes de subir el archivo."""
     spei: bool
     """true: a otro banco por SPEI; false: a una cuenta del mismo banco."""
     receipts: list[str]
@@ -6664,7 +6952,7 @@ class EmployeePortal(TypedDict):
     employee: str
     """El empleado (emp_…)."""
     url: str | None
-    """Su enlace personal (sin cuenta) para ver, descargar y firmar de recibido sus recibos y pedir vacaciones; null si está apagado."""
+    """Su enlace personal (sin cuenta) para ver, descargar y firmar de recibido sus recibos y pedir vacaciones; null si está apagado o si quien creó la llave no puede editar Nómina."""
     enabled_at: str | None
     """Cuándo se hizo el enlace."""
     phones: int
@@ -6875,6 +7163,90 @@ class EmployeeRaise(TypedDict):
     """Cada empleado del aumento."""
 
 
+class EmployeeImportEmployeesItem(TypedDict):
+    index: int
+    """Su posición en employees, desde 0."""
+    tax_id: str
+    """El RFC que mandó."""
+    status: Literal["created", "updated", "skipped", "failed"]
+    """created (nuevo), updated (ya existía y se cambió), skipped (ya existía o venía repetido) o failed (no se guardó)."""
+    employee: str | None
+    """El empleado (emp_…), también el que ya existía, o null."""
+    error: str | None
+    """Por qué no se guardó, o qué parte suya no se guardó (su saldo de vacaciones)."""
+
+
+class EmployeeImport(TypedDict):
+    """Una importación de empleados: qué pasó con cada uno."""
+    object: Literal["employee_import"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """iss_…"""
+    created: int
+    """Cuántos empleados se dieron de alta."""
+    updated: int
+    """Cuántos ya existían y se cambiaron (update_existing)."""
+    skipped: int
+    """Cuántos se dejaron como estaban: ya existían o venían repetidos."""
+    failed: int
+    """Cuántos no se guardaron (cada uno con su error)."""
+    vacation_balances_saved: int
+    """Cuántos saldos de vacaciones se guardaron."""
+    employees: list[EmployeeImportEmployeesItem]
+    """Qué pasó con cada empleado, en el orden en que los mandó."""
+
+
+class PtuDistributionEmployeesItem(TypedDict):
+    employee: str
+    """emp_…"""
+    number: str
+    """Su número de empleado."""
+    name: str
+    """Su nombre."""
+    participates: bool
+    """false: no participa (excluded, sin días trabajados, o eventual con menos de 60 días)."""
+    days_worked: float
+    """Los días del año que se le contaron."""
+    disability_days: float
+    """Días de incapacidad de sus recibos de ese año, que siguen contados en days_worked: si fueron por enfermedad general, réstelos y mande days_worked (LFT art. 127 fr. IV)."""
+    salary: float
+    """El salario del año que se le contó."""
+    by_days: float
+    """Su parte de la mitad que va por días."""
+    by_salary: float
+    """Su parte de la mitad que va por salario."""
+    cap: float | None
+    """El tope que se le aplicó (LFT art. 127 fr. VIII), o null si no lo alcanza."""
+    ptu_amount: float
+    """Lo que le toca: el ptu_amount de su recibo extraordinario con kind ptu."""
+    confirm_contract: bool
+    """true: su contrato es por hora (07) y se contó como de planta. Si es eventual, mande temporary true."""
+
+
+class PtuDistribution(TypedDict):
+    """El reparto de la PTU de un año entre los empleados del emisor (LFT arts. 123 a 127). No guarda ni timbra nada."""
+    object: Literal["ptu_distribution"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """iss_…"""
+    year: int
+    """El año de las utilidades."""
+    payment_date: str
+    """El día de pago con que se calculó."""
+    amount: float
+    """La PTU a repartir que mandó."""
+    distributed: float
+    """Lo que suman las partes de los empleados."""
+    remaining: float
+    """Lo que no se reparte por los topes, más los centavos del redondeo (puede ser negativo por centavos)."""
+    employees: list[PtuDistributionEmployeesItem]
+    """Los empleados que trabajaron ese año."""
+
+
 class PayrollApprovalPeriod(TypedDict):
     """El periodo de pago de la nómina: FechaInicialPago, FechaFinalPago y FechaPago de sus recibos."""
     start: str
@@ -7001,7 +7373,7 @@ class PayrollCost(TypedDict):
     year: float
     """Año (Ejercicio)."""
     rates_loaded: bool
-    """Si las cuotas del patrón y el ISN del año se pueden calcular."""
+    """Si las cuotas del patrón y el ISN se pueden calcular en todos los meses del reporte; en los que no, van en null."""
     months: list[PayrollCostMonthsItem]
     """Cada mes con recibos, del más antiguo al más reciente."""
     totals: PayrollCostTotals
@@ -7834,7 +8206,7 @@ class ClimateSurveyResultsNom035(TypedDict):
     departments: list[ClimateSurveyResultsNom035DepartmentsItem]
     """Cada departamento con min_group respuestas o más."""
     hidden_departments: int
-    """Departamentos con menos de min_group respuestas, que no se muestran."""
+    """Departamentos que no se muestran: con menos de min_group respuestas, o los que harían deducir por resta lo que contestaron los demás."""
 
 
 class ClimateSurveyResultsClimateItem(TypedDict):
@@ -7872,13 +8244,13 @@ class ClimateSurveyResults(TypedDict):
     min_group: int
     """Cuántas respuestas hacen falta para mostrar resultados (5)."""
     hidden: bool
-    """true con menos de min_group respuestas: no se muestra nada, para que no se distinga lo que contestó cada quien."""
+    """true mientras la encuesta sigue abierta o con menos de min_group respuestas: no se muestra nada, para que no se distinga lo que contestó cada quien."""
     nom035: ClimateSurveyResultsNom035 | None
     """La calificación final, por categoría y por dominio (Guías II y III)."""
     climate: list[ClimateSurveyResultsClimateItem] | None
     """Encuesta de clima: cada pregunta."""
     traumatic: ClimateSurveyResultsTraumatic | None
-    """Guía I: cuántos dijeron «Sí» (los nombres, en traumatic_events)."""
+    """Guía I: cuántos dijeron «Sí» (los nombres, en traumatic_events); null si la encuesta no la lleva o, si quien creó la llave no puede editar Nómina, hasta que se cierra con min_group respuestas o más."""
 
 
 class ClimateSurveyInvitesItem(TypedDict):
@@ -8251,7 +8623,7 @@ class ReviewResultRelationsItem(TypedDict):
     score: float | None
     """Su promedio."""
     hidden: bool
-    """Menos respuestas que anonymous_min: no cuenta ni se muestra."""
+    """Con el ciclo abierto, falta alguno de ellos por contestar, o son menos respuestas que anonymous_min: no cuentan ni se muestran."""
 
 
 class ReviewResultCompetenciesItem(TypedDict):
@@ -9121,6 +9493,15 @@ class PartnerPayout(TypedDict):
     """Cuándo se preparó, ISO 8601."""
 
 
+class TestClockAdvancedFailedItem(TypedDict):
+    type: Literal["recurring_invoice", "global_invoice"]
+    """Tipo de comprobante (TipoDeComprobante): I ingreso, E egreso, P pago, T traslado, N nómina."""
+    id: str | None
+    """La factura recurrente (rin_…) o la factura global (glb_…), si llegó a existir."""
+    error: str
+    """Por qué no se timbró."""
+
+
 class TestClockAdvanced(TypedDict):
     """Al adelantarlo: lo que se hizo en el camino."""
     recurring_invoices: int
@@ -9129,6 +9510,8 @@ class TestClockAdvanced(TypedDict):
     """Cotizaciones que vencieron en el camino."""
     global_invoices: int
     """Facturas globales de tickets timbradas en el camino."""
+    failed: list[TestClockAdvancedFailedItem]
+    """Lo que tocaba timbrar y no se timbró, con su último error. Una factura global de un año que todavía no empieza en la hora real siempre sale aquí: el SAT no acepta ese año."""
 
 
 class TestClock(TypedDict):
@@ -9262,6 +9645,19 @@ class SatInvoiceTaxes(TypedDict):
     """Impuestos locales retenidos."""
 
 
+class SatInvoiceCancellation(TypedDict):
+    status: Literal["processing", "pending", "rejected", "expired", "failed"]
+    """processing: se está pidiendo en el portal del SAT (uno o dos minutos, o más si el portal falla); pending: el SAT la tiene y el cliente debe aceptarla; rejected: el cliente la rechazó; expired: venció el plazo sin cancelarse; failed: no se pudo pedir (error dice por qué). En las tres últimas la factura sigue vigente y puede pedirse de nuevo."""
+    motive: str | None
+    """El motivo con que se pidió en Fiscalisto, o null si se pidió en otro lado."""
+    substitution: str | None
+    """Con motivo 01, el UUID de la factura que la sustituye."""
+    error: str | None
+    """Con failed, por qué no se canceló."""
+    requested_at: str | None
+    """Cuándo se pidió."""
+
+
 class SatInvoicePaidOtherwise(TypedDict):
     without_complement: bool
     """true: una PPD pagada sin complemento, fuera de Por pagar. false: una PUE, ya pagada, con su origen del dinero."""
@@ -9284,6 +9680,13 @@ class SatInvoiceTagsItem(TypedDict):
     """Su color."""
     automatic: bool
     """true si la puso una regla (su orden de compra o Ajustes › Reglas), no una persona."""
+
+
+class SatInvoiceFindingsItem(TypedDict):
+    code: str
+    """El tipo de hallazgo (code de GET /v1/sat_findings)."""
+    reviewed_at: str | None
+    """Cuándo alguien lo marcó como revisado; null sin revisar."""
 
 
 class SatInvoice(TypedDict):
@@ -9330,6 +9733,8 @@ class SatInvoice(TypedDict):
     """Impuestos del comprobante: trasladados (iva, ieps), retenidos (iva_withheld, isr_withheld, ieps_withheld) y locales."""
     sat_status: Literal["active", "canceled"] | None
     """Su estado en el SAT cuando se revisó: active (vigente) o canceled. null si aún no se revisa."""
+    cancellation: SatInvoiceCancellation | None
+    """Solo emitidas: cómo va su cancelación. Null si nadie la ha pedido o si ya se canceló (sat_status canceled)."""
     paid_otherwise: SatInvoicePaidOtherwise | None
     """Solo recibidas, marcadas con mark_paid, en la app o por una regla: without_complement true en una PPD pagada sin complemento de pago (el SAT la sigue viendo sin pagar); false en una PUE, donde solo se anotó de dónde salió el dinero."""
     cash_confirmation: Literal["pending", "confirmed"] | None
@@ -9340,8 +9745,12 @@ class SatInvoice(TypedDict):
     """Su centro de costo (ccn_…), o null. Póngalo o cámbielo con POST /v1/sat_invoices/{id}."""
     account: str | None
     """El número de cuenta de su catálogo en que se registra su ingreso o gasto en vez de la de su categoría (en la app, en una regla de Ajustes › Reglas o con account). Null: la de su categoría."""
+    category: str | None
+    """Solo recibidas: su categoría de gasto, que da su cuenta contable (la pone la IA, una regla, su proveedor o una persona; se cambia con category). Null si aún no tiene o es emitida."""
     tags: list[SatInvoiceTagsItem]
     """Sus etiquetas, por nombre. automatic: true en las que puso una regla (la orden de compra a la que se vinculó o una regla de Ajustes › Reglas). Cámbielas con POST /v1/sat_invoices/{id}."""
+    findings: list[SatInvoiceFindingsItem]
+    """Lo que Fiscalisto encontró en ella. Se marcan con POST /v1/sat_invoices/{id}/review_findings."""
     sat_download: str | None
     """La descarga (sdl_…) que la trajo, o null."""
     downloaded_at: str | None
@@ -10557,7 +10966,7 @@ class ExpenseItem(TypedDict):
     foreign_currency: str | None
     """Su moneda (USD, EUR…), o null."""
     people: int
-    """Cuántas personas comieron (en alimentos el tope es por persona)."""
+    """Cuántas personas comieron, noches de hospedaje o días de renta de auto (el tope es por cada una)."""
     payment: Literal["tarjeta_empresa", "tarjeta_propia", "efectivo", "transferencia", "otro"] | None
     """Cómo se pagó: tarjeta_empresa, tarjeta_propia, efectivo, transferencia u otro, o null."""
     receipt: Literal["cfdi", "extranjero", "ticket", "ninguno"]
@@ -12146,14 +12555,14 @@ class CompanyReportYearsItem(TypedDict):
     """Por ciento de lo PPD ya pagado."""
     days_to_pay: float | None
     """Días promedio de la factura al pago."""
-    payroll_paid: float
-    """Nómina que timbró: lo que percibieron sus trabajadores, antes de deducciones."""
+    payroll_paid: float | None
+    """Nómina que timbró: lo que percibieron sus trabajadores, antes de deducciones. null si quien pregunta no tiene permiso de ver Nómina."""
     payroll_received: float
     """Sueldos que recibió de sus patrones (recibos de nómina a su RFC), antes de deducciones: lo que gana una persona física asalariada."""
     payroll_received_net: float
     """Lo que de verdad recibió de esos sueldos: el total de los recibos, después del ISR retenido y las deducciones."""
-    profit: float
-    """Ingresos menos gastos y nómina."""
+    profit: float | None
+    """Ingresos menos gastos y nómina. null si payroll_paid es null."""
     margin: float | None
     """Lo que queda, por ciento de ingresos."""
 
@@ -12707,6 +13116,8 @@ class Ticket(TypedDict):
     """La factura (inv_…) que hizo su comprador, o null."""
     global_invoice: str | None
     """La factura global (inv_…) en que entró, o null."""
+    global_on_hold: bool
+    """true: su factura global se canceló y el ticket no entra solo en otra. Factúrelo a su cliente o genere la global de su periodo otra vez con POST /v1/global_invoices."""
     invoiced_amount: float
     """Lo que ya cubren las facturas de un ticket dividido en varias (la autofactura lo permite con `split_max`), con impuestos. 0 si no se ha dividido; un ticket `pending` con más de 0 tiene `total - invoiced_amount` por facturar con el mismo código, y un ticket `invoiced` dividido tiene `invoice` null."""
     customer: TicketCustomer | None
@@ -12719,6 +13130,40 @@ class Ticket(TypedDict):
     """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
     created_at: str | None
     """Cuándo se registró."""
+
+
+class GlobalInvoice(TypedDict):
+    """Una factura global de tickets: el CFDI a público en general con las ventas de un periodo que nadie facturó."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["global_invoice"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor de los tickets."""
+    status: Literal["stamping", "stamped", "failed", "unknown", "canceled"]
+    """stamping (se está timbrando), stamped, failed (el SAT la rechazó: vea error; sus tickets siguen pendientes), unknown (no llegó la respuesta: reintente) o canceled."""
+    period_start: str
+    """El primer día de su periodo (AAAA-MM-DD)."""
+    period_end: str
+    """El último día de su periodo (AAAA-MM-DD)."""
+    periodicity: str
+    """c_Periodicidad: 01 diaria, 02 semanal o 04 mensual."""
+    currency: str
+    """La moneda de sus tickets (c_Moneda)."""
+    branch: str | None
+    """La sucursal de la frontera que la expide; null, la Matriz."""
+    ticket_count: int
+    """Cuántos tickets tomó."""
+    total: float
+    """Lo que suman, impuestos incluidos."""
+    invoice: str | None
+    """Su CFDI (inv_…), o null si no se timbró."""
+    error: str | None
+    """Por qué no se timbró, o null."""
+    created_at: str | None
+    """Cuándo se generó."""
 
 
 class PortalStyleWays(TypedDict):
@@ -13308,6 +13753,227 @@ class AccountingSettings(TypedDict):
     """true si cada cliente y cada proveedor tiene su subcuenta (105-01-0001…, 201-01-0001…); false si todos van a Clientes y Proveedores."""
 
 
+class IncomeTaxSettingsRental(TypedDict):
+    deduction: Literal["flat_35", "actual"] | None
+    """flat_35, actual o null si aún no la elige."""
+    quarterly: bool
+    """Paga cada trimestre."""
+    property_tax: dict[str, float]
+    """El predial pagado, por mes."""
+
+
+class IncomeTaxSettings(TypedDict):
+    """Lo que el ISR de un ejercicio necesita y los CFDI no dicen, como «Ajustes del cálculo» en Impuestos."""
+    object: Literal["income_tax_settings"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor."""
+    year: int
+    """El ejercicio."""
+    regime: Literal["corporation", "business_activity", "rental", "resico", "resico_corporation", "primary_sector", "transport_coordinator"] | None
+    """El régimen con que se calcula; null si aún no se sabe (no hay constancia ni se ha guardado)."""
+    profit_coefficient: float
+    """Coeficiente de utilidad (persona moral)."""
+    profit_sharing_paid: float
+    """PTU pagada en el año."""
+    tax_losses: float
+    """Pérdidas fiscales por amortizar."""
+    first_year: bool
+    """Primer ejercicio de una persona moral."""
+    payroll_exemptions_not_reduced: bool
+    """true: las prestaciones exentas no bajaron, y se deduce el 53% de ellas."""
+    payments: dict[str, float]
+    """El ISR provisional ya pagado, por mes (1 a 12)."""
+    rental: IncomeTaxSettingsRental | None
+    """Solo con regime rental; null en los demás."""
+    agricultural_only: bool
+    """RESICO persona física que vive solo de actividades del campo o la pesca."""
+    semiannual_payments: bool
+    """primary_sector: paga ISR, IVA y retenciones por semestre."""
+    audited_statements: bool
+    """Dictamina sus estados financieros ese ejercicio."""
+    border_region_percent: float | None
+    """El porcentaje de ingresos en la región fronteriza, o null sin el estímulo."""
+    deductions_limit: Literal["up_to_limit", "over_limit"] | None
+    """Si las deducciones de su última declaración anual pasaron de 96.67% de sus ingresos, o null."""
+    ieps_creditable: bool | None
+    """Si acredita el IEPS que le trasladan; null: se presume."""
+    ieps_creditable_classes: dict[str, bool]
+    """Lo mismo por clase de bien (A, beer, B, C, D, F, G, H, I, J)."""
+    machinery_activity: str | None
+    """La actividad en que usa su otra maquinaria y equipo, o null."""
+
+
+class LedgerAccountImportDataItem(TypedDict):
+    number: str
+    """El número de cuenta que mandó."""
+    status: Literal["added", "skipped"]
+    """added (se agregó) o skipped (no)."""
+    reason: str | None
+    """Por qué no se agregó; null si se agregó."""
+
+
+class LedgerAccountImport(TypedDict):
+    """El resultado de importar un catálogo."""
+    object: Literal["ledger_account_import"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor."""
+    added: int
+    """Cuántas cuentas se agregaron."""
+    skipped: int
+    """Cuántas no."""
+    data: list[LedgerAccountImportDataItem]
+    """Cada cuenta que mandó, en su orden."""
+
+
+class ForeignSupplier(TypedDict):
+    """Un proveedor del extranjero, sin CFDI, de los de la DIOT (tipo de tercero 05)."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["foreign_supplier"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor."""
+    tax_number: str
+    """Su número de identificación fiscal en su país."""
+    name: str
+    """Su nombre o razón social."""
+    country: str
+    """Su país, con la clave de tres letras de la DIOT."""
+    jurisdiction: str | None
+    """Su jurisdicción fiscal, solo con country ZZZ."""
+    operation: Literal["goods_sale", "professional_services", "import"]
+    """El tipo de operación de la DIOT: goods_sale (02), professional_services (03) o import (07)."""
+    rfc: str | None
+    """Su RFC en México, o null."""
+    digital_services: bool
+    """Plataforma de servicios digitales inscrita en el RFC: el IVA de su comprobante se acredita."""
+    account: str | None
+    """La cuenta en que se registran sus operaciones; null: Gastos sin categoría."""
+
+
+class ForeignOperationGoods(TypedDict):
+    """Bienes tangibles importados."""
+    value: float
+    """El valor, sin IVA."""
+    returns: float
+    """Devoluciones, descuentos y bonificaciones."""
+    iva: float
+    """El IVA pagado."""
+    iva_not_creditable: float
+    """La parte de ese IVA que no se acredita."""
+
+
+class ForeignOperationServices(TypedDict):
+    """Servicios e intangibles."""
+    value: float
+    """El valor, sin IVA."""
+    returns: float
+    """Devoluciones, descuentos y bonificaciones."""
+    iva: float
+    """El IVA pagado."""
+    iva_not_creditable: float
+    """La parte de ese IVA que no se acredita."""
+
+
+class ForeignOperationOriginalAmountsGoods(TypedDict):
+    """Bienes tangibles importados."""
+    value: float
+    """El valor, sin IVA."""
+    returns: float
+    """Devoluciones, descuentos y bonificaciones."""
+    iva: float
+    """El IVA pagado."""
+    iva_not_creditable: float
+    """La parte de ese IVA que no se acredita."""
+
+
+class ForeignOperationOriginalAmountsServices(TypedDict):
+    """Servicios e intangibles."""
+    value: float
+    """El valor, sin IVA."""
+    returns: float
+    """Devoluciones, descuentos y bonificaciones."""
+    iva: float
+    """El IVA pagado."""
+    iva_not_creditable: float
+    """La parte de ese IVA que no se acredita."""
+
+
+class ForeignOperationOriginalAmounts(TypedDict):
+    goods: ForeignOperationOriginalAmountsGoods
+    """Bienes tangibles importados."""
+    services: ForeignOperationOriginalAmountsServices
+    """Servicios e intangibles."""
+    exempt: float
+    """Importaciones exentas."""
+    not_subject: float
+    """Actos no objeto del IVA."""
+
+
+class ForeignOperation(TypedDict):
+    """Lo que un emisor pagó en un mes a un proveedor extranjero: entra a su DIOT, su IVA, su ISR y su contabilidad."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["foreign_operation"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor que la pagó y la declara."""
+    supplier: str
+    """El proveedor extranjero (fsu_…)."""
+    month: str
+    """El mes en que se pagó (AAAA-MM)."""
+    goods: ForeignOperationGoods
+    """Bienes tangibles importados."""
+    services: ForeignOperationServices
+    """Servicios e intangibles."""
+    exempt: float
+    """Importaciones exentas."""
+    not_subject: float
+    """Actos no objeto del IVA."""
+    currency: str
+    """La moneda en que se capturó. Los importes de arriba siempre son pesos."""
+    exchange_rate: float | None
+    """Pesos por unidad; null en pesos."""
+    paid_on: str | None
+    """El día en que se pagó; null en pesos."""
+    original_amounts: ForeignOperationOriginalAmounts | None
+    """Los importes en su moneda, como se capturaron; null en pesos."""
+    note: str | None
+    """Su nota, o null."""
+
+
+class MaterialityEvidenceRequest(TypedDict):
+    """Una solicitud de evidencia a un proveedor, que la contesta en su portal."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["materiality_evidence_request"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor que recibió las facturas."""
+    supplier_tax_id: str
+    """El RFC del proveedor."""
+    invoices: list[str]
+    """Los UUID de las facturas."""
+    kinds: list[Literal["contract", "delivery", "photo", "payment"]]
+    """Qué se le pidió: contract, delivery, photo o payment."""
+    note: str | None
+    """El mensaje al proveedor, o null."""
+    emailed: bool
+    """true: también salió por correo. false: solo está en su portal (no tiene correo registrado, o es de pruebas)."""
+
+
 class FxRevaluationCurrenciesItem(TypedDict):
     currency: str
     """Moneda, clave ISO 4217 de c_Moneda (MXN, USD, EUR…). Por omisión MXN."""
@@ -13375,6 +14041,8 @@ class FxRevaluation(TypedDict):
     """Sus cuentas de banco en otra moneda: statement_balance (el saldo del último estado de cuenta al cierre, en su moneda, o null si no hay), statement_date y book_balance (lo que sus libros traen en pesos antes de la revaluación). La diferencia contra statement_balance × el tipo de cambio de cierre va a Utilidad o Pérdida cambiaria."""
     manual_entry: str | None
     """La póliza de revaluación (mje_…) si ya se registró, o null. Es una póliza a mano de tipo adjustment con reverse_next_month."""
+    outdated: bool
+    """true si la póliza registrada ya no coincide con las facturas pendientes y los saldos de banco al cierre, por ejemplo porque después se canceló una factura. Regístrela de nuevo, o quítela si ya no queda nada que revaluar."""
 
 
 class PayrollProvisionCalculated(TypedDict):
@@ -14063,7 +14731,7 @@ class AnnualReturnLimit78bPendingDeductionsItem(TypedDict):
     updated_to: str
     """AAAA-MM de su última actualización."""
     factor: float
-    """El factor de actualización hasta junio del año (artículo 57, cuarto párrafo; CFF 17-A), al diezmilésimo y nunca menor que 1; 1 si el año no aplica nada."""
+    """El factor de actualización hasta junio del año (artículo 57, cuarto párrafo, o 109, fracción I; CFF 17-A), al diezmilésimo y nunca menor que 1; 1 si el año no aplica nada."""
     updated_amount: float
     """amount por factor."""
     applied: float
@@ -14129,7 +14797,7 @@ class AnnualReturnLossesRowsItem(TypedDict):
     updated_to: str
     """AAAA-MM de su última actualización."""
     factor: float
-    """El factor de actualización hasta junio del año (artículo 57, cuarto párrafo; CFF 17-A), al diezmilésimo y nunca menor que 1; 1 si el año no aplica nada."""
+    """El factor de actualización hasta junio del año (artículo 57, cuarto párrafo, o 109, fracción I; CFF 17-A), al diezmilésimo y nunca menor que 1; 1 si el año no aplica nada."""
     updated_amount: float
     """amount por factor."""
     applied: float
@@ -14166,6 +14834,100 @@ class AnnualReturnPtu(TypedDict):
     """El 10% para los trabajadores."""
 
 
+class AnnualReturnForeignTaxCountriesItem(TypedDict):
+    country: str
+    """El país."""
+    income: float
+    """Los ingresos de ese país."""
+    deductions: float
+    """Las deducciones de ese ingreso, con la parte proporcional de las comunes."""
+    tax_profit: float
+    """income menos deductions."""
+    tax_paid: float
+    """El ISR retenido o pagado allá."""
+    limit: float
+    """El 30% de tax_profit: hasta ahí se acredita tax_paid (artículo 5, sexto párrafo)."""
+    corporate_tax: float
+    """El ISR de las sociedades extranjeras que corresponde a sus dividendos, que también es ingreso acumulable."""
+    corporate_tax_limit: float
+    """El límite de corporate_tax: el 30% del dividendo más ese ISR, menos lo acreditable de tax_paid (artículo 5, séptimo párrafo)."""
+    creditable: float
+    """Lo que queda dentro de los límites."""
+    not_creditable: float
+    """Lo que pasa de los límites."""
+
+
+class AnnualReturnForeignTaxPendingItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que quedaba, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+    factor: float
+    """El factor de actualización hasta junio del año (artículo 57, cuarto párrafo, o 109, fracción I; CFF 17-A), al diezmilésimo y nunca menor que 1; 1 si el año no aplica nada."""
+    updated_amount: float
+    """amount por factor."""
+    applied: float
+    """Lo aplicado este año."""
+    remaining: float
+    """Lo que queda para los años siguientes."""
+    remaining_updated_to: str
+    """AAAA-MM hasta el que está remaining."""
+    last_year: int
+    """El último ejercicio en que se puede aplicar."""
+    expired: bool
+    """true si pasó su plazo: se perdió."""
+    estimated: bool
+    """true si algún INPC aún no se publica."""
+
+
+class AnnualReturnForeignTax(TypedDict):
+    """El ISR pagado en el extranjero (artículo 5), capturado con foreign_tax."""
+    credited: float
+    """Lo acreditado contra el ISR del ejercicio, con lo pendiente de años anteriores; ya restado en balance."""
+    not_creditable: float
+    """Lo que pasa de los límites: no se acredita ni se deduce, y resta de la utilidad fiscal neta (artículo 77)."""
+    countries: list[AnnualReturnForeignTaxCountriesItem]
+    """Un renglón por país: el límite de uno no se usa en otro."""
+    pending: list[AnnualReturnForeignTaxPendingItem]
+    """Lo pendiente de los diez ejercicios anteriores."""
+    notices: list[str]
+    """Los requisitos y lo que revisar."""
+
+
+class AnnualReturnAmendment(TypedDict):
+    paid: float
+    """El ISR ya pagado con las declaraciones anteriores."""
+    refunded: float
+    """El saldo a favor ya devuelto o compensado."""
+    difference: float
+    """balance menos paid más refunded. Positivo: por pagar, más actualización y recargos desde el vencimiento de la anual (CFF, artículos 17-A y 21). Negativo: a favor."""
+
+
+class AnnualReturnLatePayment(TypedDict):
+    due_date: str
+    """El día en que venció la anual (AAAA-MM-DD)."""
+    payment_date: str
+    """El payment_date que mandó."""
+    amount: float
+    """El impuesto que falta pagar; en una complementaria, la diferencia contra lo ya pagado."""
+    inflation_factor: float
+    """INPC del mes anterior al del pago entre el del mes anterior al del vencimiento, al diezmilésimo y nunca menor que 1 (artículo 17-A del CFF). Si ese INPC no se ha publicado, el último publicado."""
+    inflation_adjustment: float
+    """La actualización de amount."""
+    months: int
+    """Los meses o fracciones de retraso, hasta 60 (cinco años)."""
+    surcharge_rate: float
+    """La suma de las tasas de cada mes: 0.0147 hasta 2025 y 0.0207 desde 2026 (artículo 21 del CFF y Ley de Ingresos)."""
+    surcharges: float
+    """Los recargos sobre el monto actualizado."""
+    total: float
+    """amount más la actualización y los recargos."""
+    refund_to_return: float
+    """En una complementaria, lo que le devolvieron o compensó de más. No está en total: sus recargos corren desde el día de esa devolución (artículo 22 del CFF)."""
+
+
 class AnnualReturnTaxIncentivesAdditionalDeductionsRowsItem(TypedDict):
     key: Literal["disabled_workers", "senior_workers", "training", "innovation", "books"]
     """El archivo .key en base64 (puede traer el prefijo data:)."""
@@ -14190,13 +14952,13 @@ class AnnualReturnTaxIncentivesAdditionalDeductionsRowsItem(TypedDict):
 class AnnualReturnTaxIncentivesAdditionalDeductions(TypedDict):
     """Deducciones adicionales aplicadas antes de la PTU."""
     cap: float
-    """Hasta cuánto se aplican: los ingresos acumulables menos las deducciones autorizadas (0 si no hay utilidad)."""
+    """Hasta cuánto se aplican las de Plan México (training, innovation): los ingresos acumulables menos las deducciones autorizadas y las demás de esta lista, que no tienen tope (0 si no queda diferencia)."""
     total: float
     """Total en la moneda del comprobante (Total)."""
     applied: float
     """Lo restado de la utilidad antes de la PTU."""
     not_applied: float
-    """Lo que no cupo; no pasa a otros ejercicios."""
+    """Lo de Plan México que no cupo en cap; no pasa a otros ejercicios."""
     rows: list[AnnualReturnTaxIncentivesAdditionalDeductionsRowsItem]
     """Cada deducción adicional capturada."""
 
@@ -14434,6 +15196,15 @@ class AnnualReturnNextYearPendingDeductionsItem(TypedDict):
     """AAAA-MM de su última actualización."""
 
 
+class AnnualReturnNextYearForeignTaxItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+
+
 class AnnualReturnNextYearTaxCreditsItem(TypedDict):
     article: Literal["189", "190", "202", "203", "204"]
     """El artículo de la LISR: 189 (cine), 190 (teatro, artes, música, obras literarias), 202 (investigación y desarrollo de tecnología), 203 (deporte de alto rendimiento) o 204 (equipos de alimentación para vehículos eléctricos)."""
@@ -14449,6 +15220,8 @@ class AnnualReturnNextYear(TypedDict):
     """Las pérdidas que quedan."""
     pending_deductions: list[AnnualReturnNextYearPendingDeductionsItem]
     """Las deducciones pendientes del artículo 78-B."""
+    foreign_tax: list[AnnualReturnNextYearForeignTaxItem]
+    """El ISR del extranjero dentro del límite que queda por acreditar, hasta diez ejercicios."""
     tax_credits: list[AnnualReturnNextYearTaxCreditsItem]
     """Lo que queda de los créditos del Título VII."""
     prior_year_income_tax: float
@@ -14592,6 +15365,45 @@ class AnnualReturnCapturedTaxIncentives(TypedDict):
     """ISR causado del ejercicio inmediato anterior, tope del 10% para los créditos de los artículos 189, 190 y 203."""
 
 
+class AnnualReturnCapturedForeignTaxCountriesItem(TypedDict):
+    country: str
+    """El país."""
+    income: float
+    """Los ingresos de ese país."""
+    deductions: float
+    """Las deducciones solo de ese ingreso."""
+    shared_deductions: float
+    """Las deducciones comunes con otros ingresos."""
+    tax_paid: float
+    """El ISR retenido o pagado allá."""
+    corporate_tax: float
+    """El ISR de las sociedades extranjeras que corresponde a sus dividendos, que también es ingreso acumulable."""
+
+
+class AnnualReturnCapturedForeignTaxPendingItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+
+
+class AnnualReturnCapturedForeignTax(TypedDict):
+    """El ISR pagado en el extranjero capturado."""
+    countries: list[AnnualReturnCapturedForeignTaxCountriesItem]
+    """Los renglones capturados."""
+    pending: list[AnnualReturnCapturedForeignTaxPendingItem]
+    """Lo pendiente de años anteriores."""
+
+
+class AnnualReturnCapturedAmendment(TypedDict):
+    paid: float
+    """El ISR ya pagado con las declaraciones anteriores."""
+    refunded: float
+    """El saldo a favor ya devuelto o compensado."""
+
+
 class AnnualReturnCaptured(TypedDict):
     """Lo capturado con POST /v1/accounting/annual_returns/{year}."""
     losses: list[AnnualReturnCapturedLossesItem]
@@ -14610,6 +15422,10 @@ class AnnualReturnCaptured(TypedDict):
     """La captura guardada de cuentas fiscales (CUFIN, CUCA, movimientos e ISR del artículo 10 pendiente)."""
     tax_incentives: AnnualReturnCapturedTaxIncentives
     """Los estímulos fiscales capturados para el ejercicio."""
+    foreign_tax: AnnualReturnCapturedForeignTax
+    """El ISR pagado en el extranjero capturado."""
+    amendment: AnnualReturnCapturedAmendment | None
+    """Lo capturado de las declaraciones anteriores del ejercicio; null si es la normal."""
 
 
 class AnnualReturn(TypedDict):
@@ -14634,6 +15450,8 @@ class AnnualReturn(TypedDict):
     """Los ingresos acumulables."""
     nominal_income: float
     """Los ingresos nominales del artículo 14: los acumulables sin el ajuste anual por inflación acumulable."""
+    credit_notes: float
+    """Las notas de crédito emitidas en el ejercicio, sin las que aplican un anticipo: no bajan `taxable_income` y ya están en `deductions` (artículo 25, fracción I)."""
     deductions: float
     """Las deducciones autorizadas, después del límite del artículo 78-B."""
     subject_to_78a: bool
@@ -14664,6 +15482,8 @@ class AnnualReturn(TypedDict):
     """El ISR que le retuvieron."""
     balance: float
     """Positivo: ISR a cargo. Negativo: saldo a favor."""
+    notices: list[str]
+    """Lo que sus libros sugieren revisar antes de declarar, en español: compras deducidas sin inventario final, ISR retenido por el banco sin constancia, anticipos a socios sin capturar, donativos o activos fijos vendidos. No cambia ningún importe. Vacío si no hay nada."""
     profit_ratio: float | None
     """El coeficiente de utilidad para los pagos provisionales del año siguiente (artículo 14), al diezmilésimo. null sin utilidad fiscal: se usa el del último ejercicio que la tuvo, de hasta cinco años atrás. De 2027 a 2030 la utilidad fiscal con que se calcula suma la deducción inmediata del Plan México (immediate_deduction)."""
     immediate_deduction: float
@@ -14674,6 +15494,12 @@ class AnnualReturn(TypedDict):
     """La base de la PTU."""
     dividend_tax_credited: float
     """El ISR del artículo 10 (dividendos que no salieron de la CUFIN, de este año y los dos anteriores) acreditado contra el ISR del ejercicio; ya restado en balance."""
+    foreign_tax: AnnualReturnForeignTax
+    """El ISR pagado en el extranjero (artículo 5), capturado con foreign_tax."""
+    amendment: AnnualReturnAmendment | None
+    """Si es una declaración complementaria (CFF, artículo 32), la diferencia con lo ya pagado; null si es la normal."""
+    late_payment: AnnualReturnLatePayment | None
+    """Lo que se paga el día payment_date si la anual ya venció; null sin payment_date, a tiempo o sin saldo a cargo. Es un estimado: el portal del SAT da la cifra final."""
     tax_incentives: AnnualReturnTaxIncentives
     """Los estímulos fiscales capturados con tax_incentives: deducciones adicionales (LISR art. 186, Plan México, LIF 2026 art. 20 apartado A fr. VIII), estímulos de la LIF acreditables contra el ISR del ejercicio y créditos del Título VII."""
     net_tax_profit: AnnualReturnNetTaxProfit
@@ -14761,6 +15587,115 @@ class IndividualAnnualReturnChaptersItem(TypedDict):
     """De dónde sale cada cifra."""
 
 
+class IndividualAnnualReturnAssetSaleCalculationsItemPartsLand(TypedDict):
+    """El terreno."""
+    gain: float
+    """Su ganancia; negativa si es pérdida."""
+    years_held: int
+    """Años completos, al menos 1."""
+
+
+class IndividualAnnualReturnAssetSaleCalculationsItemPartsConstruction(TypedDict):
+    """La construcción, con las mejoras."""
+    gain: float
+    """Su ganancia; negativa si es pérdida."""
+    years_held: int
+    """Años completos, al menos 1."""
+
+
+class IndividualAnnualReturnAssetSaleCalculationsItemParts(TypedDict):
+    land: IndividualAnnualReturnAssetSaleCalculationsItemPartsLand
+    """El terreno."""
+    construction: IndividualAnnualReturnAssetSaleCalculationsItemPartsConstruction
+    """La construcción, con las mejoras."""
+
+
+class IndividualAnnualReturnAssetSaleCalculationsItem(TypedDict):
+    exempt: float
+    """La parte del precio exenta: la casa habitación, hasta 700,000 UDIS (artículo 93, fracción XIX, inciso a)."""
+    taxable_price: float
+    """La parte gravada del precio."""
+    updated_cost: float
+    """El costo de adquisición actualizado; si es un inmueble, al menos el 10% del precio."""
+    minimum_cost_applied: bool
+    """Se usó el mínimo del 10% del precio."""
+    updated_improvements: float
+    """Mejoras y construcción posterior a la compra, actualizadas."""
+    updated_expenses: float
+    """Gastos de compra, actualizados, y gastos de venta."""
+    deductions: float
+    """La parte de lo anterior que se resta del precio gravado."""
+    gain: float
+    """La ganancia; negativa si es pérdida."""
+    years_held: int
+    """Años completos entre la compra y la venta, al menos 1."""
+    parts: IndividualAnnualReturnAssetSaleCalculationsItemParts | None
+    """Terreno y construcción por separado, si se construyó después de comprar (artículo 200 del Reglamento); null si no."""
+    accumulable: float
+    """Lo que se suma a los demás ingresos del año: la ganancia entre los años, hasta 20 (artículo 120)."""
+    inflation_factor: float
+    """El factor de actualización desde el mes de compra."""
+    notices: list[str]
+    """Lo que hay que revisar, en español."""
+
+
+class IndividualAnnualReturnBusinessLossesRowsItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que quedaba, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+    factor: float
+    """El factor de actualización hasta junio del año (artículo 57, cuarto párrafo, o 109, fracción I; CFF 17-A), al diezmilésimo y nunca menor que 1; 1 si el año no aplica nada."""
+    updated_amount: float
+    """amount por factor."""
+    applied: float
+    """Lo aplicado este año."""
+    remaining: float
+    """Lo que queda para los años siguientes."""
+    remaining_updated_to: str
+    """AAAA-MM hasta el que está remaining."""
+    last_year: int
+    """El último ejercicio en que se puede aplicar."""
+    expired: bool
+    """true si pasó su plazo: se perdió."""
+    estimated: bool
+    """true si algún INPC aún no se publica."""
+
+
+class IndividualAnnualReturnBusinessLossesNewLoss(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+
+
+class IndividualAnnualReturnBusinessLossesNextYearItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+
+
+class IndividualAnnualReturnBusinessLosses(TypedDict):
+    """Las pérdidas fiscales de la actividad empresarial y profesional (artículo 109, fracción I)."""
+    applied: float
+    """Lo que se restó este año."""
+    remaining: float
+    """Lo que queda de los años anteriores después de este."""
+    rows: list[IndividualAnnualReturnBusinessLossesRowsItem]
+    """Cada pérdida de prior_losses_by_year y lo que este año hizo con ella; vacío si solo hay un monto sin año."""
+    new_loss: IndividualAnnualReturnBusinessLossesNewLoss | None
+    """La pérdida de este año, actualizada de julio a diciembre; null si no hubo."""
+    next_year: list[IndividualAnnualReturnBusinessLossesNextYearItem]
+    """Con lo que empieza el año siguiente, sin las que ya vencen. carry_forward lo pone ahí."""
+
+
 class IndividualAnnualReturnPersonalDeductionsSourcesItem(TypedDict):
     description: str
     """Descripción."""
@@ -14813,6 +15748,42 @@ class IndividualAnnualReturnInstallments(TypedDict):
     """El factor de la regla 3.17.3."""
 
 
+class IndividualAnnualReturnAmendedReturn(TypedDict):
+    previously_paid: float
+    """El ISR que ya pagó con la declaración que corrige."""
+    previously_refunded: float
+    """El saldo a favor de esa declaración que ya le devolvieron o compensó."""
+    remaining_due: float
+    """Lo que falta pagar, antes de actualización y recargos: balance_due más el ISR definitivo que se paga con la anual y lo devuelto de más, menos previously_paid."""
+    overpaid: float
+    """Lo que pagó de más, que puede pedir como pago de lo indebido (artículo 22 del CFF)."""
+    remaining_in_favor: float
+    """De balance_in_favor, lo que aún no le devuelven ni ha compensado."""
+
+
+class IndividualAnnualReturnLatePayment(TypedDict):
+    due_date: str
+    """El día en que venció la anual (AAAA-MM-DD)."""
+    payment_date: str
+    """El payment_date que mandó."""
+    amount: float
+    """El impuesto que falta pagar; en una complementaria, la diferencia contra lo ya pagado."""
+    inflation_factor: float
+    """INPC del mes anterior al del pago entre el del mes anterior al del vencimiento, al diezmilésimo y nunca menor que 1 (artículo 17-A del CFF). Si ese INPC no se ha publicado, el último publicado."""
+    inflation_adjustment: float
+    """La actualización de amount."""
+    months: int
+    """Los meses o fracciones de retraso, hasta 60 (cinco años)."""
+    surcharge_rate: float
+    """La suma de las tasas de cada mes: 0.0147 hasta 2025 y 0.0207 desde 2026 (artículo 21 del CFF y Ley de Ingresos)."""
+    surcharges: float
+    """Los recargos sobre el monto actualizado."""
+    total: float
+    """amount más la actualización y los recargos."""
+    refund_to_return: float
+    """En una complementaria, lo que le devolvieron o compensó de más. No está en total: sus recargos corren desde el día de esa devolución (artículo 22 del CFF)."""
+
+
 class IndividualAnnualReturnStockExchangeSourcesItem(TypedDict):
     description: str
     """Descripción."""
@@ -14856,6 +15827,29 @@ class IndividualAnnualReturnTransportFacility(TypedDict):
     """Diferencia a favor del ISR del 16%."""
 
 
+class IndividualAnnualReturnResicoLatePayment(TypedDict):
+    due_date: str
+    """El día en que venció la anual (AAAA-MM-DD)."""
+    payment_date: str
+    """El payment_date que mandó."""
+    amount: float
+    """El impuesto que falta pagar; en una complementaria, la diferencia contra lo ya pagado."""
+    inflation_factor: float
+    """INPC del mes anterior al del pago entre el del mes anterior al del vencimiento, al diezmilésimo y nunca menor que 1 (artículo 17-A del CFF). Si ese INPC no se ha publicado, el último publicado."""
+    inflation_adjustment: float
+    """La actualización de amount."""
+    months: int
+    """Los meses o fracciones de retraso, hasta 60 (cinco años)."""
+    surcharge_rate: float
+    """La suma de las tasas de cada mes: 0.0147 hasta 2025 y 0.0207 desde 2026 (artículo 21 del CFF y Ley de Ingresos)."""
+    surcharges: float
+    """Los recargos sobre el monto actualizado."""
+    total: float
+    """amount más la actualización y los recargos."""
+    refund_to_return: float
+    """En una complementaria, lo que le devolvieron o compensó de más. No está en total: sus recargos corren desde el día de esa devolución (artículo 22 del CFF)."""
+
+
 class IndividualAnnualReturnResicoSourcesItem(TypedDict):
     description: str
     """Descripción."""
@@ -14888,6 +15882,8 @@ class IndividualAnnualReturnResico(TypedDict):
     """Mes (2 a 12) a partir del cual dejó RESICO durante el año, o null si siguió en RESICO (artículo 113-E, tercer párrafo; artículo 113-I)."""
     prior_months_final: bool
     """Al salir de RESICO: true si los pagos de los meses en RESICO quedan definitivos (regla 3.13.5, fr. I; ley desde 2027); false si se recalcula el año completo acreditando lo pagado (fr. II)."""
+    late_payment: IndividualAnnualReturnResicoLatePayment | None
+    """Lo que se paga el día payment_date si la anual ya venció; null sin payment_date, a tiempo o sin saldo a cargo. Es un estimado: el portal del SAT da la cifra final."""
     sources: list[IndividualAnnualReturnResicoSourcesItem]
     """De dónde sale cada cifra."""
 
@@ -14945,6 +15941,10 @@ class IndividualAnnualReturn(TypedDict):
     """true si la regla 3.17.11 de la RMF lo releva: un patrón, intereses de hasta 20,000 y sin ISR a cargo."""
     chapters: list[IndividualAnnualReturnChaptersItem]
     """Los capítulos de ingresos."""
+    asset_sale_calculations: list[IndividualAnnualReturnAssetSaleCalculationsItem | None]
+    """El cálculo de cada venta de asset_sales, en el mismo orden; null en la que no lleva calculation. gain y years_held capturados se usan en lugar de los calculados."""
+    business_losses: IndividualAnnualReturnBusinessLosses
+    """Las pérdidas fiscales de la actividad empresarial y profesional (artículo 109, fracción I)."""
     total_income: float
     """Todos los ingresos, exentos incluidos: la base del tope de 15% del artículo 151."""
     taxable_income: float
@@ -14973,6 +15973,10 @@ class IndividualAnnualReturn(TypedDict):
     """A favor: solo hasta el ISR pagado o retenido (artículo 152)."""
     installments: IndividualAnnualReturnInstallments | None
     """Las parcialidades de la regla 3.17.3 de la RMF, si las pidió."""
+    amended_return: IndividualAnnualReturnAmendedReturn | None
+    """La complementaria contra la declaración que corrige (artículo 32 del CFF), si capturó lo ya pagado o devuelto. balance_due y balance_in_favor no cambian."""
+    late_payment: IndividualAnnualReturnLatePayment | None
+    """Lo que se paga el día payment_date si la anual ya venció; null sin payment_date, a tiempo o sin saldo a cargo. Es un estimado: el portal del SAT da la cifra final."""
     stock_exchange: IndividualAnnualReturnStockExchange | None
     """Acciones vendidas en bolsa o mercado reconocido (art. 129), si las capturó o hay constancia."""
     transport_facility: IndividualAnnualReturnTransportFacility | None
@@ -14989,8 +15993,249 @@ class IndividualAnnualReturn(TypedDict):
     captured: IndividualAnnualReturnCapture
 
 
+class IndividualAnnualReturnCarryForwardLossesItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+
+
+class IndividualAnnualReturnCarryForward(TypedDict):
+    """Lo que pasó al año siguiente de la declaración anual de una persona física."""
+    object: Literal["individual_annual_return_carry_forward"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor."""
+    year: int
+    """El ejercicio del que salen."""
+    to_year: int
+    """El ejercicio al que pasan."""
+    losses: list[IndividualAnnualReturnCarryForwardLossesItem]
+    """Las pérdidas que pasaron."""
+    total_losses: float
+    """La suma de las pérdidas que pasaron."""
+    provisional_payments_updated: bool
+    """true si se pusieron en los pagos provisionales del año siguiente (no tenían pérdidas en Impuestos)."""
+
+
+class ResicoAnnualReturnGeneralRegimeInventory(TypedDict):
+    """El inventario que traía del régimen general y se deduce conforme se vende (transitorio 2022, fracción V, y regla 3.13.35 de la RMF 2026)."""
+    pending: float
+    """Lo pendiente de deducir al empezar el año."""
+    deducted: float
+    """Lo que se dedujo este año por lo vendido, ya sumado en deductions."""
+    remaining: float
+    """Lo que pasa al año siguiente."""
+
+
+class ResicoAnnualReturnPriorLossesItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que quedaba, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+    factor: float
+    """El factor de actualización hasta junio del año (artículo 57, cuarto párrafo, o 109, fracción I; CFF 17-A), al diezmilésimo y nunca menor que 1; 1 si el año no aplica nada."""
+    updated_amount: float
+    """amount por factor."""
+    applied: float
+    """Lo aplicado este año."""
+    remaining: float
+    """Lo que queda para los años siguientes."""
+    remaining_updated_to: str
+    """AAAA-MM hasta el que está remaining."""
+    last_year: int
+    """El último ejercicio en que se puede aplicar."""
+    expired: bool
+    """true si pasó su plazo: se perdió."""
+    estimated: bool
+    """true si algún INPC aún no se publica."""
+
+
+class ResicoAnnualReturnNewLoss(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+
+
+class ResicoAnnualReturnLatePayment(TypedDict):
+    due_date: str
+    """El día en que venció la anual (AAAA-MM-DD)."""
+    payment_date: str
+    """El payment_date que mandó."""
+    amount: float
+    """El impuesto que falta pagar; en una complementaria, la diferencia contra lo ya pagado."""
+    inflation_factor: float
+    """INPC del mes anterior al del pago entre el del mes anterior al del vencimiento, al diezmilésimo y nunca menor que 1 (artículo 17-A del CFF). Si ese INPC no se ha publicado, el último publicado."""
+    inflation_adjustment: float
+    """La actualización de amount."""
+    months: int
+    """Los meses o fracciones de retraso, hasta 60 (cinco años)."""
+    surcharge_rate: float
+    """La suma de las tasas de cada mes: 0.0147 hasta 2025 y 0.0207 desde 2026 (artículo 21 del CFF y Ley de Ingresos)."""
+    surcharges: float
+    """Los recargos sobre el monto actualizado."""
+    total: float
+    """amount más la actualización y los recargos."""
+    refund_to_return: float
+    """En una complementaria, lo que le devolvieron o compensó de más. No está en total: sus recargos corren desde el día de esa devolución (artículo 22 del CFF)."""
+
+
+class ResicoAnnualReturnNetTaxProfit(TypedDict):
+    """La utilidad fiscal neta del ejercicio (artículo 77, vía artículo 213)."""
+    non_deductibles: float
+    """La nómina exenta no deducible más non_deductible_expenses."""
+    dividend_tax_reduction: float
+    """Lo que resta por el ISR de dividendos acreditado (artículo 10, segundo párrafo)."""
+    amount: float
+    """La utilidad fiscal neta; negativa, disminuye la CUFIN."""
+
+
+class ResicoAnnualReturnTaxAccountsOpening(TypedDict):
+    """Los saldos al inicio del año."""
+    cufin: float
+    """La CUFIN de 2014 en adelante."""
+    cufin_2013: float
+    """La CUFIN hasta 2013."""
+    cuca: float
+    """La cuenta de capital de aportación."""
+    cufin_updated_to: str
+    """AAAA-MM de la última actualización de la CUFIN."""
+    cuca_updated_to: str
+    """AAAA-MM de la última actualización de la CUCA."""
+
+
+class ResicoAnnualReturnTaxAccountsMovementsItemBalances(TypedDict):
+    """Los saldos después del movimiento."""
+    cufin: float
+    """La CUFIN de 2014 en adelante."""
+    cufin_2013: float
+    """La CUFIN hasta 2013."""
+    cuca: float
+    """La cuenta de capital de aportación."""
+    cufin_updated_to: str
+    """AAAA-MM de la última actualización de la CUFIN."""
+    cuca_updated_to: str
+    """AAAA-MM de la última actualización de la CUCA."""
+
+
+class ResicoAnnualReturnTaxAccountsMovementsItem(TypedDict):
+    date: str
+    """El día del movimiento."""
+    type: Literal["dividend_paid", "dividend_received", "capital_contribution", "capital_reduction"]
+    """El tipo de movimiento."""
+    amount: float
+    """Lo pagado, recibido o aportado."""
+    account: Literal["cufin", "cufin_2013"]
+    """De qué CUFIN sale primero."""
+    individual: bool
+    """true si es a una persona física o del extranjero."""
+    shares: float | None
+    """capital_reduction: las acciones reembolsadas capturadas."""
+    total_shares: float | None
+    """capital_reduction: el total de acciones capturado a la fecha del movimiento."""
+    equity: float | None
+    """capital_reduction: el capital contable actualizado capturado (artículo 78, fracción II)."""
+    factor: float
+    """El factor con que se actualizó la cuenta al mes del movimiento (artículos 77 y 78)."""
+    estimated: bool
+    """true si algún INPC aún no se publica."""
+    distributed_profit: float
+    """La utilidad distribuida: el dividendo, o la del artículo 78 en un reembolso."""
+    from_cufin: float
+    """Lo que sale de la CUFIN de 2014 en adelante."""
+    from_cufin_2013: float
+    """Lo que sale de la CUFIN hasta 2013."""
+    not_from_cufin: float
+    """Lo que no sale de la CUFIN: paga el ISR del artículo 10."""
+    dividend_tax: float
+    """El ISR del artículo 10: not_from_cufin × 1.4286 × 30%."""
+    dividend_tax_due: str | None
+    """El día 17 del mes siguiente, cuando se entera (artículo 10)."""
+    dividend_tax_paid_on: str | None
+    """Fecha en que efectivamente se pagó el ISR del artículo 10, si se capturó distinta a date."""
+    dividend_tax_payment_year: int | None
+    """Ejercicio en que se pagó el ISR del artículo 10 y a partir del cual es acreditable (artículo 10, fracción I)."""
+    withholding: float
+    """El 10% a retener a una persona física (artículo 140), sobre lo de 2014 en adelante."""
+    cuca_per_share: float | None
+    """capital_reduction: la CUCA por acción a esa fecha."""
+    from_cuca: float
+    """capital_reduction: lo que sale de la CUCA."""
+    distributed_profit_fraction_i: float
+    """capital_reduction: la utilidad distribuida de la fracción I."""
+    distributed_profit_fraction_ii: float
+    """capital_reduction: la de la fracción II, que después cuenta como aportación."""
+    balances: ResicoAnnualReturnTaxAccountsMovementsItemBalances
+    """Los saldos después del movimiento."""
+
+
+class ResicoAnnualReturnTaxAccountsYearEnd(TypedDict):
+    """Los saldos al 31 de diciembre, actualizados y con la utilidad fiscal neta del año."""
+    cufin: float
+    """La CUFIN de 2014 en adelante."""
+    cufin_2013: float
+    """La CUFIN hasta 2013."""
+    cuca: float
+    """La cuenta de capital de aportación."""
+    cufin_updated_to: str
+    """AAAA-MM de la última actualización de la CUFIN."""
+    cuca_updated_to: str
+    """AAAA-MM de la última actualización de la CUCA."""
+
+
+class ResicoAnnualReturnTaxAccountsNextYearPendingDividendTaxItem(TypedDict):
+    year: int
+    """El año en que se pagó."""
+    amount: float
+    """Lo que falta acreditar."""
+
+
+class ResicoAnnualReturnTaxAccountsNextYearNegativeNetTaxProfit(TypedDict):
+    amount: float
+    """Lo que falta disminuir."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+
+
+class ResicoAnnualReturnTaxAccountsNextYear(TypedDict):
+    """Lo que pasa al año siguiente además de los saldos."""
+    pending_dividend_tax: list[ResicoAnnualReturnTaxAccountsNextYearPendingDividendTaxItem]
+    """El ISR del artículo 10 que se acredita en los años siguientes (fracción I)."""
+    negative_net_tax_profit: ResicoAnnualReturnTaxAccountsNextYearNegativeNetTaxProfit | None
+    """Una utilidad fiscal neta negativa que la CUFIN no alcanzó (artículo 77, quinto párrafo)."""
+
+
+class ResicoAnnualReturnTaxAccounts(TypedDict):
+    """La CUFIN (artículo 77) y la CUCA (artículo 78) del año, con sus dividendos y movimientos de capital."""
+    opening_missing: bool
+    """true si no se han capturado los saldos al cierre del año anterior: se calcula desde cero."""
+    opening: ResicoAnnualReturnTaxAccountsOpening
+    """Los saldos al inicio del año."""
+    movements: list[ResicoAnnualReturnTaxAccountsMovementsItem]
+    """Cada movimiento del año, en orden de fecha."""
+    dividend_tax: float
+    """El ISR del artículo 10 de los movimientos del año."""
+    dividend_tax_paid_in_year: float
+    """El ISR del artículo 10 pagado en este ejercicio y acreditable contra el ISR del año (artículo 10, fracción I)."""
+    year_end: ResicoAnnualReturnTaxAccountsYearEnd
+    """Los saldos al 31 de diciembre, actualizados y con la utilidad fiscal neta del año."""
+    negative_net_tax_profit_applied: float
+    """Lo que una utilidad fiscal neta negativa de años anteriores restó a la de este año."""
+    next_year: ResicoAnnualReturnTaxAccountsNextYear
+    """Lo que pasa al año siguiente además de los saldos."""
+
+
 class ResicoAnnualReturnLinesItem(TypedDict):
-    key: Literal["income", "deductions", "profit_sharing", "tax_profit", "prior_losses_applied", "tax_result", "income_tax", "dividend_tax_credit", "foreign_tax_credit", "provisional_payments", "withholdings"]
+    key: Literal["income", "deductions", "general_regime_inventory", "profit_sharing", "tax_profit", "prior_losses_applied", "tax_result", "income_tax", "dividend_tax_credit", "foreign_tax_credit", "provisional_payments", "withholdings"]
     """El archivo .key en base64 (puede traer el prefijo data:)."""
     concept: str
     """Concepto del pago (ConceptoPago), c_TipoContribuyenteSujetoRetencion."""
@@ -15000,12 +16245,82 @@ class ResicoAnnualReturnLinesItem(TypedDict):
     """El artículo de la Ley del ISR."""
 
 
+class ResicoAnnualReturnCapturedLossesItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+
+
+class ResicoAnnualReturnCapturedTaxAccountsOpening(TypedDict):
+    cufin: float
+    """La CUFIN de 2014 en adelante."""
+    cufin_2013: float
+    """La CUFIN hasta 2013."""
+    cuca: float
+    """La cuenta de capital de aportación."""
+    cufin_updated_to: str
+    """AAAA-MM de la última actualización de la CUFIN."""
+    cuca_updated_to: str
+    """AAAA-MM de la última actualización de la CUCA."""
+
+
+class ResicoAnnualReturnCapturedTaxAccountsMovementsItem(TypedDict):
+    date: str
+    """Fecha de emisión (Fecha), hora de la Ciudad de México."""
+    type: Literal["dividend_paid", "dividend_received", "capital_contribution", "capital_reduction"]
+    """Tipo de comprobante (TipoDeComprobante): I ingreso, E egreso, P pago, T traslado, N nómina."""
+    amount: float
+    """Importe."""
+    account: Literal["cufin", "cufin_2013"]
+    """De qué CUFIN sale primero."""
+    individual: bool
+    """true si es a una persona física o del extranjero."""
+    shares: float | None
+    """capital_reduction: las acciones reembolsadas capturadas."""
+    total_shares: float | None
+    """capital_reduction: el total de acciones capturado a la fecha del movimiento."""
+    equity: float | None
+    """capital_reduction: el capital contable actualizado capturado (artículo 78, fracción II)."""
+    tax_paid_on: str | None
+    """Fecha en que efectivamente se pagó el ISR del artículo 10, si se capturó distinta a date."""
+
+
+class ResicoAnnualReturnCapturedTaxAccountsPendingDividendTaxItem(TypedDict):
+    year: int
+    """Año (Ejercicio)."""
+    amount: float
+    """Importe."""
+
+
+class ResicoAnnualReturnCapturedTaxAccounts(TypedDict):
+    """La captura guardada de cuentas fiscales (CUFIN, CUCA, movimientos e ISR del artículo 10 pendiente)."""
+    opening: ResicoAnnualReturnCapturedTaxAccountsOpening | None
+    """Los saldos iniciales de CUFIN y CUCA capturados; null si aún no se capturan."""
+    movements: list[ResicoAnnualReturnCapturedTaxAccountsMovementsItem]
+    """Los movimientos de CUFIN y CUCA capturados para el ejercicio."""
+    pending_dividend_tax: list[ResicoAnnualReturnCapturedTaxAccountsPendingDividendTaxItem]
+    """El ISR del artículo 10 pendiente de acreditar capturado."""
+
+
 class ResicoAnnualReturnCaptured(TypedDict):
     """Lo capturado con POST /v1/accounting/resico_annual_returns/{year}."""
     dividend_tax_credit: float
     """ISR acreditable por dividendos capturado (artículo 10)."""
     foreign_tax_credit: float
     """ISR acreditable pagado en el extranjero capturado (artículo 5)."""
+    losses: list[ResicoAnnualReturnCapturedLossesItem]
+    """Las pérdidas capturadas."""
+    pending_inventory: float
+    """El inventario pendiente capturado."""
+    inventory_sold: float
+    """Lo vendido este año de ese inventario."""
+    non_deductible_expenses: float
+    """Los gastos no deducibles capturados."""
+    tax_accounts: ResicoAnnualReturnCapturedTaxAccounts
+    """La captura guardada de cuentas fiscales (CUFIN, CUCA, movimientos e ISR del artículo 10 pendiente)."""
 
 
 class ResicoAnnualReturn(TypedDict):
@@ -15026,6 +16341,8 @@ class ResicoAnnualReturn(TypedDict):
     """Los ingresos cobrados en el año, sin IVA (artículo 207)."""
     deductions: float
     """Las deducciones autorizadas pagadas en el año, las inversiones con los porcientos del artículo 209 (artículos 208 a 210)."""
+    general_regime_inventory: ResicoAnnualReturnGeneralRegimeInventory
+    """El inventario que traía del régimen general y se deduce conforme se vende (transitorio 2022, fracción V, y regla 3.13.35 de la RMF 2026)."""
     profit_sharing_paid: float
     """La PTU pagada en el año (artículos 9 y 211)."""
     tax_profit: float
@@ -15033,7 +16350,11 @@ class ResicoAnnualReturn(TypedDict):
     loss: float
     """La pérdida fiscal del año: solo cuando las deducciones pasan los ingresos, más la PTU pagada (artículo 212). Se resta, actualizada, de la utilidad de los diez años siguientes (artículo 57)."""
     prior_losses_applied: float
-    """Las pérdidas de años anteriores aplicadas, las capturadas en Impuestos › ISR (artículos 57 y 212)."""
+    """Las pérdidas de años anteriores aplicadas (artículos 57 y 212): las de prior_losses o, sin ellas, el monto capturado en Impuestos › ISR, sin actualizar."""
+    prior_losses: list[ResicoAnnualReturnPriorLossesItem]
+    """Cada pérdida capturada por ejercicio con losses, actualizada y aplicada (artículo 57); vacío sin ellas."""
+    new_loss: ResicoAnnualReturnNewLoss | None
+    """La pérdida de este año actualizada al último mes del ejercicio (artículo 57), lista para el siguiente."""
     tax_result: float
     """El resultado fiscal: utilidad fiscal menos pérdidas aplicadas."""
     income_tax: float
@@ -15048,14 +16369,268 @@ class ResicoAnnualReturn(TypedDict):
     """El ISR que le retuvieron por intereses (artículos 54 y 211)."""
     balance: float
     """El ISR del ejercicio menos acreditamientos (artículo 212, fracción II), pagos provisionales y retenciones: positivo a cargo, negativo a favor."""
+    late_payment: ResicoAnnualReturnLatePayment | None
+    """Lo que se paga el día payment_date si la anual ya venció; null sin payment_date, a tiempo o sin saldo a cargo. Es un estimado: el portal del SAT da la cifra final."""
     profit_sharing_base: float
     """La renta gravable para la PTU: ingresos menos deducciones, sin restar la PTU pagada ni las pérdidas, y menos la nómina exenta no deducible por la fracción XXX del artículo 28 (artículos 9 y 212)."""
+    net_tax_profit: ResicoAnnualReturnNetTaxProfit
+    """La utilidad fiscal neta del ejercicio (artículo 77, vía artículo 213)."""
+    tax_accounts: ResicoAnnualReturnTaxAccounts
+    """La CUFIN (artículo 77) y la CUCA (artículo 78) del año, con sus dividendos y movimientos de capital."""
     lines: list[ResicoAnnualReturnLinesItem]
     """El cálculo renglón por renglón."""
     warnings: list[str]
     """Avisos: pérdidas que quedan, la pérdida del año, la base de la PTU."""
     captured: ResicoAnnualReturnCaptured
     """Lo capturado con POST /v1/accounting/resico_annual_returns/{year}."""
+
+
+class CashFlowAnnualReturnInvestments(TypedDict):
+    """La deducción de inversiones."""
+    amount: float
+    """Las inversiones que van en deductions."""
+    expensed: bool
+    """622: true si se restan completas como gasto, por no pasar del límite de ingresos de la reducción (artículo 74, fracción II, último párrafo)."""
+
+
+class CashFlowAnnualReturnPrimarySectorUnreceipted(TypedDict):
+    expenses: float
+    """Lo capturado de los tres conceptos."""
+    limit: float
+    """El 10% de los ingresos propios, hasta $800,000."""
+    deducted: float
+    """Lo que se dedujo."""
+    deducted_minor_expenses: float
+    """De deducted, los gastos menores."""
+    deducted_labor_and_feed: float
+    """De deducted, la mano de obra de eventuales y la alimentación de ganado."""
+
+
+class CashFlowAnnualReturnTransportUnreceipted(TypedDict):
+    expenses: float
+    """Los gastos capturados."""
+    limit: float
+    """El 8% de los ingresos propios, hasta $1,000,000."""
+    deducted: float
+    """Lo que se dedujo."""
+    income_tax: float
+    """El ISR definitivo del 16%, que no se acredita ni se deduce."""
+    tax_incentives: float
+    """Los estímulos de la LIF acreditados contra ese 16%."""
+    provisional_payments: float
+    """Los pagos provisionales de ese 16%."""
+    balance: float
+    """Lo que falta pagar de ese 16% (negativo si pagó de más). Va aparte del balance del ISR."""
+
+
+class CashFlowAnnualReturnNewLoss(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+
+
+class CashFlowAnnualReturnPriorLossesItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que quedaba, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+    factor: float
+    """El factor de actualización hasta junio del año (artículo 57, cuarto párrafo, o 109, fracción I; CFF 17-A), al diezmilésimo y nunca menor que 1; 1 si el año no aplica nada."""
+    updated_amount: float
+    """amount por factor."""
+    applied: float
+    """Lo aplicado este año."""
+    remaining: float
+    """Lo que queda para los años siguientes."""
+    remaining_updated_to: str
+    """AAAA-MM hasta el que está remaining."""
+    last_year: int
+    """El último ejercicio en que se puede aplicar."""
+    expired: bool
+    """true si pasó su plazo: se perdió."""
+    estimated: bool
+    """true si algún INPC aún no se publica."""
+
+
+class CashFlowAnnualReturnMembersItem(TypedDict):
+    name: str | None
+    """Su nombre, si lo capturó."""
+    type: Literal["individual", "legal_entity"]
+    """Persona física o moral."""
+    share: float
+    """Su parte de la utilidad, en porcentaje."""
+    maximum_rate: bool
+    """624: true si eligió la tasa máxima de la tarifa (artículo 72, fracción II)."""
+    taxable_profit: float
+    """Su parte de la utilidad gravable."""
+    income_tax_before_reduction: float
+    """Su ISR antes de la reducción."""
+    reduction: float
+    """622: su reducción."""
+    income_tax: float
+    """Su ISR."""
+
+
+class CashFlowAnnualReturnLinesItem(TypedDict):
+    key: Literal["income", "exempt_income", "deductions", "exempt_income_deductions", "unreceipted_deduction", "tax_profit", "profit_sharing", "prior_losses_applied", "taxable_profit", "income_tax_before_reduction", "reduction", "tax_incentives", "provisional_payments", "withholdings"]
+    """El archivo .key en base64 (puede traer el prefijo data:)."""
+    concept: str
+    """Concepto del pago (ConceptoPago), c_TipoContribuyenteSujetoRetencion."""
+    amount: float
+    """Lo que se resta va negativo."""
+    legal_basis: str
+    """El artículo o la regla."""
+
+
+class CashFlowAnnualReturnCapturedMembersItem(TypedDict):
+    name: str | None
+    """Su nombre, si lo capturó."""
+    type: Literal["individual", "legal_entity"]
+    """Persona física o moral."""
+    share: float
+    """Su parte de la utilidad, en porcentaje."""
+    maximum_rate: bool
+    """624: true si eligió la tasa máxima de la tarifa (artículo 72, fracción II)."""
+
+
+class CashFlowAnnualReturnCapturedLossesItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización."""
+
+
+class CashFlowAnnualReturnCaptured(TypedDict):
+    """Lo capturado con POST /v1/accounting/cash_flow_annual_returns/{year}; null en lo que no se capturó."""
+    members_count: int | None
+    """Los socios capturados."""
+    ejido: bool
+    """true si es ejido o comunidad."""
+    producers_association: bool
+    """true si es sociedad o asociación de productores."""
+    files_for_members: bool
+    """true si cumple por cuenta de sus integrantes."""
+    all_members_individuals: bool
+    """true si marcó que todos son personas físicas."""
+    members: list[CashFlowAnnualReturnCapturedMembersItem]
+    """Los integrantes capturados."""
+    other_income: float | None
+    """Los ingresos sin CFDI."""
+    other_deductions: float | None
+    """Las deducciones sin CFDI."""
+    unrelated_income: float | None
+    """Los ingresos que no son de la actividad."""
+    unrelated_deductions: float | None
+    """Las deducciones de esos ingresos."""
+    profit_sharing_paid: float | None
+    """La PTU capturada."""
+    provisional_payments: float | None
+    """Los pagos provisionales capturados."""
+    transport_unreceipted_expenses: float | None
+    """624: los gastos sin requisitos fiscales."""
+    transport_unreceipted_payments: float | None
+    """624: los pagos provisionales del 16%."""
+    casual_field_labor: float | None
+    """622: la mano de obra de eventuales del campo."""
+    livestock_feed: float | None
+    """622: la alimentación de ganado."""
+    minor_expenses: float | None
+    """622: los gastos menores."""
+    prior_minor_expenses_share: float | None
+    """622: el porcentaje de gastos menores del año pasado."""
+    diesel_machinery: float | None
+    """El estímulo de diésel en maquinaria."""
+    diesel_transport: float | None
+    """El estímulo de diésel en transporte."""
+    tolls: float | None
+    """Los peajes pagados."""
+    losses: list[CashFlowAnnualReturnCapturedLossesItem]
+    """Las pérdidas capturadas."""
+
+
+class CashFlowAnnualReturn(TypedDict):
+    """El borrador de la declaración anual de una persona moral del sector primario (622), un coordinado (624) o una cooperativa de producción (620), con flujo de efectivo."""
+    object: Literal["cash_flow_annual_return"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor."""
+    year: int
+    """El ejercicio."""
+    activity: Literal["primary_sector", "transport_coordinator", "production_cooperative"]
+    """primary_sector (régimen 622, artículo 74), transport_coordinator (624, artículos 72 y 73) o production_cooperative (620, artículos 194 y 195)."""
+    through_month: int
+    """Hasta qué mes van las cifras: 12 en un año cerrado; en el año en curso, el mes actual o el de through_month."""
+    estimated: bool
+    """true si el ejercicio no está completo (through_month menor a 12): es una estimación de enero a ese mes, no la anual."""
+    income: float
+    """Los ingresos cobrados en el año, sin IVA, con other_income."""
+    exempt_income: float
+    """622: los ingresos exentos, 20 UMA anuales por socio hasta 200 (artículo 74, décimo primer párrafo)."""
+    exemption_limit: float
+    """622: hasta dónde llega la exención con sus socios."""
+    deductions: float
+    """Las deducciones autorizadas pagadas en el año, con las inversiones."""
+    exempt_income_deductions: float
+    """622: la parte de las deducciones de los ingresos exentos, que no se resta (reglas 3.8.1 y 3.8.2 de la RMF)."""
+    investments: CashFlowAnnualReturnInvestments
+    """La deducción de inversiones."""
+    unreceipted_deduction: float
+    """Lo que se dedujo sin requisitos fiscales, por la Resolución de Facilidades Administrativas 2026."""
+    primary_sector_unreceipted: CashFlowAnnualReturnPrimarySectorUnreceipted | None
+    """622: la facilidad de la regla 1.2; null si no la capturó."""
+    transport_unreceipted: CashFlowAnnualReturnTransportUnreceipted | None
+    """624: la facilidad de las reglas 2.2, 3.3 y 4.2; null si no la capturó."""
+    tax_profit: float
+    """La utilidad fiscal: ingresos gravados menos deducciones, no menos de cero (artículo 109)."""
+    loss: float
+    """La pérdida fiscal del año, con la PTU pagada sumada (artículo 109)."""
+    new_loss: CashFlowAnnualReturnNewLoss | None
+    """La pérdida de este año actualizada al último mes del ejercicio, lista para el siguiente."""
+    profit_sharing_paid: float
+    """La PTU pagada en el año."""
+    prior_losses_applied: float
+    """Las pérdidas de años anteriores aplicadas."""
+    prior_losses: list[CashFlowAnnualReturnPriorLossesItem]
+    """Cada pérdida capturada, actualizada y aplicada (artículo 109)."""
+    taxable_profit: float
+    """La utilidad gravable: tax_profit menos la PTU y las pérdidas."""
+    income_tax_determined: bool
+    """false si el ISR no se calcula: en una cooperativa es de cada socio (artículo 194), o cumple por sus integrantes y sus partes no suman 100. Las cifras de ISR van en 0."""
+    income_tax_before_reduction: float
+    """El ISR antes de la reducción: 30%, o la suma del de sus integrantes."""
+    reduction: float
+    """622: la reducción del 30% del ISR (artículo 74, párrafos décimo segundo a décimo cuarto)."""
+    reduction_income_limit: float
+    """622: hasta qué ingresos llega la reducción, 423 UMA anuales o 4,230 en una sociedad de productores."""
+    income_tax: float
+    """El ISR del ejercicio."""
+    members: list[CashFlowAnnualReturnMembersItem]
+    """Con files_for_members, el ISR de cada integrante (artículos 72 y 74, fracción II)."""
+    tax_incentives: float
+    """Los estímulos de diésel y peajes acreditados contra income_tax (artículo 20, apartado A de la LIF 2026)."""
+    provisional_payments: float
+    """Los pagos provisionales de ISR del año."""
+    withholdings: float
+    """El ISR que le retuvieron."""
+    balance: float
+    """income_tax menos estímulos, pagos provisionales y retenciones: positivo a cargo, negativo a favor."""
+    due_date: str | None
+    """AAAA-MM-DD en que vence: marzo, o abril si todos sus integrantes son personas físicas y cumple por ellos. null en una cooperativa."""
+    lines: list[CashFlowAnnualReturnLinesItem]
+    """El cálculo renglón por renglón."""
+    warnings: list[str]
+    """Avisos: datos que faltan, topes aplicados y requisitos que revisar."""
+    captured: CashFlowAnnualReturnCaptured
+    """Lo capturado con POST /v1/accounting/cash_flow_annual_returns/{year}; null en lo que no se capturó."""
 
 
 class NonprofitAnnualReturnDeadlines(TypedDict):
@@ -15332,6 +16907,15 @@ class IndividualAnnualReturnCaptureSalaries(TypedDict):
     """Le avisó a su patrón que presentaría su anual."""
 
 
+class IndividualAnnualReturnCaptureBusinessActivityPriorLossesByYearItem(TypedDict):
+    year: int
+    """El ejercicio en que ocurrió la pérdida."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización: diciembre de su ejercicio si aún no se aplica nada, o junio del último ejercicio en que se aplicó."""
+
+
 class IndividualAnnualReturnCaptureBusinessActivity(TypedDict):
     """Actividad empresarial y profesional (capítulo II, sección I)."""
     income: NotRequired[float]
@@ -15341,7 +16925,7 @@ class IndividualAnnualReturnCaptureBusinessActivity(TypedDict):
     profit_sharing_paid: NotRequired[float]
     """PTU pagada en el año."""
     prior_losses: NotRequired[float]
-    """Pérdidas de ejercicios anteriores por amortizar."""
+    """Pérdidas de ejercicios anteriores por amortizar en un solo monto, que se resta tal como está; con prior_losses_by_year no se usa."""
     provisional_payments: NotRequired[float]
     """Pagos provisionales hechos."""
     withheld: NotRequired[float]
@@ -15356,6 +16940,8 @@ class IndividualAnnualReturnCaptureBusinessActivity(TypedDict):
     """Gastos sin documentación con requisitos fiscales (excluyendo combustibles) para dedicados exclusivamente al autotransporte terrestre: deducible hasta 8% de los ingresos propios, tope $1,000,000 y sin generar pérdida (RFA 2026 reglas 2.2, 3.3 y 4.2)."""
     transport_provisional_16: NotRequired[float]
     """Pagos provisionales efectuados a la tasa del 16% por la facilidad de autotransporte (RFA 2026 reglas 2.2, 3.3 y 4.2, fr. IV)."""
+    prior_losses_by_year: NotRequired[list[IndividualAnnualReturnCaptureBusinessActivityPriorLossesByYearItem]]
+    """Las pérdidas de ejercicios anteriores, una por ejercicio (artículo 109, fracción I): se actualizan a junio del año, se aplica la más antigua primero y vencen a los diez ejercicios. Reemplazan prior_losses y la cifra de sus pagos provisionales."""
 
 
 class IndividualAnnualReturnCaptureRentalPropertiesItem(TypedDict):
@@ -15583,6 +17169,63 @@ class IndividualAnnualReturnCaptureOtherIncome(TypedDict):
     """Ingresos netos (después de la retención a la tasa máxima del artículo 152) como condómino o fideicomisario de inmueble destinado a hospedaje administrado por un tercero, si opta por acumularlos: se multiplican por 1.4286 y se acredita esa tasa máxima sobre la base acumulada (artículo 142, fracción XIII; artículo 145, noveno y décimo párrafos)."""
 
 
+class IndividualAnnualReturnCaptureAmendedReturn(TypedDict):
+    """Si ya presentó la anual de este año y la va a corregir (artículo 32 del CFF): lo que ya pagó o ya le devolvieron, para saber cuánto falta."""
+    previously_paid: NotRequired[float]
+    """ISR que ya pagó con la declaración que corrige, sin actualización, recargos ni financiamiento de parcialidades; incluye el 10% de acciones en bolsa y el 16% de autotransporte que pagó con ella, y no el de la anual de RESICO. Es el campo «Monto pagado con anterioridad» del SAT."""
+    previously_refunded: NotRequired[float]
+    """Saldo a favor de la declaración que corrige que ya le devolvieron o ya compensó, sin actualización ni intereses."""
+
+
+class IndividualAnnualReturnCaptureAssetSalesItemCalculationLaterConstruction(TypedDict):
+    """Si construyó después de comprar el terreno: la ganancia de cada uno va por separado, con sus años (artículo 200 del Reglamento)."""
+    built_on: str
+    """El día en que terminó la construcción."""
+    cost: float
+    """Lo que costó construir, con comprobantes."""
+    sale_price: float
+    """Del precio de venta, lo que es de la construcción."""
+
+
+class IndividualAnnualReturnCaptureAssetSalesItemCalculationImprovementsItem(TypedDict):
+    amount: float
+    """Lo que costó."""
+    date: str
+    """El día en que se hizo."""
+
+
+class IndividualAnnualReturnCaptureAssetSalesItemCalculation(TypedDict):
+    """Lo que se sabe de la venta, para calcular la parte exenta, el costo actualizado, la ganancia y los años (artículos 93, 121, 123 y 124). Lo que mande en gain o years_held se queda. Para inmuebles y acciones."""
+    acquired_on: str
+    """El día de la compra (AAAA-MM-DD). Si lo heredó o se lo donaron, el día en que lo compró quien se lo dejó (artículo 124)."""
+    sold_on: str
+    """El día de la venta (AAAA-MM-DD)."""
+    cost: float
+    """Lo que se pagó por el bien, sin intereses. En acciones, su costo promedio ajustado (artículo 22), ya actualizado. Con later_construction, solo el terreno."""
+    land_cost: NotRequired[float]
+    """De cost, lo del terreno: de la escritura, del avalúo o del valor catastral de la compra. Sin él, 20% (artículo 124, fracción I; artículo 209 del Reglamento)."""
+    land_only: NotRequired[bool]
+    """Vendió solo un terreno: no baja 3% por año."""
+    later_construction: NotRequired[IndividualAnnualReturnCaptureAssetSalesItemCalculationLaterConstruction]
+    """Si construyó después de comprar el terreno: la ganancia de cada uno va por separado, con sus años (artículo 200 del Reglamento)."""
+    improvements: NotRequired[list[IndividualAnnualReturnCaptureAssetSalesItemCalculationImprovementsItem]]
+    """Construcciones, mejoras y ampliaciones; no el mantenimiento (artículo 121, fracción II)."""
+    purchase_expenses: NotRequired[float]
+    """Notario, impuestos, derechos, avalúo y comisiones de la compra (artículo 121, fracciones III y IV)."""
+    sale_expenses: NotRequired[float]
+    """Los mismos gastos, de la venta, que pagó quien vende."""
+    was_home: NotRequired[bool]
+    """Era su casa habitación y la venta es ante notario: exento hasta 700,000 UDIS (artículo 93, fracción XIX, inciso a). Necesita udi_value."""
+    home_percent: NotRequired[float]
+    """Del precio, el porcentaje de la casa; el resto es un local o terreno de más de tres veces lo construido (artículo 154 del Reglamento). Por omisión 100."""
+    exemption_used: NotRequired[bool]
+    """Ya usó esa exención en los tres años anteriores a la venta: no se aplica otra vez."""
+    udi_value: NotRequired[float]
+    """El valor de la UDI del día de la venta, que publica Banxico."""
+    acquisition_inpc: NotRequired[float]
+    """El INPC del mes de compra si fue antes de 2000, en la base actual del INEGI. Sin él, ese costo no se actualiza."""
+
+
 class IndividualAnnualReturnCaptureAssetSalesItem(TypedDict):
     description: str
     """Descripción."""
@@ -15590,10 +17233,10 @@ class IndividualAnnualReturnCaptureAssetSalesItem(TypedDict):
     """real_estate (inmueble), shares (acciones, partes sociales o certificados de aportación patrimonial) u other. Una pérdida solo se resta si es real_estate o shares (artículo 122); sin asset_type no se toma."""
     sale_price: float
     """El ingreso por la venta."""
-    gain: float
-    """Precio menos las deducciones del artículo 121 (costo actualizado, mejoras, gastos notariales, impuestos y derechos, avalúo y comisiones); negativo si fue pérdida (artículo 122, solo inmuebles o acciones)."""
-    years_held: int
-    """Años completos que tuvo el bien, para el artículo 120."""
+    gain: NotRequired[float]
+    """Sin gain, la de calculation. Precio menos las deducciones del artículo 121 (costo actualizado, mejoras, gastos notariales, impuestos y derechos, avalúo y comisiones); negativo si fue pérdida (artículo 122, solo inmuebles o acciones)."""
+    years_held: NotRequired[int]
+    """Años completos que tuvo el bien, para el artículo 120. Sin years_held, los de calculation."""
     provisional_payment: float
     """El pago provisional que hizo el notario (artículo 126), con el 5% que enteró a la entidad federativa (artículo 127): ese 5% se acredita contra él."""
     average_rate: NotRequired[float]
@@ -15610,6 +17253,8 @@ class IndividualAnnualReturnCaptureAssetSalesItem(TypedDict):
     """Garantizó el interés fiscal y renovó la garantía anual conforme al artículo 203, fracción IV, del Reglamento."""
     term_months: NotRequired[int]
     """Plazo pactado para cobrar el precio, en meses. El ISR de la parte no acumulable solo se difiere a los años de cobro si el plazo es mayor a 18 meses y se garantizó el interés fiscal; si no, se paga completo en el año de la venta (artículo 120, último párrafo)."""
+    calculation: NotRequired[IndividualAnnualReturnCaptureAssetSalesItemCalculation]
+    """Lo que se sabe de la venta, para calcular la parte exenta, el costo actualizado, la ganancia y los años (artículos 93, 121, 123 y 124). Lo que mande en gain o years_held se queda. Para inmuebles y acciones."""
 
 
 class IndividualAnnualReturnCaptureForeignIncomeItem(TypedDict):
@@ -15647,6 +17292,8 @@ class IndividualAnnualReturnCapture(TypedDict):
     """Adquisición de bienes (capítulo V, artículos 130 a 132): donaciones no exentas, tesoros, prescripción, diferencia de avalúo mayor al 10% o mejoras a beneficio del propietario."""
     other_income: NotRequired[IndividualAnnualReturnCaptureOtherIncome]
     """Demás ingresos (capítulo IX, artículos 141 a 146)."""
+    amended_return: NotRequired[IndividualAnnualReturnCaptureAmendedReturn]
+    """Si ya presentó la anual de este año y la va a corregir (artículo 32 del CFF): lo que ya pagó o ya le devolvieron, para saber cuánto falta."""
     asset_sales: NotRequired[list[IndividualAnnualReturnCaptureAssetSalesItem]]
     """Ventas de bienes: inmuebles, acciones fuera de bolsa (capítulo IV)."""
     foreign_income: NotRequired[list[IndividualAnnualReturnCaptureForeignIncomeItem]]
@@ -16214,7 +17861,7 @@ class CashFlowOperatingWorkingCapitalItem(TypedDict):
 class CashFlowOperating(TypedDict):
     """Actividades de operación."""
     non_cash: list[CashFlowOperatingNonCashItem]
-    """Lo que se suma porque no salió efectivo: depreciación (171), deterioro (172) y amortización (183)."""
+    """Lo que se suma porque no salió efectivo: depreciación (171), deterioro (172) y amortización (183); y los intereses (701, 702) y el resultado de vender activos (703, 704), que van en su actividad."""
     working_capital: list[CashFlowOperatingWorkingCapitalItem]
     """El cambio en clientes, inventarios, proveedores, impuestos y demás cuentas de operación."""
     total: float
@@ -16553,6 +18200,20 @@ class FinancialRatios(TypedDict):
     """Las cifras de que salen."""
 
 
+TaxDeterminationIepsByClassItem = TypedDict(
+    "TaxDeterminationIepsByClassItem",
+    {
+        "class": "Literal[\"alcoholic_beverages\", \"beer\", \"alcohol_and_molasses\", \"tobacco\", \"motor_fuels\", \"energy_drinks\", \"flavored_drinks\", \"fossil_fuels\", \"pesticides\", \"high_calorie_foods\"] | None",
+        "collected": "float",
+        "creditable": "float",
+        "ieps": "float",
+        "balance": "float",
+        "suggested_balance": "float",
+        "balance_applied": "float | None",
+    },
+)
+
+
 class TaxDetermination(TypedDict):
     """La determinación de impuestos de un mes en la contabilidad: el IVA cobrado y pagado del mes (de sus pólizas) que pasa a IVA por pagar o a favor, el IEPS cobrado menos el acreditable (LIEPS arts. 4 y 5) que pasa a IEPS por pagar o a favor, el pago provisional de ISR sugerido y la póliza que los registra, si ya se registró."""
     object: Literal["tax_determination"]
@@ -16568,21 +18229,31 @@ class TaxDetermination(TypedDict):
     vat_collected: float
     """El IVA trasladado cobrado en el mes, según sus pólizas."""
     vat_creditable: float
-    """El IVA acreditable pagado en el mes, según sus pólizas."""
+    """El IVA acreditable pagado en el mes, según sus pólizas, más el que retuvo el mes anterior y ya enteró (LIVA art. 5 fr. IV) y sin la parte que no se acredita por sus ventas exentas (fr. V)."""
     vat_withheld_by_customers: float
     """El IVA que le retuvieron sus clientes en el mes."""
+    vat_option_difference: float | None
+    """Solo con la opción del 7% de RESICO (desde 2027, Ley de Ingresos art. 25 fr. XVIII): el IVA que cobró de más sobre lo que paga, que se queda y no es ingreso para ISR. null sin la opción."""
     vat: float
-    """vat_collected − vat_creditable − vat_withheld_by_customers: positivo, IVA por pagar; negativo, IVA a favor."""
+    """vat_collected − vat_creditable − vat_withheld_by_customers − vat_option_difference: positivo, IVA a cargo; negativo, IVA a favor. Por pagar queda vat − vat_balance_applied."""
+    suggested_vat_balance: float
+    """Cuánto del IVA a cargo pagan los saldos a favor de meses anteriores (artículo 6 de la Ley del IVA): lo que acreditó su declaración del mes si ya se leyó, o lo que calcula Impuestos. No cuenta un saldo pedido en devolución."""
+    vat_balance_applied: float | None
+    """Lo que acreditó la póliza registrada de saldos a favor de meses anteriores, o null si no se ha registrado."""
     ieps_collected: float
     """El IEPS trasladado cobrado en el mes, según sus pólizas (el de una factura PPD, con cada pago)."""
     ieps_creditable: float
     """El IEPS acreditable pagado en el mes, según sus pólizas: el que le trasladaron sus proveedores, si lo acredita (artículo 4 de la Ley del IEPS)."""
     ieps: float
-    """ieps_collected − ieps_creditable: positivo, IEPS por pagar; negativo, IEPS a favor."""
+    """ieps_collected − ieps_creditable, de todas las clases de bienes. Lo que debe o tiene a favor cada una está en ieps_by_class: lo de una no paga lo de otra."""
+    ieps_by_class: list[TaxDeterminationIepsByClassItem]
+    """El IEPS del mes de cada clase de bienes, que es un impuesto distinto con su propio saldo a favor (artículos 4 fracción IV y 5 de la Ley del IEPS). Vacío si el mes no tiene IEPS."""
     suggested_isr: float | None
-    """El pago provisional de ISR que calcula Impuestos con su configuración, o null si no está configurado."""
+    """El pago provisional de ISR que calcula Impuestos con su configuración, o null si le falta un dato, como el coeficiente de utilidad de una persona moral (artículo 14 de la Ley del ISR). null no significa que sea cero."""
     manual_entry: str | None
     """La póliza de determinación (mje_…) si ya se registró, o null. Es una póliza a mano de tipo adjustment."""
+    outdated: bool
+    """true si la póliza registrada ya no coincide con el IVA o el IEPS del mes, por ejemplo porque después llegó o se canceló una factura. Regístrela de nuevo."""
 
 
 class CostOfSalesPurchasesItem(TypedDict):
@@ -17500,7 +19171,7 @@ class TaxDeadlinesDeadlinesItem(TypedDict):
     due_on: str
     """Su fecha límite. Un pago que cae en viernes o día inhábil pasa al siguiente día hábil (CFF 12)."""
     due_extended_on: str | None
-    """Con la prórroga por el sexto dígito del RFC, o null."""
+    """Con la prórroga por el sexto dígito del RFC (en el Régimen de Incorporación Fiscal, el último día del mes siguiente al bimestre), o null."""
     business_days_left: int
     """Días hábiles hasta due_on; negativo si venció."""
     basis: str
@@ -17836,6 +19507,8 @@ class Quote(TypedDict):
     """El enlace donde el cliente la ve, descarga su PDF, la acepta, pide cambios o la rechaza; null mientras sea borrador."""
     customer: QuoteCustomer
     """A quién va: tax_id null si aún no tiene sus datos fiscales; catalog_id es su cliente (cus_…) en su catálogo, o null."""
+    branch: str | None
+    """La sucursal que vende (brn_…), o null si es la Matriz."""
     currency: str
     """La moneda."""
     items: list[QuoteItemsItem]
@@ -18159,6 +19832,10 @@ class SalesOrder(TypedDict):
     """El número de orden de compra de su cliente, o null."""
     quote: str | None
     """La cotización (quo_…) de donde salió, o null."""
+    branch: str | None
+    """La sucursal que vende (brn_…), o null si es la Matriz."""
+    warehouse: str | None
+    """El almacén del que sale (whs_…), o null si es el de su sucursal."""
     currency: str
     """La moneda."""
     items: list[SalesOrderItemsItem]
@@ -18752,6 +20429,8 @@ class SalesOrderDelivery(TypedDict):
     """delivered, o canceled (la mercancía regresó al almacén)."""
     delivered_on: str
     """El día en que salió (AAAA-MM-DD)."""
+    warehouse: str | None
+    """El almacén del que salió (whs_…)."""
     carrier: str | None
     """El transporte, o null."""
     tracking: str | None
@@ -19035,7 +20714,7 @@ class CashForecast(TypedDict):
     minimum_balance: float
     """Lo menos que quiere tener; cada semana debajo trae un aviso. 0 si no lo dio."""
     suggested_starting_balance: CashForecastSuggestedStartingBalance | None
-    """El saldo de sus últimos estados de cuenta en Conciliación (60 días), solo como sugerencia; null sin ellos."""
+    """El saldo de sus últimos estados de cuenta en Conciliación (60 días), solo como sugerencia; null sin ellos o si quien creó la llave no puede ver los movimientos del banco."""
     scenario: CashForecastScenario
     """El escenario con que se calculó: el de los parámetros de la consulta."""
     totals: CashForecastTotals
@@ -19128,7 +20807,7 @@ class BankTransaction(TypedDict):
 
 
 class BankImport(TypedDict):
-    """Los depósitos que se agregaron."""
+    """Los depósitos que se agregaron (data) y los retiros (withdrawals)."""
     object: Literal["bank_import"]
     """Qué tipo de objeto es («invoice», «customer»…)."""
     livemode: bool
@@ -19139,6 +20818,12 @@ class BankImport(TypedDict):
     """Cuántos depósitos se agregaron."""
     duplicates: int
     """Cuántos ya estaban (se omitieron)."""
+    withdrawals_added: int
+    """Cuántos retiros se agregaron."""
+    withdrawals_duplicates: int
+    """Cuántos retiros ya estaban y se omitieron."""
+    withdrawals: list[str]
+    """Los retiros que se agregaron (bwd_…): se ven y se registran en /v1/accounting/bank_movements."""
     data: list[BankTransaction]
     """Los depósitos agregados."""
 
@@ -21131,8 +22816,38 @@ class PosRegister(TypedDict):
     """Nombre visible de la caja."""
     preset: str
     """Giro preconfigurado (retail, restaurant, etc.)."""
+    branch: str | None
+    """Su sucursal (brn_…), o null en la Matriz."""
+    warehouse: str | None
+    """El almacén (whs_…) del que sale lo que vende, o null."""
     close_mode: str
     """Modo de corte (`open`, `blind_reveal`, `blind_strict`)."""
+    cashier_pin: Literal["off", "optional", "required"]
+    """Si pide NIP de cajero."""
+    payment_methods: list[str]
+    """Las formas de pago que acepta."""
+    default_opening_cash: float
+    """El fondo inicial que propone al abrir turno, en pesos."""
+    variance_tolerance: float
+    """La diferencia de corte, en pesos, que no se avisa."""
+    max_cashier_discount_pct: float
+    """El descuento máximo (%) que da un cajero sin un supervisor."""
+    tips_enabled: bool
+    """Si acepta propinas."""
+    split_payments_enabled: bool
+    """Si una venta se puede pagar con varias formas."""
+    free_items_enabled: bool
+    """Si vende conceptos libres, fuera del catálogo."""
+    line_discounts_enabled: bool
+    """Si permite descuentos por renglón."""
+    global_discounts_enabled: bool
+    """Si permite un descuento a toda la venta."""
+    credit_sales_enabled: bool
+    """Si vende fiado."""
+    layaways_enabled: bool
+    """Si hace apartados."""
+    offline_enabled: bool
+    """Si acepta ventas cobradas sin internet, con su `sold_at`."""
     kds_enabled: bool
     """Si envía comandas a la pantalla de cocina (KDS)."""
     loyalty_enabled: bool
@@ -21433,8 +23148,10 @@ class PosCashMovement(TypedDict):
 class PosSaleLinesItem(TypedDict):
     line_index: int
     """Su número de renglón: el que se manda al devolverlo."""
+    product: str | None
+    """El producto (prd_…) del catálogo, o null en un concepto libre."""
     product_id: int | None
-    """El producto del catálogo, o null en un concepto libre."""
+    """Use `product`. El número interno del producto."""
     description: str
     """Descripción."""
     product_key: str
@@ -21531,8 +23248,10 @@ class PosSale(TypedDict):
 class PosReturnItemsItem(TypedDict):
     line_index: int
     """El renglón de la venta."""
+    product: str | None
+    """El producto (prd_…) del catálogo, o null en un concepto libre."""
     product_id: int | None
-    """El producto, o null."""
+    """Use `product`. El número interno del producto."""
     description: str
     """Descripción."""
     quantity: float
@@ -22759,6 +24478,17 @@ class TicketList(TypedDict):
     """La ruta de esta lista."""
 
 
+class GlobalInvoiceList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[GlobalInvoice]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
 class PosRegisterList(TypedDict):
     object: Literal["list"]
     """Qué tipo de objeto es («invoice», «customer»…)."""
@@ -22840,6 +24570,28 @@ class LedgerAccountList(TypedDict):
     object: Literal["list"]
     """Qué tipo de objeto es («invoice», «customer»…)."""
     data: list[LedgerAccount]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class ForeignSupplierList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[ForeignSupplier]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
+class ForeignOperationList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[ForeignOperation]
     """Los objetos de esta página."""
     has_more: bool
     """true si hay más: pida la siguiente con starting_after igual al id del último."""
@@ -23255,6 +25007,8 @@ class InvoiceCreateItemsItem(TypedDict):
     """Complemento de Hidrocarburos y Petrolíferos: obligatorio en cada concepto de diésel (15101505) o gasolina (15101514, 15101515) de una factura o nota de crédito, en litros (LTR)."""
     addenda: NotRequired[dict[str, str]]
     """Addenda del receptor (Walmart, Soriana…), con sus propios campos."""
+    price_includes_tax: NotRequired[bool]
+    """unit_price y discount van con IVA incluido: el concepto suma exactamente cantidad × unit_price − discount, y Fiscalisto calcula el precio sin impuestos y el IVA que van en el CFDI. Con un product que lleva ISH, también lo incluye. No va en un concepto con IEPS."""
 
 
 class InvoiceCreateCartaPorteInternational(TypedDict):
@@ -24260,6 +26014,7 @@ InvoiceCreate = TypedDict(
         "warehouse": "NotRequired[str]",
         "customer": "NotRequired[str | InvoiceCreateCustomer]",
         "items": "list[InvoiceCreateItemsItem]",
+        "use_price_list": "NotRequired[bool]",
         "type": "NotRequired[Literal[\"I\", \"T\"]]",
         "carta_porte": "NotRequired[InvoiceCreateCartaPorte]",
         "carta_porte_exemption": "NotRequired[Literal[\"2.7.7.2.1\", \"2.7.7.2.2\", \"2.7.7.2.3\"]]",
@@ -24306,11 +26061,11 @@ InvoiceCreate = TypedDict(
 class ExternalPayrollReceiptCreatePeriod(TypedDict):
     """FechaInicialPago, FechaFinalPago y FechaPago."""
     start: str
-    """Primer día del periodo (FechaInicialPago), AAAA-MM-DD."""
+    """Primer día del periodo pagado (FechaInicialPago)."""
     end: str
-    """Último día del periodo (FechaFinalPago), AAAA-MM-DD."""
+    """Último día del periodo pagado (FechaFinalPago)."""
     payment_date: str
-    """Fecha de pago (FechaPago), AAAA-MM-DD. Por omisión el último día del periodo."""
+    """Día en que se pagó (FechaPago)."""
 
 
 class ExternalPayrollReceiptCreateEmployerSncf(TypedDict):
@@ -24322,7 +26077,7 @@ class ExternalPayrollReceiptCreateEmployerSncf(TypedDict):
 
 
 class ExternalPayrollReceiptCreateEmployer(TypedDict):
-    """El patrón (Emisor del complemento): registro patronal y CURP si es persona física."""
+    """Datos del patrón en el complemento (Emisor)."""
     registration: NotRequired[str | None]
     """Registro patronal. Sin el campo: el del emisor cuando el contrato es 01–08. null: sin registro patronal."""
     curp: NotRequired[str | None]
@@ -24335,7 +26090,7 @@ class ExternalPayrollReceiptCreateEmployer(TypedDict):
 
 class ExternalPayrollReceiptCreateEmployeeSubcontractingItem(TypedDict):
     tax_id: str
-    """RFC (Rfc), 12 caracteres una persona moral y 13 una física."""
+    """RFC de la persona a quien le prestó el servicio (RfcLabora)."""
     percentage: float
     """PorcentajeTiempo."""
 
@@ -24345,35 +26100,35 @@ class ExternalPayrollReceiptCreateEmployee(TypedDict):
     tax_id: str
     """RFC del empleado. XAXX010101000 si falleció: con su nombre y su CURP."""
     name: str
-    """Nombre."""
+    """Nombre como sale en su Constancia de Situación Fiscal."""
     zip: str
-    """Código postal del domicilio fiscal, 5 dígitos, como en la constancia de situación fiscal. El de un emisor es el lugar de expedición (LugarExpedicion) de sus comprobantes."""
+    """Código postal de su domicilio fiscal."""
     curp: str
-    """CURP, 18 caracteres."""
+    """CURP del empleado (18 caracteres)."""
     number: str
     """NumEmpleado."""
     email: NotRequired[str | None]
     """Para send_email; no va en el XML."""
     social_security_number: NotRequired[str]
-    """Número de seguridad social (NumSeguridadSocial), 11 dígitos."""
+    """Número de seguridad social del IMSS (NumSeguridadSocial)."""
     start_date: NotRequired[str]
     """FechaInicioRelLaboral."""
     seniority: NotRequired[str]
     """Antigüedad (P52W o P1Y2M3D). Sin el campo y con registro patronal: semanas desde start_date hasta el fin del periodo (días si es menos de una semana, P3D)."""
     contract_type: str
-    """Tipo de contrato (TipoContrato), c_TipoContrato. Por omisión 01, por tiempo indeterminado."""
+    """TipoContrato (c_TipoContrato): 01 tiempo indeterminado…"""
     regime_type: str
-    """Tipo de régimen (TipoRegimen): 02 sueldos y salarios."""
+    """TipoRegimen (c_TipoRegimen): 02 sueldos, 09 asimilados honorarios…"""
     unionized: NotRequired[bool]
-    """true si es sindicalizado (Sindicalizado)."""
+    """Si es trabajador sindicalizado (Sindicalizado)."""
     workday_type: NotRequired[str]
-    """Tipo de jornada (TipoJornada), c_TipoJornada. Por omisión 01, diurna."""
+    """TipoJornada (c_TipoJornada): 01 diurna…"""
     risk_class: NotRequired[str]
-    """Clase de riesgo del puesto ante el IMSS (RiesgoPuesto), 1 a 5. Por omisión 1."""
+    """RiesgoPuesto (c_RiesgoPuesto): 1 clase I a 5 clase V, 99 no aplica."""
     department: NotRequired[str]
-    """Departamento (Departamento)."""
+    """Departamento."""
     position: NotRequired[str]
-    """Puesto (Puesto)."""
+    """Puesto."""
     contribution_base_salary: NotRequired[float]
     """SalarioBaseCotApor."""
     integrated_daily_salary: NotRequired[float]
@@ -24413,7 +26168,7 @@ class ExternalPayrollReceiptCreatePerceptionsItem(TypedDict):
     key: str
     """Clave del patrón (3 a 15 caracteres)."""
     concept: str
-    """Concepto del pago (ConceptoPago), c_TipoContribuyenteSujetoRetencion."""
+    """Concepto de la percepción, como sale en el recibo."""
     taxed: float
     """ImporteGravado."""
     exempt: float
@@ -24458,9 +26213,9 @@ class ExternalPayrollReceiptCreateDeductionsItem(TypedDict):
     type: str
     """TipoDeduccion (c_TipoDeduccion): 001 IMSS, 002 ISR, 010 Infonavit…"""
     key: str
-    """El archivo .key en base64 (puede traer el prefijo data:)."""
+    """Clave del patrón (3 a 15 caracteres)."""
     concept: str
-    """Concepto de los egresos (IntegracEgresos/ConceptoS), hasta 100 caracteres."""
+    """Concepto de la deducción, como sale en el recibo."""
     amount: float
     """Pesos con hasta 2 decimales, como se timbran: Fiscalisto no los redondea."""
 
@@ -24470,7 +26225,7 @@ class ExternalPayrollReceiptCreateOtherPaymentsItemBalanceCompensation(TypedDict
     balance: float
     """Pesos con hasta 2 decimales, como se timbran: Fiscalisto no los redondea."""
     year: float
-    """Año (Ejercicio)."""
+    """Año del saldo a favor (Año)."""
     remaining: float
     """Pesos con hasta 2 decimales, como se timbran: Fiscalisto no los redondea."""
 
@@ -24479,9 +26234,9 @@ class ExternalPayrollReceiptCreateOtherPaymentsItem(TypedDict):
     type: str
     """TipoOtroPago (c_TipoOtroPago): 002 subsidio para el empleo…"""
     key: str
-    """El archivo .key en base64 (puede traer el prefijo data:)."""
+    """Clave del patrón (3 a 15 caracteres)."""
     concept: str
-    """Concepto del pago (ConceptoPago), c_TipoContribuyenteSujetoRetencion."""
+    """Concepto del otro pago, como sale en el recibo."""
     amount: float
     """Pesos con hasta 2 decimales, como se timbran: Fiscalisto no los redondea."""
     subsidy_caused: NotRequired[float]
@@ -24492,9 +26247,9 @@ class ExternalPayrollReceiptCreateOtherPaymentsItem(TypedDict):
 
 class ExternalPayrollReceiptCreateDisabilitiesItem(TypedDict):
     days: float
-    """Días pagados (NumDiasPagados). Por omisión, todos los del periodo que le tocan."""
+    """Días de la incapacidad (DiasIncapacidad)."""
     type: str
-    """Tipo de comprobante (TipoDeComprobante): I ingreso, E egreso, P pago, T traslado, N nómina."""
+    """TipoIncapacidad (c_TipoIncapacidad): 01 riesgo de trabajo, 02 enfermedad en general, 03 maternidad, 04 licencia por cuidados médicos de hijos con cáncer."""
     amount: NotRequired[float]
     """Pesos con hasta 2 decimales, como se timbran: Fiscalisto no los redondea."""
 
@@ -24552,19 +26307,19 @@ class ExternalPayrollReceiptCreate(TypedDict):
     disability_days: NotRequired[float]
     """Días de incapacidad del periodo, aunque los pague el IMSS. Solo se imprimen en el PDF; no van en el XML (el nodo Incapacidades es solo con la percepción 014 o la deducción 006: use disabilities)."""
     employer: NotRequired[ExternalPayrollReceiptCreateEmployer]
-    """El patrón (Emisor del complemento): registro patronal y CURP si es persona física."""
+    """Datos del patrón en el complemento (Emisor)."""
     employee: ExternalPayrollReceiptCreateEmployee
     """El empleado (Receptor y Nomina/Receptor) con los datos de su sistema de nómina; no usa ni cambia los empleados de Fiscalisto."""
     perceptions: NotRequired[list[ExternalPayrollReceiptCreatePerceptionsItem]]
-    """Percepciones (Percepcion): sueldo y demás, gravado y exento."""
+    """Percepciones, tal como se timbran."""
     separation: NotRequired[ExternalPayrollReceiptCreateSeparation]
     """SeparacionIndemnizacion: con las percepciones 022, 023 o 025."""
     retirement: NotRequired[ExternalPayrollReceiptCreateRetirement]
     """JubilacionPensionRetiro: con las percepciones 039 o 044."""
     deductions: NotRequired[list[ExternalPayrollReceiptCreateDeductionsItem]]
-    """Deducciones (Deduccion): ISR, cuotas IMSS y demás."""
+    """Deducciones, tal como se timbran."""
     other_payments: NotRequired[list[ExternalPayrollReceiptCreateOtherPaymentsItem]]
-    """Otros pagos (OtroPago): subsidio para el empleo."""
+    """Otros pagos (OtrosPagos), tal como se timbran."""
     disabilities: NotRequired[list[ExternalPayrollReceiptCreateDisabilitiesItem]]
     """Incapacidades: con la percepción 014 o la deducción 006."""
     totals: ExternalPayrollReceiptCreateTotals
@@ -24574,7 +26329,7 @@ class ExternalPayrollReceiptCreate(TypedDict):
     replaces: NotRequired[str]
     """El recibo vigente (inv_… o UUID) que este sustituye: relación 04 y se cancela con motivo 01."""
     send_email: NotRequired[bool]
-    """true para mandar el PDF y el XML por correo al timbrar, con el diseño de Fiscalisto. Por omisión no se envía. A un cliente con «Enviar al timbrar: Nunca» no se le envía aunque sea true: warnings lo dice y POST /v1/invoices/{id}/send sí se la manda."""
+    """true manda el recibo a employee.email al timbrarse."""
     metadata: NotRequired[dict[str, str]]
     """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
 
@@ -24608,7 +26363,7 @@ ListSandboxesParams = TypedDict(
 
 class CreateTestClockParams(TypedDict):
     frozen_time: NotRequired[str]
-    """Dónde empieza el reloj; si no la manda, ahora."""
+    """Dónde empieza el reloj: la hora real o después, no el pasado. Si no la manda, ahora."""
 
 
 class AdvanceTestClockParams(TypedDict):
@@ -24624,7 +26379,7 @@ class CreateIssuerParamsEmployerRegistrationsItem(TypedDict):
     imss_guide: NotRequired[str | None]
     """Guía de 5 dígitos de su subdelegación del IMSS."""
     risk_premium: NotRequired[float | None]
-    """Prima de riesgo de trabajo de este registro (como fracción)."""
+    """Prima de riesgo de trabajo de este registro, como fracción: 0.5% es 0.005. De 0.005 a 0.15."""
     is_default: NotRequired[bool]
     """true si es el registro patronal principal del emisor."""
 
@@ -24682,7 +26437,7 @@ class UpdateIssuerParamsEmployerRegistrationsItem(TypedDict):
     imss_guide: NotRequired[str | None]
     """Guía de 5 dígitos de su subdelegación del IMSS."""
     risk_premium: NotRequired[float | None]
-    """Prima de riesgo de trabajo de este registro (como fracción)."""
+    """Prima de riesgo de trabajo de este registro, como fracción: 0.5% es 0.005. De 0.005 a 0.15."""
     is_default: NotRequired[bool]
     """true si es el registro patronal principal del emisor."""
 
@@ -24760,7 +26515,7 @@ class UpdateIssuerBankAccountsParams(TypedDict):
 class GetScheduleSettingsParams(TypedDict):
     """Los parámetros de GET /v1/schedule_settings."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateScheduleSettingsParams(TypedDict):
@@ -24833,6 +26588,7 @@ ListInvoicesParams = TypedDict(
         "date[gt]": "NotRequired[str]",
         "date[lte]": "NotRequired[str]",
         "date[lt]": "NotRequired[str]",
+        "related_to": "NotRequired[str]",
         "cost_center": "NotRequired[str]",
         "created[gte]": "NotRequired[str]",
         "created[gt]": "NotRequired[str]",
@@ -25014,6 +26770,8 @@ class UpdateInvoiceParamsItemsItem(TypedDict):
     """Complemento de Hidrocarburos y Petrolíferos: obligatorio en cada concepto de diésel (15101505) o gasolina (15101514, 15101515) de una factura o nota de crédito, en litros (LTR)."""
     addenda: NotRequired[dict[str, str]]
     """Addenda del receptor (Walmart, Soriana…), con sus propios campos."""
+    price_includes_tax: NotRequired[bool]
+    """unit_price y discount van con IVA incluido: el concepto suma exactamente cantidad × unit_price − discount, y Fiscalisto calcula el precio sin impuestos y el IVA que van en el CFDI. Con un product que lleva ISH, también lo incluye. No va en un concepto con IEPS."""
 
 
 class UpdateInvoiceParamsCartaPorteInternational(TypedDict):
@@ -26019,6 +27777,7 @@ UpdateInvoiceParams = TypedDict(
         "warehouse": "NotRequired[str]",
         "customer": "NotRequired[str | UpdateInvoiceParamsCustomer]",
         "items": "NotRequired[list[UpdateInvoiceParamsItemsItem]]",
+        "use_price_list": "NotRequired[bool]",
         "type": "NotRequired[Literal[\"I\", \"T\"]]",
         "carta_porte": "NotRequired[UpdateInvoiceParamsCartaPorte]",
         "carta_porte_exemption": "NotRequired[Literal[\"2.7.7.2.1\", \"2.7.7.2.2\", \"2.7.7.2.3\"]]",
@@ -26321,7 +28080,7 @@ class SetInvoiceOnlinePaymentParams(TypedDict):
 class GetCashForecastParams(TypedDict):
     """Los parámetros de GET /v1/cash_forecast."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     customers_pay_days_later: NotRequired[int]
     """Escenario: sus clientes le pagan estos días después (0 a 120)."""
     pay_suppliers_days_later: NotRequired[int]
@@ -26401,15 +28160,17 @@ class AdjustCashForecastParams(TypedDict):
 
 class CreateBankTransactionsParamsTransactionsItem(TypedDict):
     date: str
-    """El día del depósito (AAAA-MM-DD)."""
+    """El día del movimiento (AAAA-MM-DD)."""
     amount: float
-    """Lo depositado, en pesos. Los retiros no se mandan."""
+    """El importe, en pesos y siempre positivo."""
+    direction: NotRequired[Literal["deposit", "withdrawal"]]
+    """deposit (por omisión) o withdrawal: un retiro, que va a los movimientos de banco de la contabilidad (GET /v1/accounting/bank_movements)."""
     description: str
     """El concepto del banco, como viene (SPEI, nombre del ordenante…)."""
     reference: NotRequired[str]
     """La referencia o clave de rastreo."""
     payer_tax_id: NotRequired[str]
-    """El RFC de quien depositó, si lo sabe (ayuda a sugerir la factura)."""
+    """El RFC de quien depositó, si lo sabe (ayuda a sugerir la factura); en un retiro, el de quien lo recibió."""
 
 
 class CreateBankTransactionsParams(TypedDict):
@@ -26418,7 +28179,7 @@ class CreateBankTransactionsParams(TypedDict):
     account: NotRequired[str]
     """La cuenta (CLABE o número; se guardan sus últimos 4 dígitos)."""
     transactions: list[CreateBankTransactionsParamsTransactionsItem]
-    """Los depósitos, hasta 1,000 por solicitud."""
+    """Los movimientos, hasta 1,000 por solicitud."""
 
 
 # Los parámetros de GET /v1/bank_transactions.
@@ -26586,7 +28347,49 @@ class CreatePaymentParams(TypedDict):
     """Tipo de cambio a pesos (TipoCambio). Obligatorio si la moneda no es MXN; use el del DOF del día anterior."""
     series: NotRequired[str]
     """Serie (Serie), hasta 25 caracteres. Cada serie lleva sus propios folios."""
+    replaces: NotRequired[str]
+    """El complemento de pago que este sustituye (inv_… o su UUID): se timbra el corregido relacionado 04, con su parcialidad y el saldo de antes, y después se cancela el anterior con motivo 01."""
     documents: list[CreatePaymentParamsDocumentsItem]
+    """Las facturas que paga (DoctoRelacionado)."""
+    send_email: NotRequired[bool]
+    """true para mandar el PDF y el XML por correo al timbrar, con el diseño de Fiscalisto. Por omisión no se envía. A un cliente con «Enviar al timbrar: Nunca» no se le envía aunque sea true: warnings lo dice y POST /v1/invoices/{id}/send sí se la manda."""
+    email: NotRequired[str]
+    """Correo a donde se envía (varios separados por comas). Solo se usa si se pide enviarlo."""
+    email_cc: NotRequired[str | None]
+    """Correos con copia, separados por comas."""
+    metadata: NotRequired[dict[str, str]]
+    """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
+    bank_transaction: NotRequired[str]
+    """El depósito (btx_…) con que le pagaron: queda conciliado con este complemento, y date es su día si no manda otra."""
+
+
+class PreviewPaymentParamsDocumentsItem(TypedDict):
+    invoice: str
+    """La factura (inv_… o su UUID)."""
+    amount: float
+    """Lo que se paga de esa factura (ImpPagado), en la moneda de la factura."""
+    received: NotRequired[float | None]
+    """Solo si la factura es de otra moneda que el pago: lo que recibió por ella en la moneda del pago. Fiscalisto calcula la equivalencia (EquivalenciaDR)."""
+
+
+class PreviewPaymentParams(TypedDict):
+    issuer: NotRequired[str]
+    """Emisor (iss_…). Si la llave tiene un solo emisor o la cuenta tiene uno solo, puede omitirse."""
+    date: NotRequired[str]
+    """Fecha en que le pagaron (FechaPago), AAAA-MM-DD. Por omisión hoy."""
+    payment_form: str
+    """Forma de pago (FormaPago), clave de c_FormaPago: 01 efectivo, 03 transferencia, 04 tarjeta de crédito, 28 débito, 99 por definir… Obligatoria con PUE; con PPD es 99."""
+    operation_number: NotRequired[str | None]
+    """Número de operación del pago (NumOperacion), como el rastreo SPEI."""
+    currency: NotRequired[str]
+    """Moneda, clave ISO 4217 de c_Moneda (MXN, USD, EUR…). Por omisión MXN."""
+    exchange_rate: NotRequired[float | None]
+    """Tipo de cambio a pesos (TipoCambio). Obligatorio si la moneda no es MXN; use el del DOF del día anterior."""
+    series: NotRequired[str]
+    """Serie (Serie), hasta 25 caracteres. Cada serie lleva sus propios folios."""
+    replaces: NotRequired[str]
+    """El complemento de pago que este sustituye (inv_… o su UUID): se timbra el corregido relacionado 04, con su parcialidad y el saldo de antes, y después se cancela el anterior con motivo 01."""
+    documents: list[PreviewPaymentParamsDocumentsItem]
     """Las facturas que paga (DoctoRelacionado)."""
     send_email: NotRequired[bool]
     """true para mandar el PDF y el XML por correo al timbrar, con el diseño de Fiscalisto. Por omisión no se envía. A un cliente con «Enviar al timbrar: Nunca» no se le envía aunque sea true: warnings lo dice y POST /v1/invoices/{id}/send sí se la manda."""
@@ -26623,6 +28426,26 @@ class CreateCreditNoteParams(TypedDict):
     """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
 
 
+class RestockCreditNoteParamsItemsItem(TypedDict):
+    line: int
+    """La línea de la devolución (`line`): 0 es la primera."""
+    quantity: NotRequired[float]
+    """Cuántas unidades regresaron. Por omisión, las que faltan."""
+    lot: NotRequired[str]
+    """El lote, si el producto lleva lotes."""
+    expires_on: NotRequired[str]
+    """La caducidad de ese lote (AAAA-MM-DD)."""
+    serials: NotRequired[list[str]]
+    """Los números de serie, si el producto lleva series: uno por pieza."""
+
+
+class RestockCreditNoteParams(TypedDict):
+    warehouse: NotRequired[str]
+    """El almacén (whs_…) al que entra. Por omisión, el de la sucursal de la nota (`warehouse`)."""
+    items: NotRequired[list[RestockCreditNoteParamsItemsItem]]
+    """Lo que regresó. Sin items, todo lo que falta por recibir."""
+
+
 class CreateAdvanceParamsCustomerForeign(TypedDict):
     """Si es extranjero: su país de residencia (ResidenciaFiscal, c_Pais) y su número de registro tributario (NumRegIdTrib), con el RFC genérico XEXX010101000."""
     country: str
@@ -26654,7 +28477,7 @@ class CreateAdvanceParams(TypedDict):
     customer: str | CreateAdvanceParamsCustomer
     """El cliente (Receptor): el id de uno de su catálogo (cus_…) o sus datos. Obligatorio salvo en un traslado (type T), cuyo receptor es el propio emisor."""
     use: NotRequired[str]
-    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 con régimen 616."""
+    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 si el régimen del cliente no lo admite, como 605 y 616."""
     amount: float
     """Lo que pagó el cliente, con IVA incluido."""
     iva: NotRequired[Literal["0", "0.16", "0.08", "exento"]]
@@ -26777,7 +28600,7 @@ class CreateRetentionParamsPlatformServicesItemContribution(TypedDict):
     amount: float
     """Importe."""
     state: str
-    """Entidad federativa donde trabaja (ClaveEntFed): JAL, CMX, NLE…"""
+    """Entidad federativa de la contribución (catRetenciones): 01 Aguascalientes a 32 Zacatecas, en orden alfabético."""
 
 
 class CreateRetentionParamsPlatformServicesItem(TypedDict):
@@ -27136,7 +28959,7 @@ class CreateRetentionBatchParamsRetentionsItemPlatformServicesItemContribution(T
     amount: float
     """Importe."""
     state: str
-    """Entidad federativa donde trabaja (ClaveEntFed): JAL, CMX, NLE…"""
+    """Entidad federativa de la contribución (catRetenciones): 01 Aguascalientes a 32 Zacatecas, en orden alfabético."""
 
 
 class CreateRetentionBatchParamsRetentionsItemPlatformServicesItem(TypedDict):
@@ -27560,6 +29383,9 @@ ListEmployeesParams = TypedDict(
         "limit": "NotRequired[int]",
         "starting_after": "NotRequired[str]",
         "issuer": "NotRequired[str]",
+        "tax_id": "NotRequired[str]",
+        "curp": "NotRequired[str]",
+        "number": "NotRequired[str]",
         "employer_registration": "NotRequired[str]",
         "created[gte]": "NotRequired[str]",
         "created[gt]": "NotRequired[str]",
@@ -27568,6 +29394,92 @@ ListEmployeesParams = TypedDict(
         "metadata": "NotRequired[dict[str, str]]",
     },
 )
+
+
+class CreateEmployeeImportParamsEmployeesItem(TypedDict):
+    name: str
+    """Nombre completo del empleado, como en su constancia de situación fiscal."""
+    tax_id: str
+    """RFC (Rfc), 12 caracteres una persona moral y 13 una física."""
+    curp: str
+    """CURP, 18 caracteres."""
+    social_security_number: str
+    """Número de seguridad social (NumSeguridadSocial), 11 dígitos."""
+    zip: str
+    """Código postal del domicilio fiscal, 5 dígitos, como en la constancia de situación fiscal. El de un emisor es el lugar de expedición (LugarExpedicion) de sus comprobantes."""
+    email: NotRequired[str | None]
+    """Correo del empleado, a donde van sus recibos con send_email."""
+    start_date: str
+    """Fecha de inicio de la relación laboral (FechaInicioRelLaboral), AAAA-MM-DD."""
+    daily_salary: float
+    """Salario diario."""
+    integrated_daily_salary: float
+    """Salario diario integrado (SalarioDiarioIntegrado): no menor al salario diario."""
+    aguinaldo_days: NotRequired[float]
+    """Días de aguinaldo al año: al menos 15 (LFT art. 87), que es el valor por omisión."""
+    vacation_premium: NotRequired[float]
+    """Prima vacacional como fracción del salario de sus vacaciones: al menos 0.25 (LFT art. 80), el valor por omisión."""
+    pantry_vouchers: NotRequired[float]
+    """Vales de despensa al mes (percepción 029), por los días pagados de cada recibo ordinario: exentos como previsión social con el límite del artículo 93 de la LISR. 0 por omisión."""
+    savings_fund_rate: NotRequired[float]
+    """Fondo de ahorro: fracción del sueldo de cada recibo que aporta la empresa y el trabajador por igual, hasta 0.13 (LISR art. 27 fr. XI). Va como percepción 005 y como deducciones 004 (claves FAT y FAE) de ambas aportaciones. 0 por omisión."""
+    contract_type: NotRequired[Literal["01", "02", "03", "04", "05", "06", "07", "08"]]
+    """Tipo de contrato (TipoContrato), c_TipoContrato. Por omisión 01, por tiempo indeterminado."""
+    workday_type: NotRequired[str]
+    """Tipo de jornada (TipoJornada), c_TipoJornada. Por omisión 01, diurna."""
+    periodicity: NotRequired[str]
+    """Periodicidad del pago (PeriodicidadPago): 02 semanal, 03 catorcenal, 04 quincenal (por omisión), 05 mensual."""
+    risk_class: NotRequired[str]
+    """Clase de riesgo del puesto ante el IMSS (RiesgoPuesto), 1 a 5. Por omisión 1."""
+    state: str
+    """Entidad federativa donde trabaja (ClaveEntFed): JAL, CMX, NLE…"""
+    border_zone: NotRequired[bool]
+    """true si trabaja en la zona libre de la frontera norte (salario mínimo de frontera)."""
+    unionized: NotRequired[bool]
+    """true si es sindicalizado (Sindicalizado)."""
+    department: NotRequired[str | None]
+    """Departamento (Departamento)."""
+    position: NotRequired[str | None]
+    """Puesto (Puesto)."""
+    clabe: NotRequired[str | None]
+    """CLABE de 18 dígitos de la cuenta del empleado: a donde le paga el archivo para el banco (POST /v1/payroll_bank_files)."""
+    given_names: NotRequired[str | None]
+    """Nombre(s), como en su CURP. Con first_surname y second_surname, los archivos del IMSS (IDSE y SUA) escriben el nombre en sus tres partes; sin ellos, Fiscalisto lo separa con la CURP."""
+    first_surname: NotRequired[str | None]
+    """Primer apellido, como en su CURP."""
+    second_surname: NotRequired[str | None]
+    """Segundo apellido (vacío si tiene uno)."""
+    imss_worker_type: NotRequired[Literal["1", "2", "3", "4"]]
+    """Tipo de trabajador del IMSS: 1 permanente, 2 eventual de la ciudad, 3 eventual de la construcción, 4 eventual del campo. Por omisión 1."""
+    imss_salary_type: NotRequired[Literal["0", "1", "2"]]
+    """Tipo de salario del IMSS: 0 fijo, 1 variable, 2 mixto. Por omisión 0."""
+    imss_reduced_week: NotRequired[Literal["0", "1", "2", "3", "4", "5", "6"]]
+    """Semana o jornada reducida: 0 normal, 1 a 5 los días que trabaja a la semana, 6 jornada de menos de 8 horas. Por omisión 0."""
+    family_medicine_unit: NotRequired[str | None]
+    """Unidad de medicina familiar (UMF) del IMSS, opcional."""
+    employer_registration: NotRequired[str | None]
+    """Registro patronal del IMSS al que pertenece el empleado (11 caracteres). Si se omite o es null, usa el registro patronal principal del emisor."""
+    metadata: NotRequired[dict[str, str]]
+    """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
+    number: NotRequired[str]
+    """Su número de empleado; sin él, el que ya tenía o el siguiente disponible."""
+    vacation_balance_days: NotRequired[float]
+    """Días de vacaciones de años cumplidos que tenía pendientes en vacation_as_of."""
+    record_imss_alta: NotRequired[bool]
+    """Si no es el record_imss_alta de la importación."""
+
+
+class CreateEmployeeImportParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    employees: list[CreateEmployeeImportParamsEmployeesItem]
+    """Los empleados, con los campos de POST /v1/employees (sin end_date ni exit_reason)."""
+    update_existing: NotRequired[bool]
+    """true: a quien ya existe (mismo RFC o CURP) le cambia los campos que mande; false: lo deja como está."""
+    record_imss_alta: NotRequired[bool]
+    """true: deja por presentar el alta ante el IMSS de cada empleado nuevo, como POST /v1/employees. Por omisión false: el personal que viene de otro sistema ya está dado de alta."""
+    vacation_as_of: NotRequired[str]
+    """El día de los vacation_balance_days; por omisión, hoy."""
 
 
 class CreateEmployeeRaiseParams(TypedDict):
@@ -27705,7 +29617,7 @@ class UpdateEmployeePortalParams(TypedDict):
 class GetEmployeeNoticeSettingsParams(TypedDict):
     """Los parámetros de GET /v1/employee_notice_settings."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateEmployeeNoticeSettingsParams(TypedDict):
@@ -27797,7 +29709,7 @@ class CreatePayrollReceiptParamsIncidentsBonusesItem(TypedDict):
 
 
 class CreatePayrollReceiptParamsIncidents(TypedDict):
-    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
+    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, incapacidad que paga la empresa, retroactivo, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
     double_hours: NotRequired[int]
     """Horas extra dobles (pagadas al doble), horas completas: hasta 9 por semana en 2026 y 2027, 10 en 2028, 11 en 2029 y 12 desde 2030 (LFT arts. 66 y transitorio cuarto del decreto DOF 01-05-2026). Exentas la mitad, hasta 5 UMA por semana; todas si gana el salario mínimo (LISR art. 93 fr. I)."""
     triple_hours: NotRequired[int]
@@ -27832,7 +29744,7 @@ class CreatePayrollReceiptParams(TypedDict):
     disability_days: NotRequired[int]
     """Días de incapacidad que expidió el IMSS en el periodo, de 0 a 31: no se pagan (salen de days) y no causan cuotas obreras del IMSS (LSS art. 31 fr. IV)."""
     incidents: NotRequired[CreatePayrollReceiptParamsIncidents]
-    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
+    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, incapacidad que paga la empresa, retroactivo, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
     replaces: NotRequired[str]
     """El recibo vigente (inv_… o UUID) que este corrige, calculado por Fiscalisto para el mismo empleado: el nuevo se calcula con los datos del empleado como están ahora, va relacionado con 04 y el anterior se cancela con motivo 01. Para un recibo que calculó su sistema use POST /v1/payroll_receipts/external con replaces."""
     send_email: NotRequired[bool]
@@ -27862,6 +29774,38 @@ class NetToGrossParams(TypedDict):
     """Vales de despensa al mes."""
     savings_fund_rate: NotRequired[float]
     """Fondo de ahorro como fracción del salario (hasta 0.13)."""
+
+
+class DistributePtuParamsEmployeesItem(TypedDict):
+    employee: str
+    """El empleado (emp_…) del emisor."""
+    days_worked: NotRequired[float]
+    """Días que trabajó en el año, si no son los de sus recibos. Cuentan como trabajados los de maternidad y los de riesgo de trabajo, no los de enfermedad general (LFT art. 127 fr. IV)."""
+    salary: NotRequired[float]
+    """Salario del año en cuota diaria, sin horas extra, gratificaciones ni otras prestaciones (LFT art. 124), si no es el de sus recibos."""
+    excluded: NotRequired[bool]
+    """true: es director, administrador o gerente general y no participa (LFT art. 127 fr. I)."""
+    trust: NotRequired[bool]
+    """true: es trabajador de confianza. Su salario cuenta hasta el del sindicalizado mejor pagado (o, si no hay, el del trabajador de planta mejor pagado) más 20% (LFT art. 127 fr. II)."""
+    temporary: NotRequired[bool]
+    """Solo para el contrato por hora (07): true si es eventual; participa con 60 días trabajados o más (LFT art. 127 fr. VII). Los contratos 02 a 05 ya cuentan como eventuales."""
+    average_ptu: NotRequired[float]
+    """El promedio de la PTU que recibió en los últimos tres años: su tope si le conviene más que tres meses de salario (LFT art. 127 fr. VIII)."""
+
+
+class DistributePtuParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    amount: float
+    """La PTU a repartir, en pesos: el 10% de la renta gravable de la declaración anual (LFT arts. 117 y 120)."""
+    year: NotRequired[int]
+    """El año de las utilidades; por omisión, el anterior a payment_date."""
+    payment_date: NotRequired[str]
+    """El día en que se pagará; por omisión, hoy."""
+    one_month_cap: NotRequired[bool]
+    """true: los ingresos del patrón vienen solo de su trabajo, o se dedica a cuidar bienes que dan rentas o a cobrar créditos e intereses. A nadie le toca más de un mes de salario (LFT art. 127 fr. III)."""
+    employees: NotRequired[list[DistributePtuParamsEmployeesItem]]
+    """Solo a quienes hay que corregirles algo: los demás participan con los días y el salario de sus recibos de ese año."""
 
 
 class PreviewPayrollReceiptParamsPeriod(TypedDict):
@@ -27903,7 +29847,7 @@ class PreviewPayrollReceiptParamsIncidentsBonusesItem(TypedDict):
 
 
 class PreviewPayrollReceiptParamsIncidents(TypedDict):
-    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
+    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, incapacidad que paga la empresa, retroactivo, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
     double_hours: NotRequired[int]
     """Horas extra dobles (pagadas al doble), horas completas: hasta 9 por semana en 2026 y 2027, 10 en 2028, 11 en 2029 y 12 desde 2030 (LFT arts. 66 y transitorio cuarto del decreto DOF 01-05-2026). Exentas la mitad, hasta 5 UMA por semana; todas si gana el salario mínimo (LISR art. 93 fr. I)."""
     triple_hours: NotRequired[int]
@@ -27938,7 +29882,7 @@ class PreviewPayrollReceiptParams(TypedDict):
     disability_days: NotRequired[int]
     """Días de incapacidad que expidió el IMSS en el periodo, de 0 a 31: no se pagan (salen de days) y no causan cuotas obreras del IMSS (LSS art. 31 fr. IV)."""
     incidents: NotRequired[PreviewPayrollReceiptParamsIncidents]
-    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
+    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, incapacidad que paga la empresa, retroactivo, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
     replaces: NotRequired[str]
     """El recibo vigente (inv_… o UUID) que este corrige, calculado por Fiscalisto para el mismo empleado: el nuevo se calcula con los datos del empleado como están ahora, va relacionado con 04 y el anterior se cancela con motivo 01. Para un recibo que calculó su sistema use POST /v1/payroll_receipts/external con replaces."""
     send_email: NotRequired[bool]
@@ -27962,14 +29906,16 @@ class CreateExtraordinaryPayrollReceiptParams(TypedDict):
     """ptu: lo que le toca a este empleado (la mitad de la PTU por días trabajados y la mitad por salario, con el tope de tres meses de salario). Fiscalisto calcula su parte exenta (15 UMA) y su ISR."""
     isr_method: NotRequired[Literal["lower", "art96", "art174"]]
     """aguinaldo y ptu: cómo retener el ISR de la parte gravada. lower (por omisión) el que retenga menos; art96 sumada al sueldo del mes; art174 el procedimiento opcional del Reglamento de la LISR."""
-    exit_reason: NotRequired[Literal["resignation", "dismissal", "justified_dismissal", "worker_rescission", "death"]]
-    """finiquito: resignation (renuncia, común acuerdo o fin de contrato, por omisión; prima de antigüedad solo con 15 años o más), dismissal (despido sin causa: suma 3 meses de salario integrado y la prima de antigüedad), justified_dismissal (despido por una causa del art. 47 de la LFT: sin indemnización, con prima de antigüedad), worker_rescission (el trabajador rescinde por una causa del art. 51: 3 meses, 20 días por año y prima de antigüedad) o death (fallecimiento: prima de antigüedad a sus beneficiarios, sin importar los años)."""
+    exit_reason: NotRequired[Literal["resignation", "dismissal", "justified_dismissal", "worker_rescission", "business_closure", "workforce_reduction", "disability", "death"]]
+    """finiquito: resignation (renuncia, común acuerdo o fin de contrato, por omisión; prima de antigüedad solo con 15 años o más), dismissal (despido sin causa: suma 3 meses de salario integrado y la prima de antigüedad), justified_dismissal (despido por una causa del art. 47 de la LFT: sin indemnización, con prima de antigüedad), worker_rescission (el trabajador rescinde por una causa del art. 51: 3 meses, 20 días por año y prima de antigüedad), business_closure (la empresa o el establecimiento cierra o termina sus trabajos, art. 434: 3 meses y prima de antigüedad, art. 436), workforce_reduction (reducción de personal por maquinaria o procedimientos nuevos, art. 439: 4 meses, 20 días por año y prima de antigüedad), disability (incapacidad que no viene del trabajo, art. 54: 1 mes de salario y 12 días por año, sin importar los años) o death (fallecimiento: prima de antigüedad a sus beneficiarios, sin importar los años)."""
     twenty_days_per_year: NotRequired[bool]
     """finiquito con dismissal: incluye 20 días por año de servicio (LFT art. 50 fr. II), cuando el patrón no lo reinstala; si el tipo de contrato del empleado es por obra o tiempo determinado (02, 03), la indemnización de la fr. I (la mitad del tiempo servido si fue menos de un año; 6 meses más 20 días por año siguiente)."""
     vacation_days_taken: NotRequired[float]
     """finiquito: los días de vacaciones del año de servicio en curso que ya tomó. Por omisión, los de sus recibos timbrados (GET /v1/employees/{id}/vacations)."""
     vacation_days_owed: NotRequired[float]
     """finiquito: los días de vacaciones de años de servicio cumplidos que no disfrutó ni han prescrito; se pagan con su prima vacacional. Por omisión, pending_days de sus vacaciones."""
+    daily_commissions: NotRequired[float]
+    """aguinaldo y finiquito: lo que el empleado gana en comisiones por día, en promedio del último año (LFT art. 289); se suma a su salario diario en todo el cálculo. Por omisión, el promedio de las comisiones (028) de sus recibos timbrados; 0 las deja fuera."""
     send_email: NotRequired[bool]
     """true para mandar el PDF y el XML por correo al timbrar, con el diseño de Fiscalisto. Por omisión no se envía. A un cliente con «Enviar al timbrar: Nunca» no se le envía aunque sea true: warnings lo dice y POST /v1/invoices/{id}/send sí se la manda."""
     metadata: NotRequired[dict[str, str]]
@@ -27993,14 +29939,16 @@ class PreviewExtraordinaryPayrollReceiptParams(TypedDict):
     """ptu: lo que le toca a este empleado (la mitad de la PTU por días trabajados y la mitad por salario, con el tope de tres meses de salario). Fiscalisto calcula su parte exenta (15 UMA) y su ISR."""
     isr_method: NotRequired[Literal["lower", "art96", "art174"]]
     """aguinaldo y ptu: cómo retener el ISR de la parte gravada. lower (por omisión) el que retenga menos; art96 sumada al sueldo del mes; art174 el procedimiento opcional del Reglamento de la LISR."""
-    exit_reason: NotRequired[Literal["resignation", "dismissal", "justified_dismissal", "worker_rescission", "death"]]
-    """finiquito: resignation (renuncia, común acuerdo o fin de contrato, por omisión; prima de antigüedad solo con 15 años o más), dismissal (despido sin causa: suma 3 meses de salario integrado y la prima de antigüedad), justified_dismissal (despido por una causa del art. 47 de la LFT: sin indemnización, con prima de antigüedad), worker_rescission (el trabajador rescinde por una causa del art. 51: 3 meses, 20 días por año y prima de antigüedad) o death (fallecimiento: prima de antigüedad a sus beneficiarios, sin importar los años)."""
+    exit_reason: NotRequired[Literal["resignation", "dismissal", "justified_dismissal", "worker_rescission", "business_closure", "workforce_reduction", "disability", "death"]]
+    """finiquito: resignation (renuncia, común acuerdo o fin de contrato, por omisión; prima de antigüedad solo con 15 años o más), dismissal (despido sin causa: suma 3 meses de salario integrado y la prima de antigüedad), justified_dismissal (despido por una causa del art. 47 de la LFT: sin indemnización, con prima de antigüedad), worker_rescission (el trabajador rescinde por una causa del art. 51: 3 meses, 20 días por año y prima de antigüedad), business_closure (la empresa o el establecimiento cierra o termina sus trabajos, art. 434: 3 meses y prima de antigüedad, art. 436), workforce_reduction (reducción de personal por maquinaria o procedimientos nuevos, art. 439: 4 meses, 20 días por año y prima de antigüedad), disability (incapacidad que no viene del trabajo, art. 54: 1 mes de salario y 12 días por año, sin importar los años) o death (fallecimiento: prima de antigüedad a sus beneficiarios, sin importar los años)."""
     twenty_days_per_year: NotRequired[bool]
     """finiquito con dismissal: incluye 20 días por año de servicio (LFT art. 50 fr. II), cuando el patrón no lo reinstala; si el tipo de contrato del empleado es por obra o tiempo determinado (02, 03), la indemnización de la fr. I (la mitad del tiempo servido si fue menos de un año; 6 meses más 20 días por año siguiente)."""
     vacation_days_taken: NotRequired[float]
     """finiquito: los días de vacaciones del año de servicio en curso que ya tomó. Por omisión, los de sus recibos timbrados (GET /v1/employees/{id}/vacations)."""
     vacation_days_owed: NotRequired[float]
     """finiquito: los días de vacaciones de años de servicio cumplidos que no disfrutó ni han prescrito; se pagan con su prima vacacional. Por omisión, pending_days de sus vacaciones."""
+    daily_commissions: NotRequired[float]
+    """aguinaldo y finiquito: lo que el empleado gana en comisiones por día, en promedio del último año (LFT art. 289); se suma a su salario diario en todo el cálculo. Por omisión, el promedio de las comisiones (028) de sus recibos timbrados; 0 las deja fuera."""
     send_email: NotRequired[bool]
     """true para mandar el PDF y el XML por correo al timbrar, con el diseño de Fiscalisto. Por omisión no se envía. A un cliente con «Enviar al timbrar: Nunca» no se le envía aunque sea true: warnings lo dice y POST /v1/invoices/{id}/send sí se la manda."""
     metadata: NotRequired[dict[str, str]]
@@ -28029,6 +29977,58 @@ class CreatePayrollBatchParamsReceiptsItemPeriod(TypedDict):
     """Día de pago (FechaPago); sin él, el último día del periodo."""
 
 
+class CreatePayrollBatchParamsReceiptsItemIncidentsDisabilityPay(TypedDict):
+    """Si la empresa paga los disability_days del recibo: percepción 014 con su nodo Incapacidad. Exenta como previsión social con el límite de 7 UMA al año (art. 93 de la LISR); la de un riesgo de trabajo, toda."""
+    type: Literal["01", "02", "03", "04"]
+    """Tipo de incapacidad (c_TipoIncapacidad): 01 riesgo de trabajo, 02 enfermedad general, 03 maternidad, 04 licencia por cuidados médicos de hijos con cáncer."""
+    rate: float
+    """Lo que paga la empresa de cada día de incapacidad, como fracción del salario diario: 1 todo; 0.4 lo que completa el 60% que paga el IMSS."""
+
+
+# Retroactivo de un aumento: la diferencia de salario de los días ya pagados con el anterior, como percepción 001 (clave RET) gravada, que paga ISR con el sueldo del periodo (art. 96 de la LISR). Las cuotas IMSS de la diferencia las cubre la modificación de salario con su fecha en el SUA; el recibo no retiene la parte del trabajador (art. 38 de la LSS).
+CreatePayrollBatchParamsReceiptsItemIncidentsRetroactive = TypedDict(
+    "CreatePayrollBatchParamsReceiptsItemIncidentsRetroactive",
+    {
+        "from": "str",
+        "previous_salary": "float",
+        "days": "NotRequired[float]",
+    },
+)
+
+
+class CreatePayrollBatchParamsReceiptsItemIncidentsBonusesItem(TypedDict):
+    type: Literal["010", "049", "028", "038"]
+    """010 premio de puntualidad, 049 premio de asistencia, 028 comisiones, 038 otro bono (c_TipoPercepcion)."""
+    amount: float
+    """Importe."""
+    concept: NotRequired[str]
+    """Concepto del pago (ConceptoPago), c_TipoContribuyenteSujetoRetencion."""
+
+
+class CreatePayrollBatchParamsReceiptsItemIncidents(TypedDict):
+    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, incapacidad que paga la empresa, retroactivo, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
+    double_hours: NotRequired[int]
+    """Horas extra dobles (pagadas al doble), horas completas: hasta 9 por semana en 2026 y 2027, 10 en 2028, 11 en 2029 y 12 desde 2030 (LFT arts. 66 y transitorio cuarto del decreto DOF 01-05-2026). Exentas la mitad, hasta 5 UMA por semana; todas si gana el salario mínimo (LISR art. 93 fr. I)."""
+    triple_hours: NotRequired[int]
+    """Horas extra triples, las que pasan de las dobles de la semana (LFT art. 68). Gravadas."""
+    overtime_days: NotRequired[int]
+    """Días en que se trabajaron las horas extra (nodo HorasExtra); uno por cada 3 horas si no lo manda."""
+    sundays: NotRequired[int]
+    """Domingos trabajados: prima dominical del 25% del salario diario por cada uno (LFT art. 71), exenta hasta 1 UMA por domingo."""
+    rest_days_worked: NotRequired[int]
+    """Días de descanso semanal que trabajó sin descansar otro en su lugar: salario doble por cada uno además del día (LFT art. 73). Exentos con las horas extra: la mitad, hasta 5 UMA por semana entre ambos; todo si gana el salario mínimo (LISR art. 93 fr. I)."""
+    holidays_worked: NotRequired[int]
+    """Días de descanso obligatorio que trabajó (1 de enero, 1 de mayo, 16 de septiembre, 25 de diciembre, los lunes del art. 74 y la jornada electoral): salario doble por cada uno además del día (LFT art. 75), exento como rest_days_worked."""
+    vacation_days: NotRequired[float]
+    """Días de vacaciones que disfrutó en el periodo (se pagan como sueldo dentro de days): su prima vacacional con el porcentaje del empleado, exenta hasta 15 UMA en el año."""
+    disability_pay: NotRequired[CreatePayrollBatchParamsReceiptsItemIncidentsDisabilityPay]
+    """Si la empresa paga los disability_days del recibo: percepción 014 con su nodo Incapacidad. Exenta como previsión social con el límite de 7 UMA al año (art. 93 de la LISR); la de un riesgo de trabajo, toda."""
+    retroactive: NotRequired[CreatePayrollBatchParamsReceiptsItemIncidentsRetroactive]
+    """Retroactivo de un aumento: la diferencia de salario de los días ya pagados con el anterior, como percepción 001 (clave RET) gravada, que paga ISR con el sueldo del periodo (art. 96 de la LISR). Las cuotas IMSS de la diferencia las cubre la modificación de salario con su fecha en el SUA; el recibo no retiene la parte del trabajador (art. 38 de la LSS)."""
+    bonuses: NotRequired[list[CreatePayrollBatchParamsReceiptsItemIncidentsBonusesItem]]
+    """Premios, comisiones y bonos del periodo, gravados."""
+
+
 class CreatePayrollBatchParamsReceiptsItem(TypedDict):
     employee: str
     """El empleado (emp_…) del emisor del lote."""
@@ -28040,6 +30040,8 @@ class CreatePayrollBatchParamsReceiptsItem(TypedDict):
     """Faltas del periodo (días sin goce de sueldo), de 0 a 31: no se pagan (salen de days) y cotizan al IMSS solo en enfermedades y maternidad, hasta 7 por mes (LSS art. 31 fr. I)."""
     disability_days: NotRequired[int]
     """Días de incapacidad que expidió el IMSS en el periodo, de 0 a 31: no se pagan (salen de days) y no causan cuotas obreras del IMSS (LSS art. 31 fr. IV)."""
+    incidents: NotRequired[CreatePayrollBatchParamsReceiptsItemIncidents]
+    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, incapacidad que paga la empresa, retroactivo, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
     send_email: NotRequired[bool]
     """Mandarle su recibo por correo; sin él, lo que diga send_email del lote. Con true el empleado debe tener correo."""
     reference: NotRequired[str]
@@ -28056,7 +30058,7 @@ class CreatePayrollBatchParams(TypedDict):
     send_email: NotRequired[bool]
     """Mandar a cada empleado su recibo por correo (a los que tienen correo). Solo con receipts."""
     receipts: NotRequired[list[CreatePayrollBatchParamsReceiptsItem]]
-    """Los recibos que Fiscalisto calcula: un empleado (emp_…) en cada uno, como en POST /v1/payroll_receipts."""
+    """Los recibos que Fiscalisto calcula: un empleado (emp_…) en cada uno, con sus días e incidencias, como en POST /v1/payroll_receipts."""
     external_receipts: NotRequired[list[CreatePayrollBatchParamsExternalReceiptsItem]]
     """Los recibos que calculó su sistema de nómina, timbrados tal cual. En lugar de receipts."""
 
@@ -28115,7 +30117,7 @@ class CreatePayrollApprovalParamsReceiptsItemIncidentsBonusesItem(TypedDict):
 
 
 class CreatePayrollApprovalParamsReceiptsItemIncidents(TypedDict):
-    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
+    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, incapacidad que paga la empresa, retroactivo, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
     double_hours: NotRequired[int]
     """Horas extra dobles (pagadas al doble), horas completas: hasta 9 por semana en 2026 y 2027, 10 en 2028, 11 en 2029 y 12 desde 2030 (LFT arts. 66 y transitorio cuarto del decreto DOF 01-05-2026). Exentas la mitad, hasta 5 UMA por semana; todas si gana el salario mínimo (LISR art. 93 fr. I)."""
     triple_hours: NotRequired[int]
@@ -28148,7 +30150,7 @@ class CreatePayrollApprovalParamsReceiptsItem(TypedDict):
     disability_days: NotRequired[int]
     """Días de incapacidad que expidió el IMSS en el periodo, de 0 a 31."""
     incidents: NotRequired[CreatePayrollApprovalParamsReceiptsItemIncidents]
-    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
+    """Incidencias del periodo, como en Nómina › Emitir recibos: horas extra, domingos, descansos y festivos trabajados, vacaciones, incapacidad que paga la empresa, retroactivo, premios y comisiones. Fiscalisto calcula sus importes, su parte exenta y el ISR con el sueldo."""
 
 
 class CreatePayrollApprovalParams(TypedDict):
@@ -28415,7 +30417,7 @@ class UpdateEmployeeDeductionParams(TypedDict):
 class GetVariableSalaryParams(TypedDict):
     """Los parámetros de GET /v1/variable_salaries."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     bimester: str
     """AAAA-B: 2026-5 es septiembre–octubre de 2026."""
 
@@ -28432,7 +30434,7 @@ class ApplyVariableSalaryParams(TypedDict):
 class GetAnnualAdjustmentParams(TypedDict):
     """Los parámetros de GET /v1/annual_adjustments."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     year: int
     """El ejercicio: 2026."""
 
@@ -28451,7 +30453,7 @@ class UpdateAnnualAdjustmentParams(TypedDict):
 class GetPayrollTaxParams(TypedDict):
     """Los parámetros de GET /v1/payroll_taxes."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     month: str
     """El mes: 2026-11."""
 
@@ -28459,7 +30461,7 @@ class GetPayrollTaxParams(TypedDict):
 class GetPayrollAccumulatedParams(TypedDict):
     """Los parámetros de GET /v1/payroll_reports/accumulated."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     year: NotRequired[int]
     """El año: 2026 (por omisión, el actual)."""
     employee: NotRequired[str]
@@ -28469,7 +30471,7 @@ class GetPayrollAccumulatedParams(TypedDict):
 class GetPayrollCostParams(TypedDict):
     """Los parámetros de GET /v1/payroll_reports/cost."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     year: NotRequired[int]
     """El año: 2026 (por omisión, el actual)."""
 
@@ -28477,7 +30479,7 @@ class GetPayrollCostParams(TypedDict):
 class GetPayrollCalendarParams(TypedDict):
     """Los parámetros de GET /v1/payroll_calendar."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     days_ahead: NotRequired[int]
     """Hasta cuántos días adelante (por omisión 90, hasta 366)."""
     days_back: NotRequired[int]
@@ -28672,7 +30674,7 @@ class UpdateRepseContractParams(TypedDict):
 class GetRepseProfileParams(TypedDict):
     """Los parámetros de GET /v1/repse_profile."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateRepseProfileParams(TypedDict):
@@ -28707,13 +30709,13 @@ class UpdateRepseProfileParams(TypedDict):
 class GetRepseReturnParams(TypedDict):
     """Los parámetros de GET /v1/repse_returns/{period}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetPayrollOrgChartParams(TypedDict):
     """Los parámetros de GET /v1/payroll_org_chart."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     as_of: NotRequired[str]
     """Un día pasado (YYYY-MM-DD): el organigrama como estaba al cierre de ese día, con los jefes, departamentos y sucursales que tenían (se guardan desde el 21 de noviembre de 2026)."""
 
@@ -28820,7 +30822,7 @@ class PublishPayrollVacancyParams(TypedDict):
 class GetHiringParams(TypedDict):
     """Los parámetros de GET /v1/hiring."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateHiringSettingsParams(TypedDict):
@@ -28986,7 +30988,7 @@ class HireCandidateParams(TypedDict):
 class GetTrainingParams(TypedDict):
     """Los parámetros de GET /v1/training."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateTrainingSettingsParamsCommissionItem(TypedDict):
@@ -29165,7 +31167,7 @@ class UpdateEmployeeTrainingParams(TypedDict):
 class GetClimateParams(TypedDict):
     """Los parámetros de GET /v1/climate."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateClimatePolicyParams(TypedDict):
@@ -29423,7 +31425,7 @@ class CreateReviewCycleParamsRules(TypedDict):
     objectives_weight: float
     """Cuánto pesan los objetivos en el resultado, de 0 a 100; el resto son las competencias."""
     anonymous_min: int
-    """Compañeros o personas a su cargo con menos respuestas no cuentan, para que no se sepa quién contestó qué."""
+    """De 2 a 20. Compañeros o personas a su cargo con menos respuestas no cuentan, para que no se sepa quién contestó qué."""
     box_cuts: list[float]
     """Los cortes de desempeño de la matriz de 9 cuadros: debajo del primero es bajo, desde el segundo es alto."""
 
@@ -29505,7 +31507,7 @@ class UpdateReviewCycleParamsRules(TypedDict):
     objectives_weight: float
     """Cuánto pesan los objetivos en el resultado, de 0 a 100; el resto son las competencias."""
     anonymous_min: int
-    """Compañeros o personas a su cargo con menos respuestas no cuentan, para que no se sepa quién contestó qué."""
+    """De 2 a 20. Compañeros o personas a su cargo con menos respuestas no cuentan, para que no se sepa quién contestó qué."""
     box_cuts: list[float]
     """Los cortes de desempeño de la matriz de 9 cuadros: debajo del primero es bajo, desde el segundo es alto."""
 
@@ -30831,7 +32833,7 @@ class UpdateAttendanceRotationParams(TypedDict):
 class GetAttendanceSettingsParams(TypedDict):
     """Los parámetros de GET /v1/attendance/settings."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateAttendanceSettingsParamsDefaultScheduleItemSegmentsItem(TypedDict):
@@ -31124,7 +33126,7 @@ class ResolveAttendanceRequestParams(TypedDict):
 class GetAttendanceCalendarParams(TypedDict):
     """Los parámetros de GET /v1/attendance/calendar."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     month: str
     """El mes, AAAA-MM."""
     employee: NotRequired[str]
@@ -31294,7 +33296,7 @@ class CreateExpenseItemParams(TypedDict):
     foreign_currency: NotRequired[str | None]
     """La moneda (USD, EUR…)."""
     people: NotRequired[int]
-    """En alimentos, cuántas personas comieron: el tope es por persona."""
+    """En alimentos, cuántas personas comieron; en hospedaje, cuántas noches ampara, y en auto, cuántos días: el tope es por cada una."""
     payment: NotRequired[Literal["tarjeta_empresa", "tarjeta_propia", "efectivo", "transferencia", "otro"] | None]
     """Cómo se pagó: tarjeta_empresa (no se le reembolsa), tarjeta_propia, efectivo, transferencia u otro."""
     receipt: NotRequired[Literal["cfdi", "extranjero", "ticket", "ninguno"]]
@@ -31317,7 +33319,7 @@ class UpdateExpenseItemParams(TypedDict):
     foreign_currency: NotRequired[str | None]
     """La moneda (USD, EUR…)."""
     people: NotRequired[int]
-    """En alimentos, cuántas personas comieron: el tope es por persona."""
+    """En alimentos, cuántas personas comieron; en hospedaje, cuántas noches ampara, y en auto, cuántos días: el tope es por cada una."""
     payment: NotRequired[Literal["tarjeta_empresa", "tarjeta_propia", "efectivo", "transferencia", "otro"] | None]
     """Cómo se pagó: tarjeta_empresa (no se le reembolsa), tarjeta_propia, efectivo, transferencia u otro."""
     receipt: NotRequired[Literal["cfdi", "extranjero", "ticket", "ninguno"]]
@@ -31346,7 +33348,7 @@ class CreateExpenseMovementParams(TypedDict):
 class GetExpensePolicyParams(TypedDict):
     """Los parámetros de GET /v1/expense_policy."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateExpensePolicyParamsLimitsValue(TypedDict):
@@ -31400,7 +33402,7 @@ class CreateCustomerParams(TypedDict):
     email: NotRequired[str | None]
     """Correo del cliente (varios separados por comas), a donde van sus facturas con send_email."""
     use: NotRequired[str]
-    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 con régimen 616."""
+    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 si el régimen del cliente no lo admite, como 605 y 616."""
     foreign: NotRequired[CreateCustomerParamsForeign | None]
     """Si es extranjero: su país de residencia (ResidenciaFiscal, c_Pais) y su número de registro tributario (NumRegIdTrib), con el RFC genérico XEXX010101000."""
     group: NotRequired[str | None]
@@ -31413,6 +33415,8 @@ class CreateCustomerParams(TypedDict):
     """true si el cliente es contribuyente de IEPS: el IEPS va desglosado en vez de sumado al precio, salvo el del alcohol, tabacos y nicotina (tasas 0.5, 2, 0.32 y 1), que va en el precio siempre (LIEPS art. 19 fr. II)."""
     credit_days: NotRequired[int | None]
     """Sus días de crédito: sus facturas vencen estos días después de su fecha (due_date, cobranza); null: los de su grupo o los de la empresa."""
+    credit_limit: NotRequired[float | None]
+    """Su límite de crédito, en pesos: la app avisa al pasarlo y el punto de venta no le fía más; POST /v1/invoices no lo revisa. null: sin límite."""
     quote_valid_days: NotRequired[int | None]
     """Días que vale una cotización nueva para este cliente (valid_until); null: los de su grupo o los de la empresa (Ajustes › Horarios)."""
     payment_terms: NotRequired[str | None]
@@ -31474,7 +33478,7 @@ class UpdateCustomerParams(TypedDict):
     email: NotRequired[str | None]
     """Correo del cliente (varios separados por comas), a donde van sus facturas con send_email."""
     use: NotRequired[str]
-    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 con régimen 616."""
+    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 si el régimen del cliente no lo admite, como 605 y 616."""
     foreign: NotRequired[UpdateCustomerParamsForeign | None]
     """Si es extranjero: su país de residencia (ResidenciaFiscal, c_Pais) y su número de registro tributario (NumRegIdTrib), con el RFC genérico XEXX010101000."""
     group: NotRequired[str | None]
@@ -31487,10 +33491,19 @@ class UpdateCustomerParams(TypedDict):
     """true si el cliente es contribuyente de IEPS: el IEPS va desglosado en vez de sumado al precio, salvo el del alcohol, tabacos y nicotina (tasas 0.5, 2, 0.32 y 1), que va en el precio siempre (LIEPS art. 19 fr. II)."""
     credit_days: NotRequired[int | None]
     """Sus días de crédito: sus facturas vencen estos días después de su fecha (due_date, cobranza); null: los de su grupo o los de la empresa."""
+    credit_limit: NotRequired[float | None]
+    """Su límite de crédito, en pesos: la app avisa al pasarlo y el punto de venta no le fía más; POST /v1/invoices no lo revisa. null: sin límite."""
     quote_valid_days: NotRequired[int | None]
     """Días que vale una cotización nueva para este cliente (valid_until); null: los de su grupo o los de la empresa (Ajustes › Horarios)."""
     payment_terms: NotRequired[str | None]
     """Sus condiciones de pago («Crédito a 30 días»): las facturas nuevas en la app empiezan con ellas; null: las de la empresa. POST /v1/invoices no las pone solas: mándelas en payment_terms."""
+
+
+class UpdateCustomerAddendaParams(TypedDict):
+    type: Literal["walmart", "soriana", "liverpool", "homedepot", "chedraui", "femsa", "coppel", "autozone", "bimbo", "mabe", "pemex", "cfe", "generic"] | None
+    """Qué addenda pide (walmart, soriana, pemex…); null se la quita."""
+    values: NotRequired[dict[str, str]]
+    """Sus datos fijos, como el número de proveedor: los campos addenda.customer de esa addenda en POST /v1/invoices. Reemplazan a los que tenía."""
 
 
 class CreateCustomerDataRequestParams(TypedDict):
@@ -31759,7 +33772,7 @@ ListSatFindingCounterpartiesParams = TypedDict(
 class GetCompanyReportParams(TypedDict):
     """Los parámetros de GET /v1/company_report."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     date_gte: NotRequired[str]
     """Desde este día (AAAA-MM-DD)."""
     date_lte: NotRequired[str]
@@ -31797,6 +33810,30 @@ ListMaterialityInvoicesParams = TypedDict(
         "state": "NotRequired[Literal[\"complete\", \"partial\", \"none\"]]",
         "date_gte": "NotRequired[str]",
         "date_lte": "NotRequired[str]",
+    },
+)
+
+
+class CreateMaterialityEvidenceRequestParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    supplier_tax_id: str
+    """El RFC del proveedor que emitió las facturas."""
+    invoices: list[str]
+    """Los UUID de las facturas recibidas (ingresos) de ese proveedor, los de GET /v1/materiality_invoices."""
+    kinds: list[Literal["contract", "delivery", "photo", "payment"]]
+    """Qué se le pide: contract (contrato), delivery (entregables o recepción), photo (fotos) o payment (comprobante de pago)."""
+    note: NotRequired[str]
+    """Un mensaje para el proveedor."""
+
+
+CreateMaterialityDossierParams = TypedDict(
+    "CreateMaterialityDossierParams",
+    {
+        "issuer": "NotRequired[str]",
+        "supplier_tax_id": "str",
+        "from": "str",
+        "to": "str",
     },
 )
 
@@ -31918,13 +33955,13 @@ class UpdateSatReviewParams(TypedDict):
 class GetSatRiskCheckParams(TypedDict):
     """Los parámetros de GET /v1/sat_risk_check."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetTaxDiscrepancyParams(TypedDict):
     """Los parámetros de GET /v1/tax_discrepancy."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     year: NotRequired[int]
     """El ejercicio (por omisión, el año pasado)."""
     declared_income: NotRequired[float]
@@ -32457,7 +34494,7 @@ class LinkPurchaseOrderInvoiceParams(TypedDict):
 class GetPurchaseApprovalStepsParams(TypedDict):
     """Los parámetros de GET /v1/purchase_approval_steps."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class SetPurchaseApprovalStepsParamsStepsItemConditions(TypedDict):
@@ -32731,7 +34768,7 @@ class UpdatePurchaseScheduleParams(TypedDict):
 class GetSupplierPortalSettingsParams(TypedDict):
     """Los parámetros de GET /v1/supplier_portal_settings."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateSupplierPortalSettingsParams(TypedDict):
@@ -32858,7 +34895,7 @@ class SavePaymentPlanTemplateParams(TypedDict):
 class DeletePaymentPlanTemplateParams(TypedDict):
     """Los parámetros de DELETE /v1/payment_plan_templates/{id}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class CreateOrdersFromRequisitionsParamsLinesItem(TypedDict):
@@ -33159,7 +35196,7 @@ class ApplyStockCountParams(TypedDict):
 class GetInventorySettingsParams(TypedDict):
     """Los parámetros de GET /v1/inventory_settings."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateInventorySettingsParams(TypedDict):
@@ -33190,7 +35227,7 @@ class GetInventoryReportParams(TypedDict):
     type: Literal["valuation", "rotation", "slow_moving", "expiring", "abc"]
     """valuation, rotation, slow_moving, expiring o abc."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     warehouse: NotRequired[str]
     """Solo este almacén (whs_…). Por omisión, todos."""
     date: NotRequired[str]
@@ -33321,13 +35358,13 @@ class UpdateRoleParams(TypedDict):
 class DeleteRoleParams(TypedDict):
     """Los parámetros de DELETE /v1/roles/{id}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetOrgChartParams(TypedDict):
     """Los parámetros de GET /v1/org_chart."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateOrgChartPersonParams(TypedDict):
@@ -33364,13 +35401,13 @@ class UpdateOrgChartAreaParams(TypedDict):
 class DeleteOrgChartAreaParams(TypedDict):
     """Los parámetros de DELETE /v1/org_chart/areas/{id}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetApprovalPolicyParams(TypedDict):
     """Los parámetros de GET /v1/approval_policy."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateApprovalPolicyParams(TypedDict):
@@ -33480,6 +35517,10 @@ ListSatInvoicesParams = TypedDict(
         "cash_confirmed_at[gt]": "NotRequired[str]",
         "cash_confirmed_at[lte]": "NotRequired[str]",
         "cash_confirmed_at[lt]": "NotRequired[str]",
+        "downloaded_at[gte]": "NotRequired[str]",
+        "downloaded_at[gt]": "NotRequired[str]",
+        "downloaded_at[lte]": "NotRequired[str]",
+        "downloaded_at[lt]": "NotRequired[str]",
         "date_gte": "NotRequired[str]",
         "date_lte": "NotRequired[str]",
     },
@@ -33493,6 +35534,8 @@ class UpdateSatInvoiceParams(TypedDict):
     """Sus etiquetas, exactamente estas (hasta 10): ids (tag_…) o nombres; un nombre nuevo crea la etiqueta. [] se las quita. Una que puso una regla y no manda se queda quitada."""
     account: NotRequired[str | None]
     """El número de cuenta de su catálogo en que se registra su ingreso o gasto («601-84-002»), en vez de la de su categoría; null la regresa a la de su categoría. Solo facturas y notas de crédito, en un mes que no está cerrado; no Caja ni Bancos."""
+    category: NotRequired[Literal["Renta y arrendamiento", "Servicios profesionales", "Nómina y personal", "Transporte y fletes", "Combustible", "Viáticos y viajes", "Alimentos y representación", "Telecomunicaciones e internet", "Energía y agua", "Software y suscripciones", "Equipo de cómputo", "Papelería y oficina", "Mantenimiento y reparaciones", "Publicidad y marketing", "Seguros y fianzas", "Comisiones bancarias y financieras", "Impuestos y derechos", "Compras de mercancía e inventario", "Materias primas y producción", "Activo fijo y mobiliario", "Vehículos", "Capacitación", "Donativos", "Otros gastos"]]
+    """Solo recibidas: su categoría de gasto, que da su cuenta contable. Queda como puesta por una persona: ni la IA ni la regla de su proveedor la cambian después."""
 
 
 class MarkSatInvoicePaidParams(TypedDict):
@@ -33504,6 +35547,16 @@ class MarkSatInvoicePaidParams(TypedDict):
     """De dónde salió el dinero: petty_cash (caja chica), reimbursement (lo pagó una persona y se le reembolsó), bank u other. Obligatorio en una PUE."""
     note: NotRequired[str]
     """Una nota, hasta 500 caracteres."""
+
+
+class ReviewSatInvoiceFindingsParams(TypedDict):
+    codes: NotRequired[list[str]]
+    """Los hallazgos (code) de findings de la factura. Sin codes, todos los que tiene."""
+
+
+class ReopenSatInvoiceFindingsParams(TypedDict):
+    codes: NotRequired[list[str]]
+    """Los hallazgos (code) de findings de la factura. Sin codes, todos los que tiene."""
 
 
 class ListSatRetentionsParams(TypedDict):
@@ -33526,6 +35579,13 @@ class ListSatRetentionsParams(TypedDict):
     """Solo las de un ejercicio, como 2025."""
     month: NotRequired[int]
     """Solo las que cubren este mes (1 a 12): una anual de enero a diciembre cubre todos."""
+
+
+class CancelSatInvoiceParams(TypedDict):
+    motive: NotRequired[Literal["01", "02", "03", "04"]]
+    """Motivo (c_MotivoCancelacion): 01 con errores y ya hay una que la sustituye (substitution), 02 con errores sin sustituirla, 03 no se hizo la operación, 04 una venta de una factura global que se facturó a nombre del cliente."""
+    substitution: NotRequired[str]
+    """Con motive 01, la factura que la sustituye: su inv_…, su sat_… o su UUID."""
 
 
 class CancelSatRetentionParams(TypedDict):
@@ -33794,7 +35854,7 @@ ListPayoutsParams = TypedDict(
 class GetPayoutsPauseParams(TypedDict):
     """Los parámetros de GET /v1/payouts/pause."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class PausePayoutsParams(TypedDict):
@@ -33879,7 +35939,7 @@ ListSatDeclarationsParams = TypedDict(
 class GetSatDeclarationCalendarParams(TypedDict):
     """Los parámetros de GET /v1/sat_declarations/calendar."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     year: NotRequired[int]
     """El ejercicio, como 2026. Por omisión, el actual."""
 
@@ -33887,7 +35947,7 @@ class GetSatDeclarationCalendarParams(TypedDict):
 class GetSatAnnualPreloadParams(TypedDict):
     """Los parámetros de GET /v1/sat_declarations/annual_preload."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     year: NotRequired[int]
     """El ejercicio, como 2025. Por omisión, el anterior (el que se declara)."""
 
@@ -33957,7 +36017,7 @@ class CreateTicketParams(TypedDict):
     tip: NotRequired[float]
     """Propina: no va en la factura. El cliente puede escribir el total con ella o sin ella."""
     payment_form: str
-    """c_FormaPago de la venta: 01 efectivo, 04 tarjeta de crédito…"""
+    """c_FormaPago de la venta: 01 efectivo, 04 tarjeta de crédito… Si se pagó con varias, la de mayor monto (Guía de llenado del CFDI, FormaPago); con montos iguales, la que usted elija."""
     sold_at: NotRequired[str]
     """Cuándo se vendió: ISO 8601 (2026-10-02T13:45:00-06:00) o la hora de la Ciudad de México sin zona. Por omisión, ahora."""
     product: NotRequired[str]
@@ -34018,6 +36078,8 @@ class InvoiceTicketParamsForeign(TypedDict):
 
 
 class InvoiceTicketParams(TypedDict):
+    amount: NotRequired[float]
+    """Cuánto facturar ahora, impuestos incluidos, cuando la cuenta se divide entre varios (la autofactura debe permitirlo: `split_max`). Lo demás sigue por facturar. Pide el encabezado `Idempotency-Key`: así un reintento no timbra otra parte. Por omisión, todo lo que queda."""
     tax_id: str
     """RFC del cliente (XEXX010101000 para uno del extranjero)."""
     legal_name: str
@@ -34032,6 +36094,34 @@ class InvoiceTicketParams(TypedDict):
     """Con XEXX010101000: de dónde es y, opcionalmente, su tax ID."""
     cfdi_use: NotRequired[str]
     """Uso del CFDI (c_UsoCFDI, ej. G03). Con XEXX010101000 puede omitirse (S01)."""
+
+
+class CreateGlobalInvoiceParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…) que vendió. Por omisión, su único emisor."""
+    period_start: str
+    """Un día del periodo (AAAA-MM-DD), ya terminado: Fiscalisto toma el día, la semana (de lunes a domingo, sin salir del mes) o el mes al que pertenece, según `periodicity`."""
+    periodicity: NotRequired[Literal["01", "02", "04"]]
+    """c_Periodicidad: 01 diaria, 02 semanal o 04 mensual. Por omisión, la de la autofactura del emisor (`global_periodicity`)."""
+    currency: NotRequired[str]
+    """La moneda de los tickets, si el periodo tiene varias: cada una va en su propia factura global. Por omisión MXN, o la que haya."""
+    branch: NotRequired[str | None]
+    """La sucursal (brn_…) que la expide, o null la Matriz. Las ventas con IVA 8% de una sucursal en la región fronteriza van en una factura global propia, con el código postal de esa sucursal; todas las demás, en la de la Matriz. Por omisión, la primera pendiente: primero la de la Matriz."""
+
+
+# Los parámetros de GET /v1/global_invoices.
+ListGlobalInvoicesParams = TypedDict(
+    "ListGlobalInvoicesParams",
+    {
+        "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
+        "issuer": "NotRequired[str]",
+        "created[gte]": "NotRequired[str]",
+        "created[gt]": "NotRequired[str]",
+        "created[lte]": "NotRequired[str]",
+        "created[lt]": "NotRequired[str]",
+    },
+)
 
 
 class UpdateSelfInvoicingParamsPortalStyleColors(TypedDict):
@@ -34354,6 +36444,96 @@ ListPosRegistersParams = TypedDict(
 )
 
 
+class CreatePosRegisterParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    name: str
+    """Su nombre, único por emisor."""
+    preset: NotRequired[Literal["retail", "restaurant", "boutique", "services", "wholesale"]]
+    """El giro, con sus ajustes de partida al crearla: `retail` (por omisión), `restaurant`, `boutique`, `services` o `wholesale`."""
+    branch: NotRequired[str | None]
+    """Su sucursal (brn_…). `null`: la Matriz."""
+    warehouse: NotRequired[str | None]
+    """El almacén (whs_…) del que sale lo que vende, o `null`."""
+    close_mode: NotRequired[Literal["open", "blind_reveal", "blind_strict"]]
+    """El corte: `open` (muestra lo esperado), `blind_reveal` (ciego, se muestra al cerrar) o `blind_strict` (ciego: la diferencia solo la ve un supervisor)."""
+    cashier_pin: NotRequired[Literal["off", "optional", "required"]]
+    """El NIP de cajero: `off`, `optional` o `required`. Con `required`, una llave solo cobra si su persona es cajera de esta caja."""
+    payment_methods: NotRequired[list[Literal["28", "01", "04", "03", "08", "store_credit", "credit", "online_qr"]]]
+    """Las formas de pago que acepta: 01, 03, 04, 08, 28, `store_credit`, `credit` (fiado) y `online_qr`. Reemplazan a las que tenía."""
+    default_opening_cash: NotRequired[float]
+    """El fondo inicial que propone al abrir turno, en pesos."""
+    variance_tolerance: NotRequired[float]
+    """La diferencia de corte, en pesos, que no se avisa."""
+    max_cashier_discount_pct: NotRequired[float]
+    """El descuento máximo (%) que da un cajero sin un supervisor."""
+    tips_enabled: NotRequired[bool]
+    """Si acepta propinas."""
+    split_payments_enabled: NotRequired[bool]
+    """Si una venta se puede pagar con varias formas."""
+    free_items_enabled: NotRequired[bool]
+    """Si vende conceptos libres, fuera del catálogo."""
+    line_discounts_enabled: NotRequired[bool]
+    """Si permite descuentos por renglón."""
+    global_discounts_enabled: NotRequired[bool]
+    """Si permite un descuento a toda la venta."""
+    credit_sales_enabled: NotRequired[bool]
+    """Si vende fiado."""
+    layaways_enabled: NotRequired[bool]
+    """Si hace apartados."""
+    offline_enabled: NotRequired[bool]
+    """Si cobra sin internet y sincroniza después (y acepta `sold_at` en POST /v1/pos/sessions/{id}/sales)."""
+    kds_enabled: NotRequired[bool]
+    """Si manda comandas a la pantalla de cocina."""
+    active: NotRequired[bool]
+    """`false` la desactiva: ya no se abre turno en ella."""
+
+
+class UpdatePosRegisterParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    name: NotRequired[str]
+    """Su nombre, único por emisor."""
+    preset: NotRequired[Literal["retail", "restaurant", "boutique", "services", "wholesale"]]
+    """El giro, con sus ajustes de partida al crearla: `retail` (por omisión), `restaurant`, `boutique`, `services` o `wholesale`."""
+    branch: NotRequired[str | None]
+    """Su sucursal (brn_…). `null`: la Matriz."""
+    warehouse: NotRequired[str | None]
+    """El almacén (whs_…) del que sale lo que vende, o `null`."""
+    close_mode: NotRequired[Literal["open", "blind_reveal", "blind_strict"]]
+    """El corte: `open` (muestra lo esperado), `blind_reveal` (ciego, se muestra al cerrar) o `blind_strict` (ciego: la diferencia solo la ve un supervisor)."""
+    cashier_pin: NotRequired[Literal["off", "optional", "required"]]
+    """El NIP de cajero: `off`, `optional` o `required`. Con `required`, una llave solo cobra si su persona es cajera de esta caja."""
+    payment_methods: NotRequired[list[Literal["28", "01", "04", "03", "08", "store_credit", "credit", "online_qr"]]]
+    """Las formas de pago que acepta: 01, 03, 04, 08, 28, `store_credit`, `credit` (fiado) y `online_qr`. Reemplazan a las que tenía."""
+    default_opening_cash: NotRequired[float]
+    """El fondo inicial que propone al abrir turno, en pesos."""
+    variance_tolerance: NotRequired[float]
+    """La diferencia de corte, en pesos, que no se avisa."""
+    max_cashier_discount_pct: NotRequired[float]
+    """El descuento máximo (%) que da un cajero sin un supervisor."""
+    tips_enabled: NotRequired[bool]
+    """Si acepta propinas."""
+    split_payments_enabled: NotRequired[bool]
+    """Si una venta se puede pagar con varias formas."""
+    free_items_enabled: NotRequired[bool]
+    """Si vende conceptos libres, fuera del catálogo."""
+    line_discounts_enabled: NotRequired[bool]
+    """Si permite descuentos por renglón."""
+    global_discounts_enabled: NotRequired[bool]
+    """Si permite un descuento a toda la venta."""
+    credit_sales_enabled: NotRequired[bool]
+    """Si vende fiado."""
+    layaways_enabled: NotRequired[bool]
+    """Si hace apartados."""
+    offline_enabled: NotRequired[bool]
+    """Si cobra sin internet y sincroniza después (y acepta `sold_at` en POST /v1/pos/sessions/{id}/sales)."""
+    kds_enabled: NotRequired[bool]
+    """Si manda comandas a la pantalla de cocina."""
+    active: NotRequired[bool]
+    """`false` la desactiva: ya no se abre turno en ella."""
+
+
 class ListPosSessionsParams(TypedDict):
     """Los parámetros de GET /v1/pos/sessions."""
     issuer: NotRequired[str]
@@ -34384,15 +36564,26 @@ class CreatePosCashMovementParams(TypedDict):
     """El motivo."""
 
 
+class CreatePosSaleParamsItemsItemLocalTaxesItem(TypedDict):
+    retention: bool
+    """`false`: un traslado local que se suma (el ISH). `true`: una retención local que el cliente resta (el cedular); la factura global, a público en general, no la lleva."""
+    name: str
+    """Su nombre en el CFDI (ImpLocTrasladado o ImpLocRetenido), como «ISH»."""
+    rate: float
+    """La tasa en porcentaje: 3.5 es 3.5%."""
+
+
 class CreatePosSaleParamsItemsItem(TypedDict):
+    product: NotRequired[str]
+    """Un producto (prd_…) del catálogo: su descripción, claves, impuestos y precio (o su lista de precios) son los del catálogo."""
     product_id: NotRequired[int]
-    """Un producto del catálogo: su descripción, claves, impuestos y precio (o su lista de precios) son los del catálogo."""
+    """Use `product`. El número interno del producto."""
     description: NotRequired[str]
-    """Sin product_id (concepto libre): qué se vende."""
+    """Sin `product` (concepto libre): qué se vende."""
     quantity: float
     """Cantidad."""
     unit_price: NotRequired[float]
-    """Sin product_id, o de un producto de precio abierto: el precio unitario, con impuestos salvo que price_includes_tax sea false."""
+    """Sin `product`, o de un producto de precio abierto: el precio unitario, con impuestos salvo que price_includes_tax sea false."""
     price_includes_tax: NotRequired[bool]
     """Si unit_price ya trae impuestos. Por omisión true."""
     product_key: NotRequired[str]
@@ -34401,6 +36592,12 @@ class CreatePosSaleParamsItemsItem(TypedDict):
     """Concepto libre: su clave de unidad del SAT. Por omisión H87."""
     iva: NotRequired[Literal["0", "0.16", "0.08", "exento"]]
     """Concepto libre: su tasa de IVA. Por omisión 0.16."""
+    local_taxes: NotRequired[list[CreatePosSaleParamsItemsItemLocalTaxesItem]]
+    """Concepto libre: impuestos locales, como el ISH 3.5% de hospedaje. Un producto lleva los suyos."""
+    ieps: NotRequired[float | None]
+    """Concepto libre: su IEPS, una tasa de c_TasaOCuota como 0.08 o, con `ieps_factor` `Cuota`, pesos por unidad. Un producto lleva el suyo."""
+    ieps_factor: NotRequired[Literal["Tasa", "Cuota"]]
+    """`Tasa` (por omisión) o `Cuota` (pesos por unidad)."""
     discount_pct: NotRequired[float]
     """Descuento del renglón, en porcentaje."""
     discount_amount: NotRequired[float]
@@ -34459,6 +36656,8 @@ class CreatePosSaleParams(TypedDict):
     """La cuenta de lealtad que acumula (o canjea) puntos."""
     loyalty_redeem_points: NotRequired[int]
     """Puntos a canjear como descuento."""
+    sold_at: NotRequired[str]
+    """Cuándo se vendió (ISO 8601, o la hora de la Ciudad de México sin zona), para una venta que se cobró sin internet y se manda después: entre la apertura del turno y ahora. Pide una caja con `offline_enabled`, no revisa existencias y no acepta saldo a favor ni canje de puntos. Por omisión, ahora."""
     receipt_email: NotRequired[str]
     """Manda el ticket a este correo con su enlace para facturarlo. En pruebas solo a las personas de su cuenta."""
 
@@ -34503,7 +36702,7 @@ class ClosePosSessionParams(TypedDict):
 class GetPosReportParams(TypedDict):
     """Los parámetros de GET /v1/pos/reports."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     period: NotRequired[Literal["today", "7d", "30d", "month"]]
     """Periodo a consultar: `today`, `7d`, `30d` o `month`. Por omisión `today`."""
     register_id: NotRequired[str]
@@ -34655,7 +36854,7 @@ class GetTrialBalanceParams(TypedDict):
     month: str
     """El mes (AAAA-MM)."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetGeneralLedgerParams(TypedDict):
@@ -34669,7 +36868,7 @@ class GetGeneralLedgerParams(TypedDict):
     grouping_code: NotRequired[str]
     """Solo las cuentas de este código agrupador del SAT (102 trae 102.01, 102.02…), como el renglón de un estado financiero. Con account no se usa."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetFinancialStatementsParams(TypedDict):
@@ -34677,7 +36876,7 @@ class GetFinancialStatementsParams(TypedDict):
     month: str
     """El mes (AAAA-MM)."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetCashFlowParams(TypedDict):
@@ -34687,7 +36886,7 @@ class GetCashFlowParams(TypedDict):
     period: NotRequired[Literal["month", "year_to_date"]]
     """month (solo el mes) o year_to_date (de enero al mes, por omisión)."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetEquityChangesParams(TypedDict):
@@ -34695,7 +36894,7 @@ class GetEquityChangesParams(TypedDict):
     month: str
     """El mes (AAAA-MM)."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetComparativeStatementsParams(TypedDict):
@@ -34705,7 +36904,7 @@ class GetComparativeStatementsParams(TypedDict):
     compare_to: NotRequired[Literal["previous_year", "previous_month"]]
     """previous_year (el mismo mes del año anterior, por omisión) o previous_month."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetFinancialRatiosParams(TypedDict):
@@ -34713,7 +36912,7 @@ class GetFinancialRatiosParams(TypedDict):
     month: str
     """El mes (AAAA-MM)."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetCrossChecksParams(TypedDict):
@@ -34721,7 +36920,7 @@ class GetCrossChecksParams(TypedDict):
     year: NotRequired[int]
     """El ejercicio. Por omisión, el actual."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetVatRefundParams(TypedDict):
@@ -34729,7 +36928,7 @@ class GetVatRefundParams(TypedDict):
     month: NotRequired[str]
     """El mes del saldo a revisar (AAAA-MM). Sin él, solo los saldos."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 # Los parámetros de GET /v1/accounting/vat_refund_requests.
@@ -34828,7 +37027,7 @@ class GetTaxDeadlinesParams(TypedDict):
     pending: NotRequired[Literal["true", "false"]]
     """true: solo las que no se han presentado."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class SetCloseStepParams(TypedDict):
@@ -34860,7 +37059,7 @@ class GetCrossCheckCfdiParams(TypedDict):
     key: Literal["vat_charged", "vat_creditable", "vat_withheld", "isr_income", "isr_withheld_salaries", "isr_withheld_suppliers", "vat_withheld_suppliers"]
     """La cifra: vat_charged, vat_creditable, vat_withheld, isr_income, isr_withheld_salaries, isr_withheld_suppliers o vat_withheld_suppliers."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class ListLedgerAccountsParams(TypedDict):
@@ -34880,6 +37079,178 @@ class CreateLedgerAccountParams(TypedDict):
     """Emisor (iss_…). Si la llave tiene un solo emisor o la cuenta tiene uno solo, puede omitirse."""
 
 
+class ImportLedgerAccountsParamsAccountsItem(TypedDict):
+    number: str
+    """Su número en el catálogo, por ejemplo 210-01-01. No se repite."""
+    name: str
+    """Su nombre."""
+    grouping_code: str
+    """Una subcuenta del código agrupador del SAT (Anexo 24), por ejemplo 210.01."""
+
+
+class ImportLedgerAccountsParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    accounts: list[ImportLedgerAccountsParamsAccountsItem]
+    """Las cuentas de su catálogo, hasta 5,000 por solicitud."""
+
+
+class GetIncomeTaxSettingsParams(TypedDict):
+    """Los parámetros de GET /v1/accounting/income_tax_settings/{year}."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+
+
+class UpdateIncomeTaxSettingsParamsRental(TypedDict):
+    """Solo con regime rental."""
+    deduction: NotRequired[Literal["flat_35", "actual"] | None]
+    """flat_35 (la deducción opcional del 35%, artículo 115), actual (las deducciones comprobadas) o null si aún no la elige."""
+    quarterly: NotRequired[bool]
+    """true: paga cada trimestre porque solo tiene ingresos por arrendamiento de hasta 10 UMA al mes (artículo 116)."""
+    property_tax: NotRequired[dict[str, float]]
+    """El impuesto predial pagado, por mes. Cada mes que mande reemplaza al guardado."""
+
+
+class UpdateIncomeTaxSettingsParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    regime: NotRequired[Literal["corporation", "business_activity", "rental", "resico", "resico_corporation", "primary_sector", "transport_coordinator"]]
+    """El régimen con que se calcula: corporation (persona moral, régimen general, artículo 14 de la Ley del ISR), business_activity (persona física con actividad empresarial o profesional, artículo 106), rental (arrendamiento, artículo 116), resico (RESICO persona física, artículo 113-E), resico_corporation (RESICO persona moral, artículo 211), primary_sector (persona moral del sector primario, artículo 74) o transport_coordinator (coordinado del autotransporte, artículo 72). Por omisión, el guardado o el de su constancia."""
+    profit_coefficient: NotRequired[float]
+    """Persona moral: el coeficiente de utilidad del último ejercicio de 12 meses que lo tuvo (artículo 14), como 0.1254. En primary_sector, solo si optó por pagar con él todo el año."""
+    profit_sharing_paid: NotRequired[float]
+    """La PTU pagada en el año, en pesos."""
+    tax_losses: NotRequired[float]
+    """Las pérdidas fiscales de años anteriores por amortizar."""
+    first_year: NotRequired[bool]
+    """true: persona moral en su primer ejercicio, sin pagos provisionales."""
+    payroll_exemptions_not_reduced: NotRequired[bool]
+    """true: las prestaciones exentas no bajaron respecto del año anterior, y se deduce el 53% de ellas y no el 47% (artículo 28, fracción XXX)."""
+    payments: NotRequired[dict[str, float]]
+    """El ISR provisional ya pagado, por mes: {"1": 1200, "2": 980}. Cada mes que mande reemplaza al guardado; los demás se quedan."""
+    rental: NotRequired[UpdateIncomeTaxSettingsParamsRental]
+    """Solo con regime rental."""
+    agricultural_only: NotRequired[bool]
+    """RESICO persona física: true si vive solo de actividades agrícolas, ganaderas, silvícolas o pesqueras (artículo 113-E)."""
+    semiannual_payments: NotRequired[bool]
+    """primary_sector: true si presentó el aviso para pagar ISR, IVA y retenciones por semestre (regla 1.3 de la Resolución de Facilidades Administrativas 2026)."""
+    audited_statements: NotRequired[bool]
+    """corporation o business_activity: true si dictamina sus estados financieros ese ejercicio (artículo 32-A del Código Fiscal)."""
+    border_region_percent: NotRequired[float]
+    """corporation o business_activity inscrita en el estímulo de la región fronteriza: el porcentaje de sus ingresos que obtiene ahí, de 0 a 100."""
+    deductions_limit: NotRequired[Literal["up_to_limit", "over_limit"]]
+    """corporation, desde 2027, si su última declaración anual tuvo ingresos de más de 50 millones de pesos: up_to_limit si sus deducciones autorizadas fueron hasta 96.67% de ellos, over_limit si fueron más."""
+    ieps_creditable: NotRequired[bool]
+    """true: acredita el IEPS que le trasladan, así que no es gasto (artículo 28, fracción XV). Sin decirlo, se presume si cobró IEPS en el año."""
+    ieps_creditable_classes: NotRequired[dict[str, bool]]
+    """Lo mismo por clase de bien, por su inciso del artículo 2, fracción I de la Ley del IEPS (A, B, C, D, F, G, H, I, J) y beer la cerveza: manda sobre ieps_creditable en esa clase."""
+    machinery_activity: NotRequired[Literal["electricity", "metal", "paper", "manufacturing", "chemicals", "hydrocarbons", "textiles", "mining", "air_transport", "restaurants", "construction", "research", "components", "other"]]
+    """La actividad en que usa su otra maquinaria y equipo, que da su tasa de depreciación (artículo 35, o 209 en RESICO de personas morales)."""
+
+
+class ListForeignSuppliersParams(TypedDict):
+    """Los parámetros de GET /v1/accounting/foreign_suppliers."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+
+
+class CreateForeignSupplierParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    tax_number: str
+    """Su número de identificación fiscal en su país."""
+    name: str
+    """Su nombre o razón social."""
+    country: str
+    """Su país de residencia fiscal, con la clave de tres letras de la DIOT (USA, IRL…); ZZZ para otro."""
+    jurisdiction: NotRequired[str | None]
+    """Su jurisdicción fiscal. Solo con country ZZZ, que la pide."""
+    operation: Literal["goods_sale", "professional_services", "import"]
+    """El tipo de operación de la DIOT: goods_sale (02, enajenación de bienes), professional_services (03, servicios profesionales) o import (07, importación de bienes o servicios)."""
+    rfc: NotRequired[str | None]
+    """Su RFC en México, si está inscrito."""
+    digital_services: NotRequired[bool]
+    """true: plataforma de servicios digitales inscrita en el RFC, que cobra el IVA en su comprobante (artículo 18-D de la Ley del IVA); pide rfc. Las de la lista del SAT quedan en true por su RFC."""
+    account: NotRequired[str | None]
+    """El número de cuenta de su catálogo en que se registran sus operaciones; null: Gastos sin categoría."""
+
+
+class UpdateForeignSupplierParams(TypedDict):
+    tax_number: NotRequired[str]
+    """Su número de identificación fiscal en su país."""
+    name: NotRequired[str]
+    """Su nombre o razón social."""
+    country: NotRequired[str]
+    """Su país de residencia fiscal, con la clave de tres letras de la DIOT (USA, IRL…); ZZZ para otro."""
+    jurisdiction: NotRequired[str | None]
+    """Su jurisdicción fiscal. Solo con country ZZZ, que la pide."""
+    operation: NotRequired[Literal["goods_sale", "professional_services", "import"]]
+    """El tipo de operación de la DIOT: goods_sale (02, enajenación de bienes), professional_services (03, servicios profesionales) o import (07, importación de bienes o servicios)."""
+    rfc: NotRequired[str | None]
+    """Su RFC en México, si está inscrito."""
+    digital_services: NotRequired[bool]
+    """true: plataforma de servicios digitales inscrita en el RFC, que cobra el IVA en su comprobante (artículo 18-D de la Ley del IVA); pide rfc. Las de la lista del SAT quedan en true por su RFC."""
+    account: NotRequired[str | None]
+    """El número de cuenta de su catálogo en que se registran sus operaciones; null: Gastos sin categoría."""
+
+
+class ListForeignOperationsParams(TypedDict):
+    """Los parámetros de GET /v1/accounting/foreign_operations."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    month: NotRequired[str]
+    """El mes (AAAA-MM). Por omisión, el actual."""
+
+
+class SaveForeignOperationParamsGoods(TypedDict):
+    """Bienes tangibles importados por aduana, como en el pedimento."""
+    value: float
+    """El valor de los bienes tangibles importados, sin IVA."""
+    returns: NotRequired[float]
+    """Las devoluciones, descuentos y bonificaciones. Por omisión, 0."""
+    iva: NotRequired[float]
+    """El IVA pagado. Por omisión, 0."""
+    iva_not_creditable: NotRequired[float]
+    """La parte de ese IVA que no se acredita. Por omisión, 0."""
+
+
+class SaveForeignOperationParamsServices(TypedDict):
+    """Servicios e intangibles. En una plataforma digital inscrita, con el IVA desglosado en su comprobante."""
+    value: float
+    """El valor de los servicios o intangibles importados, sin IVA."""
+    returns: NotRequired[float]
+    """Las devoluciones, descuentos y bonificaciones. Por omisión, 0."""
+    iva: NotRequired[float]
+    """El IVA pagado. Por omisión, 0."""
+    iva_not_creditable: NotRequired[float]
+    """La parte de ese IVA que no se acredita. Por omisión, 0."""
+
+
+class SaveForeignOperationParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    supplier: str
+    """El proveedor extranjero (fsu_…)."""
+    month: str
+    """El mes en que se pagó (AAAA-MM)."""
+    goods: NotRequired[SaveForeignOperationParamsGoods]
+    """Bienes tangibles importados por aduana, como en el pedimento."""
+    services: NotRequired[SaveForeignOperationParamsServices]
+    """Servicios e intangibles. En una plataforma digital inscrita, con el IVA desglosado en su comprobante."""
+    exempt: NotRequired[float]
+    """Importaciones exentas de IVA."""
+    not_subject: NotRequired[float]
+    """Actos no objeto del IVA."""
+    currency: NotRequired[str]
+    """La moneda de los importes. En una distinta de MXN, mande también exchange_rate y paid_on: se guardan en pesos."""
+    exchange_rate: NotRequired[float]
+    """Pesos por unidad: el que publicó el DOF el día anterior al pago (artículo 20 del Código Fiscal). Se rechaza si difiere más de 10% del oficial."""
+    paid_on: NotRequired[str]
+    """El día en que se pagó, dentro de month."""
+    note: NotRequired[str]
+    """Una nota."""
+
+
 class UpdateLedgerAccountParams(TypedDict):
     issuer: NotRequired[str]
     """El emisor (iss_…). Por omisión, su único emisor."""
@@ -34894,7 +37265,7 @@ class UpdateLedgerAccountParams(TypedDict):
 class DeleteLedgerAccountParams(TypedDict):
     """Los parámetros de DELETE /v1/accounting/accounts/{number}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class CreateManualEntryParamsLinesItem(TypedDict):
@@ -35026,7 +37397,7 @@ class UploadManualEntryFileParams(TypedDict):
 class GetAutomaticEntryParams(TypedDict):
     """Los parámetros de GET /v1/accounting/automatic_entries/{uuid}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateAutomaticEntryParamsLinesItem(TypedDict):
@@ -35062,13 +37433,13 @@ class UpdateAutomaticEntryParams(TypedDict):
 class RevertAutomaticEntryParams(TypedDict):
     """Los parámetros de DELETE /v1/accounting/automatic_entries/{uuid}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetPrepaidExpenseParams(TypedDict):
     """Los parámetros de GET /v1/accounting/prepaid_expenses/{uuid}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdatePrepaidExpenseParams(TypedDict):
@@ -35091,7 +37462,7 @@ class UpdatePrepaidExpenseParams(TypedDict):
 class RemovePrepaidExpenseParams(TypedDict):
     """Los parámetros de DELETE /v1/accounting/prepaid_expenses/{uuid}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class ImportManualEntriesParamsEntriesItemLinesItem(TypedDict):
@@ -35138,7 +37509,7 @@ class ImportManualEntriesParams(TypedDict):
 class GetOpeningBalancesParams(TypedDict):
     """Los parámetros de GET /v1/accounting/opening_balances."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class SetOpeningBalancesParamsLinesItem(TypedDict):
@@ -35194,7 +37565,7 @@ class DisposeFixedAssetParams(TypedDict):
 class GetAccountingSettingsParams(TypedDict):
     """Los parámetros de GET /v1/accounting/settings."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class UpdateAccountingSettingsParams(TypedDict):
@@ -35207,7 +37578,7 @@ class UpdateAccountingSettingsParams(TypedDict):
 class GetClosedPeriodParams(TypedDict):
     """Los parámetros de GET /v1/accounting/closed_period."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class SetClosedPeriodParams(TypedDict):
@@ -35215,6 +37586,8 @@ class SetClosedPeriodParams(TypedDict):
     """El emisor (iss_…). Por omisión, su único emisor."""
     closed_through: str | None
     """El último mes cerrado (AAAA-MM); los anteriores quedan cerrados también. null reabre todos."""
+    reason: NotRequired[str]
+    """Por qué se cierra si le faltan pasos a Cierre del mes; queda en la bitácora de la contabilidad. Sin él se cierra igual, y la bitácora dice que se cerró por la API sin motivo."""
 
 
 class GetClosedPeriodChangesParams(TypedDict):
@@ -35222,13 +37595,13 @@ class GetClosedPeriodChangesParams(TypedDict):
     month: str
     """El mes (AAAA-MM)."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetFxRevaluationParams(TypedDict):
     """Los parámetros de GET /v1/accounting/fx_revaluations/{month}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class CreateFxRevaluationParams(TypedDict):
@@ -35241,13 +37614,13 @@ class CreateFxRevaluationParams(TypedDict):
 class DeleteFxRevaluationParams(TypedDict):
     """Los parámetros de DELETE /v1/accounting/fx_revaluations/{month}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetCostOfSalesParams(TypedDict):
     """Los parámetros de GET /v1/accounting/cost_of_sales/{month}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class CreateCostOfSalesParams(TypedDict):
@@ -35260,13 +37633,13 @@ class CreateCostOfSalesParams(TypedDict):
 class DeleteCostOfSalesParams(TypedDict):
     """Los parámetros de DELETE /v1/accounting/cost_of_sales/{month}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetBudgetParams(TypedDict):
     """Los parámetros de GET /v1/accounting/budgets/{year}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     cost_center: NotRequired[str]
     """El centro de costo (ccn_…). Sin él, toda la empresa."""
     month: NotRequired[int]
@@ -35292,7 +37665,7 @@ class SaveBudgetParams(TypedDict):
 class GetInflationAdjustmentParams(TypedDict):
     """Los parámetros de GET /v1/accounting/inflation_adjustments/{year}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     from_month: NotRequired[int]
     """El primer mes del ejercicio, de 1 a 12. Por omisión 1; otro si la empresa empezó en el año."""
     through_month: NotRequired[int]
@@ -35316,9 +37689,11 @@ class SaveInflationAccountsParams(TypedDict):
 class GetAnnualReturnParams(TypedDict):
     """Los parámetros de GET /v1/accounting/annual_returns/{year}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     through_month: NotRequired[int]
     """El último mes, de 1 a 12, para estimar el año en curso. Por omisión 12 en un año pasado y el mes actual en el año en curso."""
+    payment_date: NotRequired[str]
+    """El día en que se paga (AAAA-MM-DD). Si ya venció la anual y hay algo que pagar, late_payment trae la actualización, los recargos y el total (artículos 17-A y 21 del CFF); en una complementaria, sobre la diferencia."""
 
 
 class SaveAnnualReturnParamsLossesItem(TypedDict):
@@ -35458,6 +37833,45 @@ class SaveAnnualReturnParamsTaxIncentives(TypedDict):
     """El ISR causado del año anterior: los créditos de los artículos 189, 190 y 203 no pasan del 10% de él. Sin él, esos créditos quedan pendientes."""
 
 
+class SaveAnnualReturnParamsForeignTaxCountriesItem(TypedDict):
+    country: str
+    """El país del ingreso. El límite se calcula por país: los renglones del mismo país se suman."""
+    income: float
+    """Lo que ganó ahí en el año, en pesos y con el impuesto extranjero incluido. Ya debe estar en su contabilidad."""
+    deductions: NotRequired[float]
+    """Las deducciones que son solo de ese ingreso (cuentan al 100%)."""
+    shared_deductions: NotRequired[float]
+    """Las deducciones comunes con otros ingresos: cuentan en la proporción de ese ingreso en los ingresos acumulables."""
+    tax_paid: NotRequired[float]
+    """El ISR que le retuvieron o pagó en ese país, en pesos con el promedio del tipo de cambio del DOF del mes en que se pagó."""
+    corporate_tax: NotRequired[float]
+    """Solo en un dividendo de una sociedad de la que tuvo al menos 10% del capital los seis meses anteriores: el ISR que ella pagó, en la proporción del dividendo. Se suma a los ingresos acumulables. Use un renglón por dividendo."""
+
+
+class SaveAnnualReturnParamsForeignTaxPendingItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización: diciembre de su ejercicio si aún no se aplica nada."""
+
+
+class SaveAnnualReturnParamsForeignTax(TypedDict):
+    """El ISR pagado en el extranjero (artículo 5), por país. Sin este campo se queda lo guardado."""
+    countries: NotRequired[list[SaveAnnualReturnParamsForeignTaxCountriesItem]]
+    """Un renglón por país, o por dividendo con corporate_tax."""
+    pending: NotRequired[list[SaveAnnualReturnParamsForeignTaxPendingItem]]
+    """El ISR del extranjero de los diez ejercicios anteriores que estaba dentro del límite y no se acreditó. carry_forward lo pone en el año siguiente."""
+
+
+class SaveAnnualReturnParamsAmendment(TypedDict):
+    paid: NotRequired[float]
+    """El ISR del ejercicio que ya pagó con las declaraciones anteriores, sin actualización ni recargos."""
+    refunded: NotRequired[float]
+    """Lo que ya le devolvieron o compensó del saldo a favor que declaró."""
+
+
 class SaveAnnualReturnParams(TypedDict):
     issuer: NotRequired[str]
     """El emisor (iss_…). Por omisión, su único emisor."""
@@ -35477,6 +37891,10 @@ class SaveAnnualReturnParams(TypedDict):
     """La CUFIN y la CUCA (artículos 77 y 78): saldos iniciales y movimientos del año. Sin este campo se quedan los guardados."""
     tax_incentives: NotRequired[SaveAnnualReturnParamsTaxIncentives]
     """Los estímulos fiscales del año, capturados por usted (Fiscalisto no decide si cumple los requisitos). Sin este campo se quedan los guardados."""
+    foreign_tax: NotRequired[SaveAnnualReturnParamsForeignTax]
+    """El ISR pagado en el extranjero (artículo 5), por país. Sin este campo se queda lo guardado."""
+    amendment: NotRequired[SaveAnnualReturnParamsAmendment | None]
+    """Si esta declaración es complementaria (artículo 32 del CFF): lo de las anteriores del mismo ejercicio. null si es la normal. Sin este campo se queda lo guardado."""
 
 
 class CarryForwardAnnualReturnParams(TypedDict):
@@ -35487,9 +37905,71 @@ class CarryForwardAnnualReturnParams(TypedDict):
 class GetResicoAnnualReturnParams(TypedDict):
     """Los parámetros de GET /v1/accounting/resico_annual_returns/{year}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     through_month: NotRequired[int]
     """El último mes, de 1 a 12, para estimar el año en curso. Por omisión 12 en un año pasado y el mes actual en el año en curso."""
+    payment_date: NotRequired[str]
+    """El día en que se paga (AAAA-MM-DD). Si ya venció la anual y hay algo que pagar, late_payment trae la actualización, los recargos y el total (artículos 17-A y 21 del CFF); en una complementaria, sobre la diferencia."""
+
+
+class SaveResicoAnnualReturnParamsLossesItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización: diciembre de su ejercicio si aún no se aplica nada."""
+
+
+class SaveResicoAnnualReturnParamsTaxAccountsOpening(TypedDict):
+    cufin: float
+    """La CUFIN de utilidades de 2014 en adelante al cierre del año anterior."""
+    cufin_2013: NotRequired[float]
+    """La CUFIN de utilidades hasta 2013 (transitorio 2014, fr. XXX): sus dividendos no pagan el 10% de las personas físicas."""
+    cuca: float
+    """La cuenta de capital de aportación (artículo 78)."""
+    cufin_updated_to: str
+    """AAAA-MM de la última actualización de la CUFIN, antes de este año."""
+    cuca_updated_to: str
+    """AAAA-MM de la última actualización de la CUCA, antes de este año."""
+
+
+class SaveResicoAnnualReturnParamsTaxAccountsMovementsItem(TypedDict):
+    date: str
+    """El día en que se pagó o se recibió, en este año."""
+    type: Literal["dividend_paid", "dividend_received", "capital_contribution", "capital_reduction"]
+    """dividend_paid (dividendo pagado), dividend_received (de otra persona moral mexicana, suma a la CUFIN), capital_contribution (aportación, suma a la CUCA) o capital_reduction (reembolso o reducción de capital, artículo 78)."""
+    amount: float
+    """Importe."""
+    account: NotRequired[Literal["cufin", "cufin_2013"]]
+    """Un dividendo o reembolso: de qué CUFIN sale primero (por omisión cufin, la de 2014 en adelante). Un dividend_received: a cuál se suma (cufin_2013 si viene de utilidades de quien paga generadas hasta 2013, regla 3.23.6 de la RMF)."""
+    individual: NotRequired[bool]
+    """true si se paga a una persona física o a un residente en el extranjero: se le retiene el 10% (artículo 140)."""
+    shares: NotRequired[float]
+    """capital_reduction: las acciones que se reembolsan."""
+    total_shares: NotRequired[float]
+    """capital_reduction: el total de acciones a esa fecha."""
+    equity: NotRequired[float]
+    """capital_reduction: el capital contable del estado de posición financiera aprobado, actualizado (artículo 78, fracción II)."""
+    tax_paid_on: NotRequired[str]
+    """Fecha en que efectivamente se pagó el ISR del artículo 10 (AAAA-MM-DD), si difiere de date (por ejemplo, dividendo de diciembre cuyo ISR se paga en enero del año siguiente). Por omisión se toma date."""
+
+
+class SaveResicoAnnualReturnParamsTaxAccountsPendingDividendTaxItem(TypedDict):
+    year: int
+    """Año (Ejercicio)."""
+    amount: float
+    """Importe."""
+
+
+class SaveResicoAnnualReturnParamsTaxAccounts(TypedDict):
+    """La CUFIN y la CUCA (artículos 77 y 78, vía artículo 213): saldos iniciales y movimientos del año. Sin este campo se quedan los guardados."""
+    opening: SaveResicoAnnualReturnParamsTaxAccountsOpening | None
+    """Los saldos al cierre del año anterior; null si no se conocen. carry_forward los pone en el año siguiente."""
+    movements: NotRequired[list[SaveResicoAnnualReturnParamsTaxAccountsMovementsItem]]
+    """Los dividendos, aportaciones y reembolsos del año."""
+    pending_dividend_tax: NotRequired[list[SaveResicoAnnualReturnParamsTaxAccountsPendingDividendTaxItem]]
+    """El ISR del artículo 10 pendiente por acreditar (de los dos años anteriores, o de este año si proviene de un dividendo de diciembre pasado pagado en este ejercicio)."""
 
 
 class SaveResicoAnnualReturnParams(TypedDict):
@@ -35499,12 +37979,99 @@ class SaveResicoAnnualReturnParams(TypedDict):
     """ISR acreditable pagado por dividendos distribuidos fuera de CUFIN (artículo 10, acreditable vía artículo 212, fracción II). Se acredita hasta el ISR causado sin generar saldo a favor."""
     foreign_tax_credit: NotRequired[float]
     """ISR acreditable pagado en el extranjero (artículo 5, acreditable vía artículo 212, fracción II). Se acredita hasta el ISR causado remanente sin generar saldo a favor."""
+    losses: NotRequired[list[SaveResicoAnnualReturnParamsLossesItem]]
+    """Las pérdidas fiscales de ejercicios anteriores pendientes de aplicar (artículo 57), una por ejercicio: se actualizan a junio del año, se aplica primero la más antigua y se pierden a los diez años. Reemplaza las capturadas; si no lo manda, se quedan."""
+    pending_inventory: NotRequired[float]
+    """El inventario del régimen general que tenía pendiente de deducir al empezar el año (transitorio 2022, fracción V, y regla 3.13.35 de la RMF 2026). Si no lo manda, se queda el guardado."""
+    inventory_sold: NotRequired[float]
+    """El costo de lo que vendió este año de ese inventario: se deduce hasta pending_inventory y lo demás pasa al año siguiente. Si no lo manda, se queda el guardado."""
+    non_deductible_expenses: NotRequired[float]
+    """Los gastos no deducibles del año, que restan de la utilidad fiscal neta (artículo 77), sin la nómina exenta no deducible, que Fiscalisto ya suma. Si no lo manda, se queda el guardado."""
+    tax_accounts: NotRequired[SaveResicoAnnualReturnParamsTaxAccounts]
+    """La CUFIN y la CUCA (artículos 77 y 78, vía artículo 213): saldos iniciales y movimientos del año. Sin este campo se quedan los guardados."""
+
+
+class GetCashFlowAnnualReturnParams(TypedDict):
+    """Los parámetros de GET /v1/accounting/cash_flow_annual_returns/{year}."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    through_month: NotRequired[int]
+    """El último mes, de 1 a 12, para estimar el año en curso. Por omisión 12 en un año pasado y el mes actual en el año en curso."""
+
+
+class SaveCashFlowAnnualReturnParamsMembersItem(TypedDict):
+    name: NotRequired[str]
+    """Su nombre, para distinguirlo."""
+    type: Literal["individual", "legal_entity"]
+    """individual (tarifa del artículo 152) o legal_entity (30%, artículo 9)."""
+    share: float
+    """Su parte de la utilidad, en porcentaje."""
+    maximum_rate: NotRequired[bool]
+    """624: true si esa persona física eligió la tasa máxima de la tarifa (35%), por cinco ejercicios (artículo 72, fracción II, último párrafo)."""
+
+
+class SaveCashFlowAnnualReturnParamsLossesItem(TypedDict):
+    year: int
+    """El ejercicio en que nació."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización: diciembre de su ejercicio si aún no se aplica nada."""
+
+
+class SaveCashFlowAnnualReturnParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+    members_count: NotRequired[int]
+    """622: cuántos socios o asociados tiene. La exención es de 20 UMA anuales por cada uno, hasta 200 (artículo 74, décimo primer párrafo). Sin él no se resta."""
+    ejido: NotRequired[bool]
+    """622: true si es ejido o comunidad: la exención no tiene el tope de 200 UMA."""
+    producers_association: NotRequired[bool]
+    """622: true si es una sociedad o asociación de productores (artículo 74, décimo tercer párrafo) u otra persona moral solo de personas físicas dentro de sus límites (regla 1.11 de la Resolución de Facilidades Administrativas 2026): la reducción llega a 4,230 UMA anuales de ingresos, en vez de 423."""
+    files_for_members: NotRequired[bool]
+    """true si cumple por cuenta de sus integrantes (artículos 72 y 74): el ISR se calcula por cada uno con members."""
+    all_members_individuals: NotRequired[bool]
+    """true si todos sus integrantes son personas físicas: la declaración vence en abril. Con members completos se toma de ahí."""
+    members: NotRequired[list[SaveCashFlowAnnualReturnParamsMembersItem]]
+    """Con files_for_members, sus integrantes con la parte de la utilidad de cada uno, hasta sumar 100."""
+    other_income: NotRequired[float]
+    """Ingresos cobrados en el año que no están en sus CFDI, sin IVA."""
+    other_deductions: NotRequired[float]
+    """Deducciones pagadas en el año que no están en sus CFDI ni en su nómina."""
+    unrelated_income: NotRequired[float]
+    """De todos los ingresos, los que no son de la actividad: no llevan exención ni reducción."""
+    unrelated_deductions: NotRequired[float]
+    """De todas las deducciones, las de esos ingresos."""
+    profit_sharing_paid: NotRequired[float]
+    """La PTU pagada en el año. Sin él se toma de su nómina."""
+    provisional_payments: NotRequired[float]
+    """Los pagos provisionales de ISR del año. Sin él se toman los de Impuestos › ISR o los de sus declaraciones del SAT."""
+    transport_unreceipted_expenses: NotRequired[float]
+    """624: gastos del autotransporte sin requisitos fiscales, sin combustibles (reglas 2.2, 3.3 y 4.2 de la Resolución de Facilidades Administrativas 2026). Se deducen hasta el 8% de los ingresos propios sin pasar de $1,000,000, con un ISR definitivo del 16%."""
+    transport_unreceipted_payments: NotRequired[float]
+    """624: los pagos provisionales de ese 16%."""
+    casual_field_labor: NotRequired[float]
+    """622: mano de obra de eventuales del campo sin requisitos fiscales (regla 1.2). Con livestock_feed y minor_expenses se deduce hasta el 10% de los ingresos propios sin pasar de $800,000."""
+    livestock_feed: NotRequired[float]
+    """622: alimentación de ganado sin requisitos fiscales (regla 1.2)."""
+    minor_expenses: NotRequired[float]
+    """622: gastos menores sin requisitos fiscales, de hasta $5,000 cada uno y sin combustibles (regla 1.2)."""
+    prior_minor_expenses_share: NotRequired[float]
+    """622: qué porcentaje de esos tres conceptos fueron los gastos menores el año pasado; si fue menor que el de este año, se usa ese (regla 1.2)."""
+    diesel_machinery: NotRequired[float]
+    """622: estímulo de diésel en maquinaria (artículo 20, apartado A, fracciones I a III de la LIF 2026)."""
+    diesel_transport: NotRequired[float]
+    """622 y 624: estímulo de diésel en transporte (fracción IV)."""
+    tolls: NotRequired[float]
+    """624: peajes pagados en la Red Nacional de Autopistas de Cuota, sin IVA: se acredita el 50% (fracción V)."""
+    losses: NotRequired[list[SaveCashFlowAnnualReturnParamsLossesItem]]
+    """Las pérdidas fiscales de ejercicios anteriores pendientes de aplicar, una por ejercicio (artículo 109)."""
 
 
 class GetNonprofitAnnualReturnParams(TypedDict):
     """Los parámetros de GET /v1/accounting/nonprofit_annual_returns/{year}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     through_month: NotRequired[int]
     """El último mes, de 1 a 12, para estimar el año en curso. Por omisión 12 en un año pasado y el mes actual en el año en curso."""
 
@@ -35547,7 +38114,9 @@ class SaveNonprofitAnnualReturnParams(TypedDict):
 class GetIndividualAnnualReturnParams(TypedDict):
     """Los parámetros de GET /v1/accounting/individual_annual_returns/{year}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    payment_date: NotRequired[str]
+    """El día en que se paga (AAAA-MM-DD). Si ya venció la anual y hay algo que pagar, late_payment trae la actualización, los recargos y el total (artículos 17-A y 21 del CFF); en una complementaria, sobre la diferencia."""
 
 
 class SaveIndividualAnnualReturnParamsSalaries(TypedDict):
@@ -35578,6 +38147,15 @@ class SaveIndividualAnnualReturnParamsSalaries(TypedDict):
     """Le avisó a su patrón que presentaría su anual."""
 
 
+class SaveIndividualAnnualReturnParamsBusinessActivityPriorLossesByYearItem(TypedDict):
+    year: int
+    """El ejercicio en que ocurrió la pérdida."""
+    amount: float
+    """Lo que queda por aplicar, actualizado hasta updated_to."""
+    updated_to: str
+    """AAAA-MM de su última actualización: diciembre de su ejercicio si aún no se aplica nada, o junio del último ejercicio en que se aplicó."""
+
+
 class SaveIndividualAnnualReturnParamsBusinessActivity(TypedDict):
     """Actividad empresarial y profesional (capítulo II, sección I)."""
     income: NotRequired[float]
@@ -35587,7 +38165,7 @@ class SaveIndividualAnnualReturnParamsBusinessActivity(TypedDict):
     profit_sharing_paid: NotRequired[float]
     """PTU pagada en el año."""
     prior_losses: NotRequired[float]
-    """Pérdidas de ejercicios anteriores por amortizar."""
+    """Pérdidas de ejercicios anteriores por amortizar en un solo monto, que se resta tal como está; con prior_losses_by_year no se usa."""
     provisional_payments: NotRequired[float]
     """Pagos provisionales hechos."""
     withheld: NotRequired[float]
@@ -35602,6 +38180,8 @@ class SaveIndividualAnnualReturnParamsBusinessActivity(TypedDict):
     """Gastos sin documentación con requisitos fiscales (excluyendo combustibles) para dedicados exclusivamente al autotransporte terrestre: deducible hasta 8% de los ingresos propios, tope $1,000,000 y sin generar pérdida (RFA 2026 reglas 2.2, 3.3 y 4.2)."""
     transport_provisional_16: NotRequired[float]
     """Pagos provisionales efectuados a la tasa del 16% por la facilidad de autotransporte (RFA 2026 reglas 2.2, 3.3 y 4.2, fr. IV)."""
+    prior_losses_by_year: NotRequired[list[SaveIndividualAnnualReturnParamsBusinessActivityPriorLossesByYearItem]]
+    """Las pérdidas de ejercicios anteriores, una por ejercicio (artículo 109, fracción I): se actualizan a junio del año, se aplica la más antigua primero y vencen a los diez ejercicios. Reemplazan prior_losses y la cifra de sus pagos provisionales."""
 
 
 class SaveIndividualAnnualReturnParamsRentalPropertiesItem(TypedDict):
@@ -35829,6 +38409,63 @@ class SaveIndividualAnnualReturnParamsOtherIncome(TypedDict):
     """Ingresos netos (después de la retención a la tasa máxima del artículo 152) como condómino o fideicomisario de inmueble destinado a hospedaje administrado por un tercero, si opta por acumularlos: se multiplican por 1.4286 y se acredita esa tasa máxima sobre la base acumulada (artículo 142, fracción XIII; artículo 145, noveno y décimo párrafos)."""
 
 
+class SaveIndividualAnnualReturnParamsAmendedReturn(TypedDict):
+    """Si ya presentó la anual de este año y la va a corregir (artículo 32 del CFF): lo que ya pagó o ya le devolvieron, para saber cuánto falta."""
+    previously_paid: NotRequired[float]
+    """ISR que ya pagó con la declaración que corrige, sin actualización, recargos ni financiamiento de parcialidades; incluye el 10% de acciones en bolsa y el 16% de autotransporte que pagó con ella, y no el de la anual de RESICO. Es el campo «Monto pagado con anterioridad» del SAT."""
+    previously_refunded: NotRequired[float]
+    """Saldo a favor de la declaración que corrige que ya le devolvieron o ya compensó, sin actualización ni intereses."""
+
+
+class SaveIndividualAnnualReturnParamsAssetSalesItemCalculationLaterConstruction(TypedDict):
+    """Si construyó después de comprar el terreno: la ganancia de cada uno va por separado, con sus años (artículo 200 del Reglamento)."""
+    built_on: str
+    """El día en que terminó la construcción."""
+    cost: float
+    """Lo que costó construir, con comprobantes."""
+    sale_price: float
+    """Del precio de venta, lo que es de la construcción."""
+
+
+class SaveIndividualAnnualReturnParamsAssetSalesItemCalculationImprovementsItem(TypedDict):
+    amount: float
+    """Lo que costó."""
+    date: str
+    """El día en que se hizo."""
+
+
+class SaveIndividualAnnualReturnParamsAssetSalesItemCalculation(TypedDict):
+    """Lo que se sabe de la venta, para calcular la parte exenta, el costo actualizado, la ganancia y los años (artículos 93, 121, 123 y 124). Lo que mande en gain o years_held se queda. Para inmuebles y acciones."""
+    acquired_on: str
+    """El día de la compra (AAAA-MM-DD). Si lo heredó o se lo donaron, el día en que lo compró quien se lo dejó (artículo 124)."""
+    sold_on: str
+    """El día de la venta (AAAA-MM-DD)."""
+    cost: float
+    """Lo que se pagó por el bien, sin intereses. En acciones, su costo promedio ajustado (artículo 22), ya actualizado. Con later_construction, solo el terreno."""
+    land_cost: NotRequired[float]
+    """De cost, lo del terreno: de la escritura, del avalúo o del valor catastral de la compra. Sin él, 20% (artículo 124, fracción I; artículo 209 del Reglamento)."""
+    land_only: NotRequired[bool]
+    """Vendió solo un terreno: no baja 3% por año."""
+    later_construction: NotRequired[SaveIndividualAnnualReturnParamsAssetSalesItemCalculationLaterConstruction]
+    """Si construyó después de comprar el terreno: la ganancia de cada uno va por separado, con sus años (artículo 200 del Reglamento)."""
+    improvements: NotRequired[list[SaveIndividualAnnualReturnParamsAssetSalesItemCalculationImprovementsItem]]
+    """Construcciones, mejoras y ampliaciones; no el mantenimiento (artículo 121, fracción II)."""
+    purchase_expenses: NotRequired[float]
+    """Notario, impuestos, derechos, avalúo y comisiones de la compra (artículo 121, fracciones III y IV)."""
+    sale_expenses: NotRequired[float]
+    """Los mismos gastos, de la venta, que pagó quien vende."""
+    was_home: NotRequired[bool]
+    """Era su casa habitación y la venta es ante notario: exento hasta 700,000 UDIS (artículo 93, fracción XIX, inciso a). Necesita udi_value."""
+    home_percent: NotRequired[float]
+    """Del precio, el porcentaje de la casa; el resto es un local o terreno de más de tres veces lo construido (artículo 154 del Reglamento). Por omisión 100."""
+    exemption_used: NotRequired[bool]
+    """Ya usó esa exención en los tres años anteriores a la venta: no se aplica otra vez."""
+    udi_value: NotRequired[float]
+    """El valor de la UDI del día de la venta, que publica Banxico."""
+    acquisition_inpc: NotRequired[float]
+    """El INPC del mes de compra si fue antes de 2000, en la base actual del INEGI. Sin él, ese costo no se actualiza."""
+
+
 class SaveIndividualAnnualReturnParamsAssetSalesItem(TypedDict):
     description: str
     """Descripción."""
@@ -35836,10 +38473,10 @@ class SaveIndividualAnnualReturnParamsAssetSalesItem(TypedDict):
     """real_estate (inmueble), shares (acciones, partes sociales o certificados de aportación patrimonial) u other. Una pérdida solo se resta si es real_estate o shares (artículo 122); sin asset_type no se toma."""
     sale_price: float
     """El ingreso por la venta."""
-    gain: float
-    """Precio menos las deducciones del artículo 121 (costo actualizado, mejoras, gastos notariales, impuestos y derechos, avalúo y comisiones); negativo si fue pérdida (artículo 122, solo inmuebles o acciones)."""
-    years_held: int
-    """Años completos que tuvo el bien, para el artículo 120."""
+    gain: NotRequired[float]
+    """Sin gain, la de calculation. Precio menos las deducciones del artículo 121 (costo actualizado, mejoras, gastos notariales, impuestos y derechos, avalúo y comisiones); negativo si fue pérdida (artículo 122, solo inmuebles o acciones)."""
+    years_held: NotRequired[int]
+    """Años completos que tuvo el bien, para el artículo 120. Sin years_held, los de calculation."""
     provisional_payment: float
     """El pago provisional que hizo el notario (artículo 126), con el 5% que enteró a la entidad federativa (artículo 127): ese 5% se acredita contra él."""
     average_rate: NotRequired[float]
@@ -35856,6 +38493,8 @@ class SaveIndividualAnnualReturnParamsAssetSalesItem(TypedDict):
     """Garantizó el interés fiscal y renovó la garantía anual conforme al artículo 203, fracción IV, del Reglamento."""
     term_months: NotRequired[int]
     """Plazo pactado para cobrar el precio, en meses. El ISR de la parte no acumulable solo se difiere a los años de cobro si el plazo es mayor a 18 meses y se garantizó el interés fiscal; si no, se paga completo en el año de la venta (artículo 120, último párrafo)."""
+    calculation: NotRequired[SaveIndividualAnnualReturnParamsAssetSalesItemCalculation]
+    """Lo que se sabe de la venta, para calcular la parte exenta, el costo actualizado, la ganancia y los años (artículos 93, 121, 123 y 124). Lo que mande en gain o years_held se queda. Para inmuebles y acciones."""
 
 
 class SaveIndividualAnnualReturnParamsForeignIncomeItem(TypedDict):
@@ -35892,6 +38531,8 @@ class SaveIndividualAnnualReturnParams(TypedDict):
     """Adquisición de bienes (capítulo V, artículos 130 a 132): donaciones no exentas, tesoros, prescripción, diferencia de avalúo mayor al 10% o mejoras a beneficio del propietario."""
     other_income: NotRequired[SaveIndividualAnnualReturnParamsOtherIncome]
     """Demás ingresos (capítulo IX, artículos 141 a 146)."""
+    amended_return: NotRequired[SaveIndividualAnnualReturnParamsAmendedReturn]
+    """Si ya presentó la anual de este año y la va a corregir (artículo 32 del CFF): lo que ya pagó o ya le devolvieron, para saber cuánto falta."""
     asset_sales: NotRequired[list[SaveIndividualAnnualReturnParamsAssetSalesItem]]
     """Ventas de bienes: inmuebles, acciones fuera de bolsa (capítulo IV)."""
     foreign_income: NotRequired[list[SaveIndividualAnnualReturnParamsForeignIncomeItem]]
@@ -35914,10 +38555,15 @@ class SaveIndividualAnnualReturnParams(TypedDict):
     """El emisor; por omisión, el de la llave."""
 
 
+class CarryForwardIndividualAnnualReturnParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor; por omisión, el de la llave."""
+
+
 class GetDepreciationReconciliationParams(TypedDict):
     """Los parámetros de GET /v1/accounting/depreciation_reconciliations/{year}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class SaveBookDepreciationRateParams(TypedDict):
@@ -35993,7 +38639,7 @@ class GetConsolidatedStatementsParams(TypedDict):
     month: str
     """El mes (AAAA-MM)."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class ListConsolidationEliminationsParams(TypedDict):
@@ -36121,13 +38767,13 @@ class ApplyEntryTemplateParams(TypedDict):
 class GetCostCenterResultsParams(TypedDict):
     """Los parámetros de GET /v1/accounting/cost_center_results/{month}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetPayrollProvisionParams(TypedDict):
     """Los parámetros de GET /v1/accounting/payroll_provisions/{month}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class CreatePayrollProvisionParams(TypedDict):
@@ -36150,20 +38796,29 @@ class CreatePayrollProvisionParams(TypedDict):
 class DeletePayrollProvisionParams(TypedDict):
     """Los parámetros de DELETE /v1/accounting/payroll_provisions/{month}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class CompareSuaCedulaParams(TypedDict):
     issuer: NotRequired[str]
     """El emisor (iss_…). Por omisión, su único emisor."""
     file: str
-    """La cédula de determinación de cuotas del mes (la mensual, del IMSS) en PDF como la imprimió el SUA, en base64; hasta 10 MB."""
+    """La cédula de determinación de cuotas del mes (la mensual, del IMSS) en PDF como la imprimió el SUA, en base64. El cuerpo de la solicitud llega a 10 MB: hasta unos 7 MB de archivo."""
 
 
 class GetTaxDeterminationParams(TypedDict):
     """Los parámetros de GET /v1/accounting/tax_determinations/{month}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+
+
+CreateTaxDeterminationParamsIepsByClassItem = TypedDict(
+    "CreateTaxDeterminationParamsIepsByClassItem",
+    {
+        "class": "Literal[\"alcoholic_beverages\", \"beer\", \"alcohol_and_molasses\", \"tobacco\", \"motor_fuels\", \"energy_drinks\", \"flavored_drinks\", \"fossil_fuels\", \"pesticides\", \"high_calorie_foods\"] | None",
+        "balance_applied": "float",
+    },
+)
 
 
 class CreateTaxDeterminationParams(TypedDict):
@@ -36171,12 +38826,16 @@ class CreateTaxDeterminationParams(TypedDict):
     """El emisor (iss_…). Por omisión, su único emisor."""
     isr: float
     """El pago provisional de ISR del mes en pesos (0 si no hay). Por lo general, suggested_isr."""
+    vat_balance_applied: NotRequired[float]
+    """Cuánto del IVA del mes paga con saldos a favor de meses anteriores (artículo 6 de la Ley del IVA), de 0 a vat. Sin él, suggested_vat_balance."""
+    ieps_by_class: NotRequired[list[CreateTaxDeterminationParamsIepsByClassItem]]
+    """Cuánto IEPS a favor de meses anteriores compensa de cada clase de bienes (artículo 5 de la Ley del IEPS). De una clase que no mande, su suggested_balance."""
 
 
 class DeleteTaxDeterminationParams(TypedDict):
     """Los parámetros de DELETE /v1/accounting/tax_determinations/{month}."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class ListLedgerBankAccountsParams(TypedDict):
@@ -36233,7 +38892,7 @@ class GetElectronicAccountingParams(TypedDict):
     procedure_number: NotRequired[str]
     """DE y CO: el número de trámite (AB123456789012)."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetElectronicAccountingReceiptsParams(TypedDict):
@@ -36241,7 +38900,7 @@ class GetElectronicAccountingReceiptsParams(TypedDict):
     year: int
     """El ejercicio (AAAA)."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetBooksExportParams(TypedDict):
@@ -36251,7 +38910,7 @@ class GetBooksExportParams(TypedDict):
     to_month: NotRequired[str]
     """El último mes (AAAA-MM), hasta 24 meses después y no después del mes actual; por omisión, from_month."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetDiotParams(TypedDict):
@@ -36259,7 +38918,7 @@ class GetDiotParams(TypedDict):
     month: str
     """El mes (AAAA-MM)."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetDiotFileParams(TypedDict):
@@ -36269,7 +38928,7 @@ class GetDiotFileParams(TypedDict):
     group_small_suppliers: NotRequired[bool]
     """true para agrupar proveedores de hasta $50,000 en el mes (regla 4.5.2)."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetIepsCustomersParams(TypedDict):
@@ -36279,7 +38938,7 @@ class GetIepsCustomersParams(TypedDict):
     quarter: NotRequired[Literal["1", "2", "3", "4"]]
     """Solo ese trimestre (1 a 4); por omisión, los cuatro."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class GetIepsCustomersFileParams(TypedDict):
@@ -36289,7 +38948,7 @@ class GetIepsCustomersFileParams(TypedDict):
     quarter: Literal["1", "2", "3", "4"]
     """El trimestre (1 a 4)."""
     issuer: NotRequired[str]
-    """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
 
 
 class CreateStoreConnectionParamsSettings(TypedDict):
@@ -36671,6 +39330,8 @@ class CreateQuoteParamsItemsItem(TypedDict):
     """Complemento de Hidrocarburos y Petrolíferos: obligatorio en cada concepto de diésel (15101505) o gasolina (15101514, 15101515) de una factura o nota de crédito, en litros (LTR)."""
     addenda: NotRequired[dict[str, str]]
     """Addenda del receptor (Walmart, Soriana…), con sus propios campos."""
+    price_includes_tax: NotRequired[bool]
+    """unit_price y discount van con IVA incluido: el concepto suma exactamente cantidad × unit_price − discount, y Fiscalisto calcula el precio sin impuestos y el IVA que van en el CFDI. Con un product que lleva ISH, también lo incluye. No va en un concepto con IEPS."""
 
 
 class CreateQuoteParams(TypedDict):
@@ -36680,6 +39341,8 @@ class CreateQuoteParams(TypedDict):
     """Un cliente de su catálogo (cus_…), uno con sus datos fiscales (como en POST /v1/invoices: se agrega a sus clientes) o solo name y email si aún no los tiene."""
     items: list[CreateQuoteParamsItemsItem]
     """Los conceptos, como en POST /v1/invoices."""
+    use_price_list: NotRequired[bool]
+    """true: los conceptos con product y sin unit_price toman el precio del cliente (su lista de precios o la de su grupo, a esa cantidad) y su descuento, como en la app. Por omisión false: el precio del catálogo. No va en lotes ni en facturas recurrentes."""
     currency: NotRequired[str]
     """Moneda, clave ISO 4217 de c_Moneda (MXN, USD, EUR…). Por omisión MXN."""
     exchange_rate: NotRequired[float]
@@ -36691,11 +39354,13 @@ class CreateQuoteParams(TypedDict):
     paid_later: NotRequired[bool]
     """Con PUE: true si aún no le pagan («Por cobrar» en la app) aunque se pagará este mes."""
     use: NotRequired[str]
-    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 con régimen 616."""
+    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 si el régimen del cliente no lo admite, como 605 y 616."""
     notes: NotRequired[str]
     """Observaciones que aparecen en el PDF (no van en el XML)."""
     metadata: NotRequired[dict[str, str]]
     """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
+    branch: NotRequired[str | None]
+    """La sucursal que vende (brn_…): su factura sale con su código postal y, si es de la frontera, con su IVA. null u omitido: la Matriz."""
     valid_until: NotRequired[str]
     """Hasta cuándo es válida (AAAA-MM-DD, hasta un año). Por omisión, en 15 días."""
     terms: NotRequired[str]
@@ -36872,6 +39537,8 @@ class UpdateQuoteParamsItemsItem(TypedDict):
     """Complemento de Hidrocarburos y Petrolíferos: obligatorio en cada concepto de diésel (15101505) o gasolina (15101514, 15101515) de una factura o nota de crédito, en litros (LTR)."""
     addenda: NotRequired[dict[str, str]]
     """Addenda del receptor (Walmart, Soriana…), con sus propios campos."""
+    price_includes_tax: NotRequired[bool]
+    """unit_price y discount van con IVA incluido: el concepto suma exactamente cantidad × unit_price − discount, y Fiscalisto calcula el precio sin impuestos y el IVA que van en el CFDI. Con un product que lleva ISH, también lo incluye. No va en un concepto con IEPS."""
 
 
 class UpdateQuoteParams(TypedDict):
@@ -36879,6 +39546,8 @@ class UpdateQuoteParams(TypedDict):
     """Un cliente de su catálogo (cus_…), uno con sus datos fiscales (como en POST /v1/invoices: se agrega a sus clientes) o solo name y email si aún no los tiene."""
     items: NotRequired[list[UpdateQuoteParamsItemsItem]]
     """Los conceptos, como en POST /v1/invoices."""
+    use_price_list: NotRequired[bool]
+    """true: los conceptos con product y sin unit_price toman el precio del cliente (su lista de precios o la de su grupo, a esa cantidad) y su descuento, como en la app. Por omisión false: el precio del catálogo. No va en lotes ni en facturas recurrentes."""
     currency: NotRequired[str]
     """Moneda, clave ISO 4217 de c_Moneda (MXN, USD, EUR…). Por omisión MXN."""
     exchange_rate: NotRequired[float]
@@ -36890,13 +39559,15 @@ class UpdateQuoteParams(TypedDict):
     paid_later: NotRequired[bool]
     """Con PUE: true si aún no le pagan («Por cobrar» en la app) aunque se pagará este mes."""
     use: NotRequired[str]
-    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 con régimen 616."""
+    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 si el régimen del cliente no lo admite, como 605 y 616."""
     notes: NotRequired[str]
     """Observaciones que aparecen en el PDF (no van en el XML)."""
     valid_until: NotRequired[str]
     """Hasta cuándo es válida (AAAA-MM-DD, hasta un año). Por omisión, en 15 días."""
     terms: NotRequired[str]
     """Condiciones: tiempo de entrega, anticipo, garantía…"""
+    branch: NotRequired[str | None]
+    """La sucursal que vende (brn_…): su factura sale con su código postal y, si es de la frontera, con su IVA. null u omitido: la Matriz."""
     metadata: NotRequired[dict[str, str] | None]
     """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
 
@@ -37245,6 +39916,8 @@ class CreateSalesOrderParamsItemsItem(TypedDict):
     """Complemento de Hidrocarburos y Petrolíferos: obligatorio en cada concepto de diésel (15101505) o gasolina (15101514, 15101515) de una factura o nota de crédito, en litros (LTR)."""
     addenda: NotRequired[dict[str, str]]
     """Addenda del receptor (Walmart, Soriana…), con sus propios campos."""
+    price_includes_tax: NotRequired[bool]
+    """unit_price y discount van con IVA incluido: el concepto suma exactamente cantidad × unit_price − discount, y Fiscalisto calcula el precio sin impuestos y el IVA que van en el CFDI. Con un product que lleva ISH, también lo incluye. No va en un concepto con IEPS."""
 
 
 class CreateSalesOrderParams(TypedDict):
@@ -37260,6 +39933,8 @@ class CreateSalesOrderParams(TypedDict):
     """Confirmarlo en el mismo paso (por omisión false: queda en draft). Confirmado, aparta lo pedido en el almacén."""
     metadata: NotRequired[dict[str, str]]
     """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
+    use_price_list: NotRequired[bool]
+    """true: los conceptos con product y sin unit_price toman el precio del cliente (su lista de precios o la de su grupo, a esa cantidad) y su descuento, como en la app. Por omisión false: el precio del catálogo. No va en lotes ni en facturas recurrentes."""
     currency: NotRequired[str]
     """Moneda, clave ISO 4217 de c_Moneda (MXN, USD, EUR…). Por omisión MXN."""
     exchange_rate: NotRequired[float]
@@ -37271,7 +39946,7 @@ class CreateSalesOrderParams(TypedDict):
     paid_later: NotRequired[bool]
     """Con PUE: true si aún no le pagan («Por cobrar» en la app) aunque se pagará este mes."""
     use: NotRequired[str]
-    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 con régimen 616."""
+    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 si el régimen del cliente no lo admite, como 605 y 616."""
     notes: NotRequired[str]
     """Observaciones que aparecen en el PDF (no van en el XML)."""
     customer_po: NotRequired[str]
@@ -37286,6 +39961,10 @@ class CreateSalesOrderParams(TypedDict):
     """Qué se factura: delivered (por omisión), lo ya entregado; ordered, todo lo pedido desde el inicio (por ejemplo con pago por adelantado)."""
     ship_to: NotRequired[str]
     """Dónde se entrega."""
+    branch: NotRequired[str | None]
+    """La sucursal que vende (brn_…): sus facturas salen con su código postal y, si es de la frontera, con su IVA. null u omitido: la Matriz."""
+    warehouse: NotRequired[str | None]
+    """El almacén del que sale (whs_…): ahí se aparta lo pedido al confirmarlo. null u omitido: el de su sucursal."""
     terms: NotRequired[str]
     """Condiciones del pedido."""
     internal_note: NotRequired[str]
@@ -37454,6 +40133,8 @@ class UpdateSalesOrderParamsItemsItem(TypedDict):
     """Complemento de Hidrocarburos y Petrolíferos: obligatorio en cada concepto de diésel (15101505) o gasolina (15101514, 15101515) de una factura o nota de crédito, en litros (LTR)."""
     addenda: NotRequired[dict[str, str]]
     """Addenda del receptor (Walmart, Soriana…), con sus propios campos."""
+    price_includes_tax: NotRequired[bool]
+    """unit_price y discount van con IVA incluido: el concepto suma exactamente cantidad × unit_price − discount, y Fiscalisto calcula el precio sin impuestos y el IVA que van en el CFDI. Con un product que lleva ISH, también lo incluye. No va en un concepto con IEPS."""
 
 
 class UpdateSalesOrderParams(TypedDict):
@@ -37463,6 +40144,8 @@ class UpdateSalesOrderParams(TypedDict):
     """Los conceptos, como en POST /v1/invoices (hasta 200)."""
     metadata: NotRequired[dict[str, str] | None]
     """Sus propios datos: hasta 50 llaves de 40 caracteres con valores de texto de hasta 500. No van al CFDI; vuelven en el objeto y en los webhooks."""
+    use_price_list: NotRequired[bool]
+    """true: los conceptos con product y sin unit_price toman el precio del cliente (su lista de precios o la de su grupo, a esa cantidad) y su descuento, como en la app. Por omisión false: el precio del catálogo. No va en lotes ni en facturas recurrentes."""
     currency: NotRequired[str]
     """Moneda, clave ISO 4217 de c_Moneda (MXN, USD, EUR…). Por omisión MXN."""
     exchange_rate: NotRequired[float]
@@ -37474,7 +40157,7 @@ class UpdateSalesOrderParams(TypedDict):
     paid_later: NotRequired[bool]
     """Con PUE: true si aún no le pagan («Por cobrar» en la app) aunque se pagará este mes."""
     use: NotRequired[str]
-    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 con régimen 616."""
+    """Uso del CFDI (UsoCFDI), clave de c_UsoCFDI. Por omisión G03, o S01 si el régimen del cliente no lo admite, como 605 y 616."""
     notes: NotRequired[str]
     """Observaciones que aparecen en el PDF (no van en el XML)."""
     customer_po: NotRequired[str]
@@ -37489,10 +40172,21 @@ class UpdateSalesOrderParams(TypedDict):
     """Qué se factura: delivered (por omisión), lo ya entregado; ordered, todo lo pedido desde el inicio (por ejemplo con pago por adelantado)."""
     ship_to: NotRequired[str]
     """Dónde se entrega."""
+    branch: NotRequired[str | None]
+    """La sucursal que vende (brn_…): sus facturas salen con su código postal y, si es de la frontera, con su IVA. null u omitido: la Matriz."""
+    warehouse: NotRequired[str | None]
+    """El almacén del que sale (whs_…): ahí se aparta lo pedido al confirmarlo. null u omitido: el de su sucursal."""
     terms: NotRequired[str]
     """Condiciones del pedido."""
     internal_note: NotRequired[str]
     """Nota interna (su cliente no la ve)."""
+
+
+class CreateSalesOrderDeliveryParamsItemsItemLotsItem(TypedDict):
+    lot: str
+    """Lote del medicamento (LoteMedicamento)."""
+    quantity: float
+    """Cantidad (Cantidad). Por omisión 1."""
 
 
 class CreateSalesOrderDeliveryParamsItemsItem(TypedDict):
@@ -37500,9 +40194,15 @@ class CreateSalesOrderDeliveryParamsItemsItem(TypedDict):
     """El id del concepto (items[].id)."""
     quantity: float
     """Cantidad (Cantidad). Por omisión 1."""
+    lots: NotRequired[list[CreateSalesOrderDeliveryParamsItemsItemLotsItem]]
+    """De qué lotes sale, por su código; deben sumar quantity. Por omisión, los que caducan o entraron primero."""
+    serials: NotRequired[list[str]]
+    """Qué números de serie salen, uno por unidad."""
 
 
 class CreateSalesOrderDeliveryParams(TypedDict):
+    warehouse: NotRequired[str]
+    """El almacén del que sale (whs_…). Por omisión, el del pedido."""
     items: NotRequired[list[CreateSalesOrderDeliveryParamsItemsItem]]
     """Cuánto sale de cada concepto. Por omisión, todo lo que falta por entregar."""
     delivered_on: NotRequired[str]
@@ -37733,7 +40433,7 @@ class CreatePayrollBatchParamsExternalReceiptsItem(ExternalPayrollReceiptCreate)
 
 
 class CreateInvoiceBatchParamsInvoicesItem(InvoiceCreate):
-    """Una factura del lote: el cuerpo de POST /v1/invoices, sin issuer, type, global ni metadata (el lote es de un emisor y de facturas de ingreso), con su reference."""
+    """Una factura del lote: el cuerpo de POST /v1/invoices, sin issuer, type ni global (el lote es de un emisor y de facturas de ingreso), con su reference. Su metadata queda en la factura timbrada y vuelve en sus eventos."""
     reference: NotRequired[str]
     """Su identificador de esta factura (su número de pedido), hasta 100 caracteres."""
 

@@ -78,11 +78,14 @@ if TYPE_CHECKING:
         CancelRetentionParams,
         CancelSalesOrderDeliveryParams,
         CancelSalesOrderParams,
+        CancelSatInvoiceParams,
         CancelSatRetentionParams,
         CancellationRequest,
         Candidate,
         CarryForwardAnnualReturnParams,
+        CarryForwardIndividualAnnualReturnParams,
         CashFlow,
+        CashFlowAnnualReturn,
         CashForecast,
         CashForecastItem,
         CfdiVerification,
@@ -146,6 +149,7 @@ if TYPE_CHECKING:
         CreateCustomerParams,
         CreateDirectPurchaseParams,
         CreateEmployeeDeductionParams,
+        CreateEmployeeImportParams,
         CreateEmployeeParams,
         CreateEmployeeRaiseParams,
         CreateEntryTemplateParams,
@@ -157,7 +161,9 @@ if TYPE_CHECKING:
         CreateExportParams,
         CreateExtraordinaryPayrollReceiptParams,
         CreateFixedAssetParams,
+        CreateForeignSupplierParams,
         CreateFxRevaluationParams,
+        CreateGlobalInvoiceParams,
         CreateIdseSubmissionParams,
         CreateImssFilesParams,
         CreateImssMovementParams,
@@ -170,6 +176,8 @@ if TYPE_CHECKING:
         CreateJobFormParams,
         CreateLedgerAccountParams,
         CreateManualEntryParams,
+        CreateMaterialityDossierParams,
+        CreateMaterialityEvidenceRequestParams,
         CreateOrdersFromRequisitionsParams,
         CreateOrgChartAreaParams,
         CreatePaymentParams,
@@ -185,6 +193,7 @@ if TYPE_CHECKING:
         CreatePosGiftCardParams,
         CreatePosKdsOrderParams,
         CreatePosLoyaltyAccountParams,
+        CreatePosRegisterParams,
         CreatePosReturnParams,
         CreatePosSaleParams,
         CreatePriceListParams,
@@ -230,6 +239,7 @@ if TYPE_CHECKING:
         CrossCheckCfdi,
         CrossChecks,
         Customer,
+        CustomerAddenda,
         CustomerCollection,
         CustomerDataRequest,
         CustomerGroup,
@@ -254,11 +264,13 @@ if TYPE_CHECKING:
         Diot,
         DismissPendingItemParams,
         DisposeFixedAssetParams,
+        DistributePtuParams,
         DuplicateInvoiceParams,
         ElectronicAccountingReceipts,
         Employee,
         EmployeeDeduction,
         EmployeeDeductionList,
+        EmployeeImport,
         EmployeeNoticeSettings,
         EmployeePortal,
         EmployeeRaise,
@@ -284,6 +296,10 @@ if TYPE_CHECKING:
         Finding,
         FixedAsset,
         FixedAssetList,
+        ForeignOperation,
+        ForeignOperationList,
+        ForeignSupplier,
+        ForeignSupplierList,
         FxRevaluation,
         GeneralLedger,
         GetAccountingSettingsParams,
@@ -296,6 +312,7 @@ if TYPE_CHECKING:
         GetAutomaticEntryParams,
         GetBooksExportParams,
         GetBudgetParams,
+        GetCashFlowAnnualReturnParams,
         GetCashFlowParams,
         GetCashForecastParams,
         GetClimateParams,
@@ -327,6 +344,7 @@ if TYPE_CHECKING:
         GetHiringParams,
         GetIepsCustomersFileParams,
         GetIepsCustomersParams,
+        GetIncomeTaxSettingsParams,
         GetIndividualAnnualReturnParams,
         GetInflationAdjustmentParams,
         GetInventoryReportParams,
@@ -370,6 +388,7 @@ if TYPE_CHECKING:
         GetTrialBalanceParams,
         GetVariableSalaryParams,
         GetVatRefundParams,
+        GlobalInvoice,
         HireCandidateParams,
         Hiring,
         IdseConnection,
@@ -381,14 +400,17 @@ if TYPE_CHECKING:
         IdseSubmissionRelease,
         IdseSync,
         IepsCustomers,
+        ImportLedgerAccountsParams,
         ImportManualEntriesParams,
         ImportStoreOrdersParams,
         ImportSupplierPricesParams,
         ImssFiles,
         ImssMovement,
         ImssMovementList,
+        IncomeTaxSettings,
         IncomeUpTo4m,
         IndividualAnnualReturn,
+        IndividualAnnualReturnCarryForward,
         InflationAccounts,
         InflationAdjustment,
         InpcAdjustment,
@@ -416,6 +438,7 @@ if TYPE_CHECKING:
         JobForm,
         JournalEntry,
         LedgerAccount,
+        LedgerAccountImport,
         LedgerAccountList,
         LedgerBankAccount,
         LedgerBankAccountList,
@@ -457,6 +480,9 @@ if TYPE_CHECKING:
         ListExportsParams,
         ListFindingsParams,
         ListFixedAssetsParams,
+        ListForeignOperationsParams,
+        ListForeignSuppliersParams,
+        ListGlobalInvoicesParams,
         ListIdseEmisionesParams,
         ListIdseLotesParams,
         ListIdseSubmissionsParams,
@@ -555,6 +581,7 @@ if TYPE_CHECKING:
         MarkSatInvoicePaidParams,
         MarkSupplierInvoicePaidParams,
         MatchBankTransactionParams,
+        MaterialityEvidenceRequest,
         MaterialityInvoiceList,
         MaterialitySupplierList,
         Member,
@@ -573,6 +600,7 @@ if TYPE_CHECKING:
         PayeeAccountList,
         PaymentPlanTemplate,
         PaymentPlanTemplateList,
+        PaymentPreview,
         Payout,
         PayoutMandateList,
         PayoutsPause,
@@ -601,6 +629,7 @@ if TYPE_CHECKING:
         PosKdsOrderList,
         PosLoyaltyAccount,
         PosLoyaltyAccountList,
+        PosRegister,
         PosRegisterList,
         PosReport,
         PosReturn,
@@ -611,11 +640,13 @@ if TYPE_CHECKING:
         PrepaidExpense,
         PreviewApplyAdvanceParams,
         PreviewExtraordinaryPayrollReceiptParams,
+        PreviewPaymentParams,
         PreviewPayrollReceiptParams,
         PriceList,
         PriceQuote,
         Product,
         ProductionOrder,
+        PtuDistribution,
         PublishPayrollVacancyParams,
         PurchaseApprovalSteps,
         PurchaseOrder,
@@ -658,6 +689,7 @@ if TYPE_CHECKING:
         RemovePrepaidExpenseParams,
         RemoveSupplierProductParams,
         RenumberAccountsParams,
+        ReopenSatInvoiceFindingsParams,
         ReopenSupplierInvoiceDifferencesParams,
         ReorderSuggestionList,
         ReportImssMovementsParams,
@@ -671,6 +703,8 @@ if TYPE_CHECKING:
         ResetTestDataParams,
         ResicoAnnualReturn,
         ResolveAttendanceRequestParams,
+        Restock,
+        RestockCreditNoteParams,
         Retention,
         RetentionBatch,
         ReturnExpenseReportParams,
@@ -681,6 +715,7 @@ if TYPE_CHECKING:
         ReviewObjective,
         ReviewObjectiveDeleted,
         ReviewResult,
+        ReviewSatInvoiceFindingsParams,
         Role,
         RoleList,
         RollApiKeyParams,
@@ -713,6 +748,8 @@ if TYPE_CHECKING:
         SaveAnnualReturnParams,
         SaveBookDepreciationRateParams,
         SaveBudgetParams,
+        SaveCashFlowAnnualReturnParams,
+        SaveForeignOperationParams,
         SaveIndividualAnnualReturnParams,
         SaveInflationAccountsParams,
         SaveNonprofitAnnualReturnParams,
@@ -809,6 +846,7 @@ if TYPE_CHECKING:
         UpdateConsolidationEliminationParams,
         UpdateCostCenterParams,
         UpdateCrmOpportunityParams,
+        UpdateCustomerAddendaParams,
         UpdateCustomerCollectionParams,
         UpdateCustomerGroupParams,
         UpdateCustomerParams,
@@ -823,8 +861,10 @@ if TYPE_CHECKING:
         UpdateExpensePersonParams,
         UpdateExpensePolicyParams,
         UpdateExpenseReportParams,
+        UpdateForeignSupplierParams,
         UpdateHiringSettingsParams,
         UpdateImssMovementParams,
+        UpdateIncomeTaxSettingsParams,
         UpdateInventorySettingsParams,
         UpdateInvoiceNumberingParams,
         UpdateInvoiceParams,
@@ -842,6 +882,7 @@ if TYPE_CHECKING:
         UpdatePayrollTaxSettingsParams,
         UpdatePayrollVacancyParams,
         UpdatePosKdsOrderParams,
+        UpdatePosRegisterParams,
         UpdatePrepaidExpenseParams,
         UpdatePriceListParams,
         UpdateProductParams,
@@ -1836,7 +1877,7 @@ class InvoicesResource:
     ) -> Invoice:
         """Timbrar una factura
 
-        Revisa la factura con las reglas del SAT, la sella y la timbra en una sola llamada. Responde con la factura timbrada (status valid) o, si el PAC tarda o el SAT no responde, 202 en processing: Fiscalisto la reintenta sola y invoice.stamped avisa. Con async: true responde 202 de inmediato y timbra después. Lo que puede omitir tiene el valor usual: PUE, MXN, uso G03 (S01 con régimen 616), objeto de impuesto 02, IVA 16%, cantidad 1, unidad E48.
+        Revisa la factura con las reglas del SAT, la sella y la timbra en una sola llamada. Responde con la factura timbrada (status valid) o, si el PAC tarda o el SAT no responde, 202 en processing: Fiscalisto la reintenta sola y invoice.stamped avisa. Con async: true responde 202 de inmediato y timbra después. Lo que puede omitir tiene el valor usual: PUE, MXN, uso G03 (S01 con un régimen que no lo admite, como 605 y 616), objeto de impuesto 02, IVA 16%, cantidad 1, unidad H87 si la clave es de un bien y E48 si es de un servicio.
 
         POST /v1/invoices
         https://fiscalisto.com/docs/api/referencia/facturas/create-invoice
@@ -2472,6 +2513,48 @@ class CustomersResource:
         )
         return result
 
+    def get_addenda(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CustomerAddenda:
+        """Ver la addenda de un cliente
+
+        La addenda que pide en sus facturas, con sus datos fijos, como «Este cliente pide addenda» en la app. type es null si no pide ninguna.
+
+        GET /v1/customers/{id}/addenda
+        https://fiscalisto.com/docs/api/referencia/clientes/get-customer-addenda
+        """
+        result: CustomerAddenda = self._client.request(
+            "GET", f"/v1/customers/{_path(id)}/addenda", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update_addenda(
+        self,
+        id: str,
+        params: UpdateCustomerAddendaParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CustomerAddenda:
+        """Guardar la addenda de un cliente
+
+        Qué addenda pide y sus datos fijos (número de proveedor, GLN…), que se completan solos en las facturas de ese cliente que lleven addenda con el mismo type. POST /v1/invoices no la agrega sola: mande addenda con los datos de esa factura. type: null se la quita.
+
+        POST /v1/customers/{id}/addenda
+        https://fiscalisto.com/docs/api/referencia/clientes/update-customer-addenda
+        """
+        result: CustomerAddenda = self._client.request(
+            "POST", f"/v1/customers/{_path(id)}/addenda", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
 
 class CollectionSettingsResource:
     """Cuentas por cobrar: fiscalisto.collection_settings."""
@@ -2764,9 +2847,9 @@ class BankTransactionsResource:
         max_retries: int | None = None,
         expand: Sequence[str] | None = None,
     ) -> BankImport:
-        """Mandar depósitos
+        """Mandar movimientos de banco
 
-        Los depósitos de la cuenta del emisor (de la API de su banco o de un estado de cuenta), hasta 1,000 por solicitud. Uno que ya mandó (mismo día, monto, referencia y concepto) se omite, así que puede mandar periodos que se enciman. Cada uno trae suggested_match: las facturas que parece pagar.
+        Los depósitos (y, con direction withdrawal, los retiros) de la cuenta del emisor (de la API de su banco o de un estado de cuenta), hasta 1,000 por solicitud. Uno que ya mandó (mismo día, monto, referencia y concepto) se omite, así que puede mandar periodos que se enciman. Cada depósito trae suggested_match: las facturas que parece pagar. Los retiros van a los movimientos de banco de la contabilidad (GET /v1/accounting/bank_movements).
 
         POST /v1/bank_transactions
         https://fiscalisto.com/docs/api/referencia/conciliacion-bancaria/create-bank-transactions
@@ -3089,13 +3172,34 @@ class PaymentsResource:
     ) -> Invoice:
         """Timbrar un complemento de pago
 
-        El recibo de pago (CFDI tipo P, Pagos 2.0) de facturas PPD: parcialidad, saldo anterior e insoluto e impuestos de cada una los calcula Fiscalisto.
+        El recibo de pago (CFDI tipo P, Pagos 2.0) de facturas PPD: parcialidad, saldo anterior e insoluto e impuestos de cada una los calcula Fiscalisto. Con replaces sustituye un complemento con error.
 
         POST /v1/payments
         https://fiscalisto.com/docs/api/referencia/pagos-y-notas-de-credito/create-payment
         """
         result: Invoice = self._client.request(
             "POST", "/v1/payments", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def preview(
+        self,
+        params: PreviewPaymentParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PaymentPreview:
+        """Revisar un complemento de pago sin timbrar
+
+        El mismo cuerpo y las mismas revisiones que POST /v1/payments, sin timbrar: la parcialidad, los saldos y los impuestos de cada factura. No pide Idempotency-Key y sirve con una llave de solo lectura.
+
+        POST /v1/payments/preview
+        https://fiscalisto.com/docs/api/referencia/pagos-y-notas-de-credito/preview-payment
+        """
+        result: PaymentPreview = self._client.request(
+            "POST", "/v1/payments/preview", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -3124,6 +3228,48 @@ class CreditNotesResource:
         """
         result: Invoice = self._client.request(
             "POST", "/v1/credit_notes", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def get_restock(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Restock:
+        """Ver la devolución de una nota en el inventario
+
+        Lo que una nota relacionada 03 regresa: cada producto con existencias, cuántas unidades dice la nota y cuántas ya entraron al almacén. Es Compras y gastos › Por recibir de la app. Una nota sin nada por regresar: 400 inventory_refused.
+
+        GET /v1/credit_notes/{id}/restock
+        https://fiscalisto.com/docs/api/referencia/pagos-y-notas-de-credito/get-credit-note-restock
+        """
+        result: Restock = self._client.request(
+            "GET", f"/v1/credit_notes/{_path(id)}/restock", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def restock(
+        self,
+        id: str,
+        params: RestockCreditNoteParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Restock:
+        """Regresar al inventario lo devuelto
+
+        La nota no mueve las existencias: esta ruta confirma lo que de verdad regresó y lo mete al almacén, al costo con que salió. Sin items entra todo lo que falta, y repetirla así no lo mete dos veces. Nunca entra más de lo que dice la nota.
+
+        POST /v1/credit_notes/{id}/restock
+        https://fiscalisto.com/docs/api/referencia/pagos-y-notas-de-credito/restock-credit-note
+        """
+        result: Restock = self._client.request(
+            "POST", f"/v1/credit_notes/{_path(id)}/restock", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -3473,12 +3619,33 @@ class EmployeesResource:
     ) -> ListObject[Employee]:
         """Listar empleados
 
-        Los empleados del emisor, los más recientes primero.
+        Los empleados del emisor, los más recientes primero. Con tax_id, curp o number, el que los tiene.
 
         GET /v1/employees
         https://fiscalisto.com/docs/api/referencia/nomina/list-employees
         """
         return self._client.list("/v1/employees", params, timeout=timeout, max_retries=max_retries, expand=expand)
+
+    def bulk_import(
+        self,
+        params: CreateEmployeeImportParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> EmployeeImport:
+        """Importar empleados
+
+        Hasta 500 empleados en una solicitud, como «Importar empleados» en Nómina › Empleados de la app. Reconoce a cada uno por su RFC o su CURP: a quien ya existe lo deja como está o, con update_existing, le cambia los campos que mande; repetir la importación no duplica a nadie. Un campo mal escrito contesta 400 y no guarda a ninguno; lo que falla al guardar (un NSS inválido, un número de empleado repetido) queda en error de ese empleado y los demás se guardan. Un registro patronal nuevo se agrega a los del emisor. Por omisión no deja altas por presentar ante el IMSS.
+
+        POST /v1/employee_imports
+        https://fiscalisto.com/docs/api/referencia/nomina/create-employee-import
+        """
+        result: EmployeeImport = self._client.request(
+            "POST", "/v1/employee_imports", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
 
     def give_raise(
         self,
@@ -3884,7 +4051,7 @@ class PayrollReceiptsResource:
     ) -> Invoice:
         """Timbrar un recibo de nómina
 
-        Nómina ordinaria (Nómina 1.2): Fiscalisto calcula sueldo, ISR con subsidio al empleo e IMSS del empleado y el periodo, con sus incidencias (incidents: horas extra, domingos, vacaciones y premios), como la app: el aguinaldo, la PTU y los finiquitos los calcula POST /v1/payroll_receipts/extraordinary; comisiones, Infonavit o préstamos los calcula su sistema y se timbran con POST /v1/payroll_receipts/external (pedirlos aquí contesta payroll_calculation_unsupported). Revise antes el recibo con POST /v1/payroll_receipts/preview y mande su confirmation_token: así solo se timbra el recibo que revisó (si cambió, 409 payroll_calculation_changed). Queda como factura tipo N (GET /v1/invoices/{id}). El emisor necesita employer_registration.
+        Nómina ordinaria (Nómina 1.2): Fiscalisto calcula sueldo, ISR con subsidio al empleo e IMSS del empleado y el periodo, con sus incidencias (incidents: horas extra, domingos, vacaciones, comisiones y premios), como la app: el aguinaldo, la PTU y los finiquitos los calcula POST /v1/payroll_receipts/extraordinary; jubilaciones, asimilados a salarios o separaciones con otras reglas los calcula su sistema y se timbran con POST /v1/payroll_receipts/external (pedirlos aquí contesta payroll_calculation_unsupported). Revise antes el recibo con POST /v1/payroll_receipts/preview y mande su confirmation_token: así solo se timbra el recibo que revisó (si cambió, 409 payroll_calculation_changed). Queda como factura tipo N (GET /v1/invoices/{id}). El emisor necesita employer_registration.
 
         POST /v1/payroll_receipts
         https://fiscalisto.com/docs/api/referencia/nomina/create-payroll-receipt
@@ -3912,6 +4079,27 @@ class PayrollReceiptsResource:
         """
         result: NetToGross = self._client.request(
             "POST", "/v1/payroll/net_to_gross", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def distribute_ptu(
+        self,
+        params: DistributePtuParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PtuDistribution:
+        """Repartir la PTU
+
+        Lo que le toca a cada empleado de la PTU de un año, como Nómina › Aguinaldo, PTU y finiquitos en la app: la mitad según los días trabajados y la otra mitad según el salario (LFT art. 123), con el tope de tres meses de salario o del promedio de los últimos tres años (art. 127 fr. VIII). Los días y el salario salen de los recibos timbrados del año y, para lo que no tenga recibo, de sus días con el salario de hoy; corríjalos en employees. No guarda ni timbra nada: mande cada ptu_amount a POST /v1/payroll_receipts/extraordinary con kind ptu.
+
+        POST /v1/payroll/ptu_distribution
+        https://fiscalisto.com/docs/api/referencia/nomina/distribute-ptu
+        """
+        result: PtuDistribution = self._client.request(
+            "POST", "/v1/payroll/ptu_distribution", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -4038,7 +4226,7 @@ class PayrollBatchesResource:
     ) -> PayrollBatch:
         """Timbrar una nómina completa (lote)
 
-        Toda una corrida de nómina en una solicitud: hasta 1,000 recibos de un emisor, timbrados en segundo plano uno tras otro, sin el límite de timbres por segundo de una sola solicitud. De una de dos formas, nunca mezcladas: receipts (ids de empleado; Fiscalisto calcula cada recibo con el periodo del lote) o external_receipts (los recibos que calculó su sistema, como en POST /v1/payroll_receipts/external, con reference en lugar de metadata). Todo lo que se puede revisar antes se revisa antes: si algo falla, no se timbra ninguno y el error dice qué recibo (param receipts.3.employee). Lo que solo se sabe al timbrar (un periodo ya pagado, el SAT que rechaza un RFC) queda en ese recibo, con su error. Un recibo por empleado y periodo: mandar la corrida otra vez, aun con otra Idempotency-Key, devuelve los recibos que ya tiene. Responde 202; escuche payroll_batch.completed o consulte el lote.
+        Toda una corrida de nómina en una solicitud: hasta 1,000 recibos de un emisor, timbrados en segundo plano uno tras otro, sin el límite de timbres por segundo de una sola solicitud. De una de dos formas, nunca mezcladas: receipts (ids de empleado; Fiscalisto calcula cada recibo con el periodo del lote) o external_receipts (los recibos que calculó su sistema, como en POST /v1/payroll_receipts/external, con reference en lugar de metadata). Todo lo que se puede revisar antes se revisa antes: si algo falla, no se timbra ninguno y el error dice qué recibo (param receipts.3.employee). Lo que solo se sabe al timbrar (un periodo ya pagado, el SAT que rechaza un RFC) queda en ese recibo, con su error. Si el PAC tarda en contestar un recibo, el lote termina (completed) con ese recibo en processing y su invoice: espere su invoice.stamped o invoice.failed. Un recibo por empleado y periodo: mandar la corrida otra vez, aun con otra Idempotency-Key, devuelve los recibos que ya tiene. Responde 202; escuche payroll_batch.completed o consulte el lote.
 
         POST /v1/payroll_batches
         https://fiscalisto.com/docs/api/referencia/nomina/create-payroll-batch
@@ -4189,7 +4377,7 @@ class PayrollBankFilesResource:
     ) -> PayrollBankFile:
         """Archivo para pagar la nómina en el banco
 
-        El archivo de dispersión que paga el neto de cada empleado desde el portal de su banco: BBVA (Net Cash), Banamex (BancaNet, layout D), Banorte (Banorte en su Empresa), Santander (Enlace), HSBC (HSBCnet), Scotiabank (ScotiaWeb), Inbursa (Inbursa en la Red), BanBajío (BajíoNet), Afirme (AfirmeNet) o un CSV de SPEI para cualquier banco. Toma los recibos de nómina timbrados (y no cancelados) con esa fecha de pago, los suma por empleado y le paga a la CLABE de su ficha (clabe en el empleado): a la misma institución por cuenta, a otra por SPEI. No cobra ni mueve dinero: usted lo sube al banco y lo autoriza ahí. Quien no se puede pagar (sin CLABE, otro banco en Santander) va en excluded con su razón. Suba el primero como prueba: cada portal lo valida antes de cargar nada.
+        El archivo de dispersión que paga el neto de cada empleado desde el portal de su banco: BBVA (Net Cash), Banamex (BancaNet, layout D), Banorte (Banorte en su Empresa), Santander (Enlace), HSBC (HSBCnet), Scotiabank (ScotiaWeb), Inbursa (Inbursa en la Red), BanBajío (BajíoNet), Afirme (AfirmeNet) o un CSV de SPEI para cualquier banco. Toma los recibos de nómina timbrados (y no cancelados) con esa fecha de pago, los suma por empleado y le paga a la CLABE de su ficha (clabe en el empleado): a la misma institución por cuenta, a otra por SPEI. No cobra ni mueve dinero: usted lo sube al banco y lo autoriza ahí. Quien no se puede pagar (sin CLABE, otro banco en Santander) va en excluded con su razón. payments[].clabe_changed dice a quién le cambió la CLABE desde su última nómina pagada. Suba el primero como prueba: cada portal lo valida antes de cargar nada.
 
         POST /v1/payroll_bank_files
         https://fiscalisto.com/docs/api/referencia/nomina/create-payroll-bank-file
@@ -6102,7 +6290,7 @@ class ClimateSurveysResource:
     ) -> ClimateSurvey:
         """Ver una encuesta de clima laboral
 
-        La encuesta con sus resultados: con la NOM-035, la calificación final y la de cada categoría y dominio con su nivel de riesgo según las tablas de la norma, y si pide un Programa de intervención (de medio para arriba, numeral 8.3); con la de clima, cada pregunta y el eNPS. Los resultados se muestran desde 5 respuestas (hidden true antes), y los departamentos con menos se dejan fuera, para que no se distinga lo que contestó cada quien. invites dice a quién se le pidió y si ya contestó, no qué.
+        La encuesta con sus resultados: con la NOM-035, la calificación final y la de cada categoría y dominio con su nivel de riesgo según las tablas de la norma, y si pide un Programa de intervención (de medio para arriba, numeral 8.3); con la de clima, cada pregunta y el eNPS. Los resultados se muestran cuando la encuesta cierra (POST /v1/climate_surveys/{id}/close, o al pasar closes_on) y tiene 5 respuestas o más (hidden true antes), y los departamentos con menos se dejan fuera, para que no se distinga lo que contestó cada quien. invites dice a quién se le pidió y si ya contestó, no qué.
 
         GET /v1/climate_surveys/{id}
         https://fiscalisto.com/docs/api/referencia/nomina/get-climate-survey
@@ -6228,7 +6416,7 @@ class ClimateSurveysResource:
     ) -> ClimateTraumaticEventList:
         """Listar acontecimientos traumáticos
 
-        Quienes contestaron «Sí» en la Guía I, con su nombre, porque el patrón debe canalizar a quien lo requiera para su atención (numeral 5.5), y si requiere valoración clínica según la guía. Es lo único de una encuesta que lleva nombre.
+        Quienes contestaron «Sí» en la Guía I, con su nombre, porque el patrón debe canalizar a quien lo requiera para su atención (numeral 5.5), y si requiere valoración clínica según la guía. Es lo único de una encuesta que lleva nombre: pide que quien creó la llave pueda editar Nómina.
 
         GET /v1/climate_surveys/{id}/traumatic_events
         https://fiscalisto.com/docs/api/referencia/nomina/list-climate-traumatic-events
@@ -6619,7 +6807,7 @@ class ReviewCyclesResource:
     ) -> ReviewResult:
         """Ver el resultado de una persona
 
-        Su calificación por competencia y por tipo de evaluador, y los comentarios. Compañeros y personas a su cargo se promedian juntos y nunca llevan nombre; con menos respuestas que rules.anonymous_min no cuentan ni se muestran.
+        Su calificación por competencia y por tipo de evaluador, y los comentarios. Compañeros y personas a su cargo se promedian juntos y nunca llevan nombre; con menos respuestas que rules.anonymous_min no cuentan ni se muestran, y con el ciclo abierto tampoco mientras falte alguno por contestar (relations[].hidden).
 
         GET /v1/review_cycles/{id}/results/{employee}
         https://fiscalisto.com/docs/api/referencia/nomina/get-review-result
@@ -9265,6 +9453,62 @@ class MaterialityInvoicesResource:
         return result
 
 
+class MaterialityEvidenceRequestsResource:
+    """Cumplimiento SAT: fiscalisto.materiality_evidence_requests."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateMaterialityEvidenceRequestParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> MaterialityEvidenceRequest:
+        """Pedir evidencia a un proveedor
+
+        Como «Pedir evidencia» en Materialidad: le pide al proveedor la evidencia de una o varias facturas recibidas. La ve en su portal, en cada factura, y le llega por correo; lo que suba queda en la factura y cuenta en GET /v1/materiality_invoices. El proveedor debe estar en el Portal de proveedores. No usa timbres.
+
+        POST /v1/materiality_evidence_requests
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/create-materiality-evidence-request
+        """
+        result: MaterialityEvidenceRequest = self._client.request(
+            "POST", "/v1/materiality_evidence_requests", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class MaterialityDossiersResource:
+    """Cumplimiento SAT: fiscalisto.materiality_dossiers."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateMaterialityDossierParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Export:
+        """Armar el expediente de materialidad
+
+        Como «Armar expediente» en Materialidad: arma en segundo plano un ZIP con el PDF y XML de las facturas que el proveedor le hizo al emisor en un periodo, toda su evidencia y Expediente.pdf, con lo que prueba cada factura y la huella SHA-256 de cada archivo. Contesta una exportación (xpt_…): consulte GET /v1/exports/{id} hasta que status sea completed y descárguela con /download. No usa timbres.
+
+        POST /v1/materiality_dossiers
+        https://fiscalisto.com/docs/api/referencia/cumplimiento-sat/create-materiality-dossier
+        """
+        result: Export = self._client.request(
+            "POST", "/v1/materiality_dossiers", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
 class SatReviewsResource:
     """Cumplimiento SAT: fiscalisto.sat_reviews."""
 
@@ -9740,7 +9984,7 @@ class StockAdjustmentsResource:
     ) -> StockAdjustment:
         """Deshacer un ajuste
 
-        Lo que movió un ajuste aplicado regresa (status reversed), como «Deshacer» en la app. Uno que no está aplicado: 400 inventory_refused.
+        Lo que movió un ajuste aplicado regresa (status reversed), como «Deshacer» en la app. Uno que no está aplicado, o el de un conteo: 400 inventory_refused. Con la llave de una persona del equipo, uno que se aprobó pide su permiso de aprobar ajustes de otros.
 
         POST /v1/stock_adjustments/{id}/reverse
         https://fiscalisto.com/docs/api/referencia/inventario/reverse-stock-adjustment
@@ -12664,7 +12908,7 @@ class SatInvoicesResource:
     ) -> SatInvoice:
         """Actualizar una factura del SAT
 
-        Lo que se puede cambiar de un CFDI del SAT sin tocarlo: su centro de costo (cost_center, o null para quitárselo), para ver sus gastos por obra, proyecto o área, y sus etiquetas (tags, exactamente las que manda: ids tag_… o nombres; un nombre nuevo crea la etiqueta).
+        Lo que se puede cambiar de un CFDI del SAT sin tocarlo: su centro de costo (cost_center, o null para quitárselo), para ver sus gastos por obra, proyecto o área, y sus etiquetas (tags, exactamente las que manda: ids tag_… o nombres; un nombre nuevo crea la etiqueta). También la cuenta en que se registra (account) y, en una recibida, su categoría de gasto (category).
 
         POST /v1/sat_invoices/{id}
         https://fiscalisto.com/docs/api/referencia/descargas-del-sat/update-sat-invoice
@@ -12686,7 +12930,7 @@ class SatInvoicesResource:
     ) -> SatInvoice:
         """Marcar como pagada una factura recibida
 
-        Una factura PPD recibida que la empresa pagó (en efectivo, de caja chica, con un reembolso…) y cuyo proveedor no emitió el complemento de pago: sale de Por pagar como pagada sin complemento, con cuándo, cómo y de dónde se pagó. El SAT la sigue viendo sin pagar: el IVA no se acredita ni el gasto se deduce hasta que llegue el complemento. En una PUE recibida, que ya está pagada, solo anota de dónde salió el dinero (money_source). Lo marcado se ve en paid_otherwise.
+        Una factura PPD recibida que la empresa pagó (en efectivo, de caja chica, con un reembolso…) y cuyo proveedor no emitió el complemento de pago: sale de Por pagar como pagada sin complemento, con cuándo, cómo y de dónde se pagó. El SAT la sigue viendo sin pagar: hasta que llegue el complemento, el IVA no se acredita, ni el gasto se deduce si es de los que se deducen al pagarse. En una PUE recibida, que ya está pagada, solo anota de dónde salió el dinero (money_source). Lo marcado se ve en paid_otherwise.
 
         POST /v1/sat_invoices/{id}/mark_paid
         https://fiscalisto.com/docs/api/referencia/descargas-del-sat/mark-sat-invoice-paid
@@ -12714,6 +12958,50 @@ class SatInvoicesResource:
         """
         result: SatInvoice = self._client.request(
             "POST", f"/v1/sat_invoices/{_path(id)}/mark_unpaid", idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def review_findings(
+        self,
+        id: str,
+        params: ReviewSatInvoiceFindingsParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> SatInvoice:
+        """Marcar como revisados los hallazgos de una factura
+
+        Como «Marcar como revisado» en la factura: los hallazgos que nombre en codes (o todos) dejan de contar en GET /v1/sat_findings. Uno que la factura no tiene contesta un error.
+
+        POST /v1/sat_invoices/{id}/review_findings
+        https://fiscalisto.com/docs/api/referencia/descargas-del-sat/review-sat-invoice-findings
+        """
+        result: SatInvoice = self._client.request(
+            "POST", f"/v1/sat_invoices/{_path(id)}/review_findings", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def reopen_findings(
+        self,
+        id: str,
+        params: ReopenSatInvoiceFindingsParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> SatInvoice:
+        """Volver a abrir los hallazgos de una factura
+
+        Como «Deshacer» en la factura: los hallazgos que nombre en codes (o todos) vuelven a contar como sin revisar.
+
+        POST /v1/sat_invoices/{id}/reopen_findings
+        https://fiscalisto.com/docs/api/referencia/descargas-del-sat/reopen-sat-invoice-findings
+        """
+        result: SatInvoice = self._client.request(
+            "POST", f"/v1/sat_invoices/{_path(id)}/reopen_findings", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -12752,6 +13040,28 @@ class SatInvoicesResource:
         """
         result: bytes = self._client.request(
             "GET", f"/v1/sat_invoices/{_path(id)}/pdf", result="bytes", timeout=timeout, max_retries=max_retries
+        )
+        return result
+
+    def cancel(
+        self,
+        id: str,
+        params: CancelSatInvoiceParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> SatInvoice:
+        """Cancelar una factura que timbró otro proveedor
+
+        Una factura que el emisor emitió (direction issued) y timbró con otro sistema: se cancela en el portal del SAT con la e.firma y el CSD guardados del emisor, y no usa timbres. Contesta 202 y termina en uno o dos minutos: consulte GET /v1/sat_invoices/{id} hasta que sat_status sea canceled o cancellation diga pending (espera al cliente) o failed (y por qué). Repetir la solicitud no la manda dos veces. Lo que impide cancelarla (falta la e.firma, un complemento de pago vigente…) contesta 422 cancellation_failed sin pedir nada. En pruebas no se consulta al SAT: queda cancelada en el momento. Una que se timbró con Fiscalisto se cancela con POST /v1/invoices/{id}/cancel.
+
+        POST /v1/sat_invoices/{id}/cancel
+        https://fiscalisto.com/docs/api/referencia/descargas-del-sat/cancel-sat-invoice
+        """
+        result: SatInvoice = self._client.request(
+            "POST", f"/v1/sat_invoices/{_path(id)}/cancel", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -13881,6 +14191,72 @@ class TicketsResource:
         return result
 
 
+class GlobalInvoicesResource:
+    """Autofactura: fiscalisto.global_invoices."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def create(
+        self,
+        params: CreateGlobalInvoiceParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> GlobalInvoice:
+        """Generar una factura global
+
+        Timbra la factura global de los tickets sin facturar de un periodo ya terminado, como «Generar» en Tickets. Con `global_invoice: auto` se timbra sola; úsela cuando canceló una global (sus tickets quedan pendientes, con `global_on_hold: true`, y no vuelven solos a otra) o cuando no quiere esperar a la mañana. Si el SAT la rechaza contesta `422` `global_invoice_failed` y los tickets siguen pendientes. Usa un timbre. Con sucursales, la llave necesita acceso a todas.
+
+        POST /v1/global_invoices
+        https://fiscalisto.com/docs/api/referencia/autofactura/create-global-invoice
+        """
+        result: GlobalInvoice = self._client.request(
+            "POST", "/v1/global_invoices", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def list(
+        self,
+        params: ListGlobalInvoicesParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ListObject[GlobalInvoice]:
+        """Listar facturas globales
+
+        Las facturas globales de los tickets de un emisor, de la más reciente a la más antigua: las que se timbraron solas y las que pidió, con las rechazadas y su error.
+
+        GET /v1/global_invoices
+        https://fiscalisto.com/docs/api/referencia/autofactura/list-global-invoices
+        """
+        return self._client.list("/v1/global_invoices", params, timeout=timeout, max_retries=max_retries, expand=expand)
+
+    def retry(
+        self,
+        id: str,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> GlobalInvoice:
+        """Reintentar una factura global
+
+        Una factura global en `unknown` se mandó a timbrar y no llegó la respuesta. Reintentar pregunta por ella: si se timbró, la enlaza con sus tickets; si no, contesta `422` `global_invoice_failed` y los tickets quedan pendientes para generar otra. Nunca timbra dos. Cada mañana Fiscalisto lo hace solo.
+
+        POST /v1/global_invoices/{id}/retry
+        https://fiscalisto.com/docs/api/referencia/autofactura/retry-global-invoice
+        """
+        result: GlobalInvoice = self._client.request(
+            "POST", f"/v1/global_invoices/{_path(id)}/retry", idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
 class PosResource:
     """Punto de venta: fiscalisto.pos."""
 
@@ -13904,6 +14280,49 @@ class PosResource:
         """
         result: PosRegisterList = self._client.request(
             "GET", "/v1/pos/registers", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def create_register(
+        self,
+        params: CreatePosRegisterParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosRegister:
+        """Crear una caja
+
+        Como «Configurar caja»: una caja del emisor con su giro, sucursal, almacén, formas de pago y reglas. Lo que no se manda queda como en su giro. La llave necesita ser de un administrador o supervisor. Corte ciego, NIP de cajero, fiado, apartados, cocina y cobro sin internet, y más de una caja, vienen con el complemento Punto de venta: sin él, `403` `feature_not_in_plan`.
+
+        POST /v1/pos/registers
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/create-pos-register
+        """
+        result: PosRegister = self._client.request(
+            "POST", "/v1/pos/registers", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update_register(
+        self,
+        id: str,
+        params: UpdatePosRegisterParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> PosRegister:
+        """Configurar una caja
+
+        Cambia solo lo que mande: por ejemplo `tips_enabled: true` para aceptar propinas, `offline_enabled: true` para mandar ventas con su `sold_at`, o `active: false` para desactivarla (sus cortes y ventas se conservan).
+
+        POST /v1/pos/registers/{id}
+        https://fiscalisto.com/docs/api/referencia/punto-de-venta/update-pos-register
+        """
+        result: PosRegister = self._client.request(
+            "POST", f"/v1/pos/registers/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -14550,6 +14969,27 @@ class AccountingResource:
         )
         return result
 
+    def import_accounts(
+        self,
+        params: ImportLedgerAccountsParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> LedgerAccountImport:
+        """Importar un catálogo de cuentas
+
+        Las cuentas de su catálogo de una vez, hasta 5,000 por solicitud, como «Importar contabilidad» › Catálogo de cuentas en la app. Una que ya existe o no es válida se omite y dice por qué; las demás se agregan. data trae cada una en el orden en que la mandó.
+
+        POST /v1/accounting/account_imports
+        https://fiscalisto.com/docs/api/referencia/contabilidad/import-ledger-accounts
+        """
+        result: LedgerAccountImport = self._client.request(
+            "POST", "/v1/accounting/account_imports", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
     def update_account(
         self,
         number: str,
@@ -14856,6 +15296,214 @@ class VatRefundRequestsResource:
         """
         result: Deleted = self._client.request(
             "DELETE", f"/v1/accounting/vat_refund_requests/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class IncomeTaxSettingsResource:
+    """Contabilidad: fiscalisto.income_tax_settings."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def get(
+        self,
+        year: str,
+        params: GetIncomeTaxSettingsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> IncomeTaxSettings:
+        """Ver los ajustes del ISR de un ejercicio
+
+        Lo que el cálculo del ISR necesita y los CFDI no dicen: régimen, coeficiente de utilidad, PTU, pérdidas, pagos provisionales ya hechos y lo propio de cada régimen, como «Ajustes del cálculo» en Impuestos. Un ejercicio sin guardar trae lo que se tome del anterior o de la constancia.
+
+        GET /v1/accounting/income_tax_settings/{year}
+        https://fiscalisto.com/docs/api/referencia/contabilidad/get-income-tax-settings
+        """
+        result: IncomeTaxSettings = self._client.request(
+            "GET", f"/v1/accounting/income_tax_settings/{_path(year)}", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        year: str,
+        params: UpdateIncomeTaxSettingsParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> IncomeTaxSettings:
+        """Cambiar los ajustes del ISR de un ejercicio
+
+        Cambia solo lo que mande; en payments y property_tax, solo los meses que mande. Lo que no aplica al régimen no se guarda. Los cálculos del ISR del ejercicio lo toman de inmediato. No presenta nada al SAT.
+
+        POST /v1/accounting/income_tax_settings/{year}
+        https://fiscalisto.com/docs/api/referencia/contabilidad/update-income-tax-settings
+        """
+        result: IncomeTaxSettings = self._client.request(
+            "POST", f"/v1/accounting/income_tax_settings/{_path(year)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class ForeignSuppliersResource:
+    """Contabilidad: fiscalisto.foreign_suppliers."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def list(
+        self,
+        params: ListForeignSuppliersParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ForeignSupplierList:
+        """Listar proveedores extranjeros
+
+        Los proveedores del extranjero, sin CFDI, de los de la DIOT (tipo de tercero 05), por nombre. En una empresa los comparten todos sus RFC. Todos en una página.
+
+        GET /v1/accounting/foreign_suppliers
+        https://fiscalisto.com/docs/api/referencia/contabilidad/list-foreign-suppliers
+        """
+        result: ForeignSupplierList = self._client.request(
+            "GET", "/v1/accounting/foreign_suppliers", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def create(
+        self,
+        params: CreateForeignSupplierParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ForeignSupplier:
+        """Crear un proveedor extranjero
+
+        Un proveedor del extranjero, para capturar lo que se le paga cada mes. No se repite el mismo país con el mismo número fiscal.
+
+        POST /v1/accounting/foreign_suppliers
+        https://fiscalisto.com/docs/api/referencia/contabilidad/create-foreign-supplier
+        """
+        result: ForeignSupplier = self._client.request(
+            "POST", "/v1/accounting/foreign_suppliers", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def update(
+        self,
+        id: str,
+        params: UpdateForeignSupplierParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ForeignSupplier:
+        """Cambiar un proveedor extranjero
+
+        Cambia solo lo que mande. Su cuenta y digital_services no cambian si tiene operaciones en un mes cerrado.
+
+        POST /v1/accounting/foreign_suppliers/{id}
+        https://fiscalisto.com/docs/api/referencia/contabilidad/update-foreign-supplier
+        """
+        result: ForeignSupplier = self._client.request(
+            "POST", f"/v1/accounting/foreign_suppliers/{_path(id)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Borrar un proveedor extranjero
+
+        Lo borra con todas sus operaciones, de todos los RFC de la empresa. No se puede si una es de un mes cerrado.
+
+        DELETE /v1/accounting/foreign_suppliers/{id}
+        https://fiscalisto.com/docs/api/referencia/contabilidad/delete-foreign-supplier
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/accounting/foreign_suppliers/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class ForeignOperationsResource:
+    """Contabilidad: fiscalisto.foreign_operations."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def list(
+        self,
+        params: ListForeignOperationsParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ForeignOperationList:
+        """Listar operaciones con extranjeros
+
+        Lo que el emisor pagó en un mes a sus proveedores extranjeros. Todas en una página.
+
+        GET /v1/accounting/foreign_operations
+        https://fiscalisto.com/docs/api/referencia/contabilidad/list-foreign-operations
+        """
+        result: ForeignOperationList = self._client.request(
+            "GET", "/v1/accounting/foreign_operations", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def save(
+        self,
+        params: SaveForeignOperationParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> ForeignOperation:
+        """Guardar la operación del mes con un extranjero
+
+        Lo pagado en el mes a un proveedor extranjero, sin IVA: entra a la DIOT, al IVA, al ISR y a la contabilidad del emisor. Hay una por proveedor y mes: mandarla otra vez la reemplaza. En otra moneda se guarda en pesos con exchange_rate. No en un mes cerrado.
+
+        POST /v1/accounting/foreign_operations
+        https://fiscalisto.com/docs/api/referencia/contabilidad/save-foreign-operation
+        """
+        result: ForeignOperation = self._client.request(
+            "POST", "/v1/accounting/foreign_operations", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def delete(
+        self,
+        id: str,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> Deleted:
+        """Borrar una operación con un extranjero
+
+        La quita de la DIOT, el IVA, el ISR y la contabilidad. No en un mes cerrado.
+
+        DELETE /v1/accounting/foreign_operations/{id}
+        https://fiscalisto.com/docs/api/referencia/contabilidad/delete-foreign-operation
+        """
+        result: Deleted = self._client.request(
+            "DELETE", f"/v1/accounting/foreign_operations/{_path(id)}", timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -15495,7 +16143,7 @@ class ClosedPeriodResource:
     ) -> ClosedPeriod:
         """Cerrar o reabrir meses de la contabilidad
 
-        Cierra la contabilidad hasta closed_through (y los meses anteriores), o la reabre con un mes anterior o null. En un mes cerrado, crear, corregir o borrar una póliza a mano, registrar o quitar la póliza de un movimiento de banco y dar de baja un activo contestan period_closed. Las facturas siguen llegando del SAT.
+        Cierra la contabilidad hasta closed_through (y los meses anteriores), o la reabre con un mes anterior o null. En un mes cerrado, crear, corregir o borrar una póliza a mano, registrar o quitar la póliza de un movimiento de banco y dar de baja un activo contestan period_closed. Las facturas siguen llegando del SAT: closed_period/changes dice qué cambió desde que se cerró. reason es el motivo que guarda la bitácora.
 
         POST /v1/accounting/closed_period
         https://fiscalisto.com/docs/api/referencia/contabilidad/set-closed-period
@@ -15636,7 +16284,7 @@ class CostOfSalesResource:
     ) -> CostOfSales:
         """Registrar el costo de ventas de un mes
 
-        Registra (o reemplaza) la póliza del último día del mes en el sistema de inventarios periódico: Inventario queda en ending_inventory, las compras (502) y sus devoluciones (503) se cancelan y la diferencia va a Costo de ventas (501.01): inventario inicial + compras netas − inventario final, el costo de lo vendido que se deduce (LISR arts. 25-II y 39). Sin compras ni cambio de inventario contesta parameter_invalid en month; en un mes cerrado, period_closed.
+        Registra (o reemplaza) la póliza del último día del mes en el sistema de inventarios periódico: Inventario queda en ending_inventory, las compras (502) y sus devoluciones (503) se cancelan y la diferencia va a Costo de ventas (501.01): inventario inicial + compras netas − inventario final, lo que deduce una persona moral del régimen general (LISR arts. 25-II y 39); personas físicas con actividad empresarial y personas morales en RESICO deducen las compras al pagarlas (arts. 103-II y 208-II). Sin compras ni cambio de inventario contesta parameter_invalid en month; en un mes cerrado, period_closed.
 
         POST /v1/accounting/cost_of_sales/{month}
         https://fiscalisto.com/docs/api/referencia/contabilidad/create-cost-of-sales
@@ -15863,7 +16511,7 @@ class ResicoAnnualReturnsResource:
     ) -> ResicoAnnualReturn:
         """Calcular la declaración anual de una persona moral del RESICO
 
-        El borrador de la declaración anual de una persona moral del RESICO (artículos 206 a 215 de la Ley del ISR), con flujo de efectivo y de las mismas cifras que sus pagos provisionales en Impuestos › ISR: ingresos cobrados menos deducciones autorizadas pagadas menos la PTU pagada da la utilidad fiscal; las pérdidas de años anteriores se restan y el resultado paga 30%, menos los pagos provisionales del año y el ISR retenido (balance: positivo a cargo, negativo a favor). Una pérdida solo sale cuando las deducciones pasan los ingresos (artículo 212). Trae la renta gravable para la PTU. Necesita el ISR del año configurado como RESICO de personas morales en Impuestos (si no, issuer_not_ready); otro emisor contesta regime_not_applicable. En el año en curso es una estimación de enero al mes actual (o through_month), con estimated en true. Es un papel de trabajo para revisar antes de presentar en el SAT. Como Estados financieros › Declaración anual en la app.
+        El borrador de la declaración anual de una persona moral del RESICO (artículos 206 a 215 de la Ley del ISR), con flujo de efectivo y de las mismas cifras que sus pagos provisionales en Impuestos › ISR: ingresos cobrados menos deducciones autorizadas pagadas menos la PTU pagada da la utilidad fiscal; las pérdidas de años anteriores se restan y el resultado paga 30%, menos los pagos provisionales del año y el ISR retenido (balance: positivo a cargo, negativo a favor). Una pérdida solo sale cuando las deducciones pasan los ingresos (artículo 212). Trae la renta gravable para la PTU, la utilidad fiscal neta y los saldos de la CUFIN y la CUCA (artículos 77 y 78, vía artículo 213). Necesita el ISR del año configurado como RESICO de personas morales en Impuestos (si no, issuer_not_ready); otro emisor contesta regime_not_applicable. En el año en curso es una estimación de enero al mes actual (o through_month), con estimated en true. Es un papel de trabajo para revisar antes de presentar en el SAT. Como Estados financieros › Declaración anual en la app.
 
         GET /v1/accounting/resico_annual_returns/{year}
         https://fiscalisto.com/docs/api/referencia/contabilidad/get-resico-annual-return
@@ -15885,13 +16533,63 @@ class ResicoAnnualReturnsResource:
     ) -> ResicoAnnualReturn:
         """Capturar acreditamientos de la declaración anual de una persona moral del RESICO
 
-        Guarda los acreditamientos del artículo 212, fracción II de la Ley del ISR para una persona moral del RESICO (régimen 626): ISR acreditable pagado por dividendos fuera de CUFIN (artículo 10) e ISR acreditable pagado en el extranjero (artículo 5). Se acreditan hasta el ISR causado del ejercicio sin generar saldo a favor. Contesta el papel de trabajo recalculado.
+        Guarda los acreditamientos del artículo 212, fracción II de la Ley del ISR para una persona moral del RESICO (régimen 626): ISR acreditable pagado por dividendos fuera de CUFIN (artículo 10) e ISR acreditable pagado en el extranjero (artículo 5). Se acreditan hasta el ISR causado del ejercicio sin generar saldo a favor. Con losses guarda también las pérdidas de años anteriores, una por ejercicio (artículo 57); con pending_inventory e inventory_sold, el inventario que traía del régimen general; con non_deductible_expenses y tax_accounts, lo de la utilidad fiscal neta, la CUFIN y la CUCA. Contesta el papel de trabajo recalculado.
 
         POST /v1/accounting/resico_annual_returns/{year}
         https://fiscalisto.com/docs/api/referencia/contabilidad/save-resico-annual-return
         """
         result: ResicoAnnualReturn = self._client.request(
             "POST", f"/v1/accounting/resico_annual_returns/{_path(year)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+
+class CashFlowAnnualReturnsResource:
+    """Contabilidad: fiscalisto.cash_flow_annual_returns."""
+
+    def __init__(self, client: Core) -> None:
+        self._client = client
+
+    def get(
+        self,
+        year: str,
+        params: GetCashFlowAnnualReturnParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CashFlowAnnualReturn:
+        """Calcular la declaración anual del sector primario, coordinados o cooperativas
+
+        El borrador de la declaración anual de las personas morales que calculan con flujo de efectivo: actividades agrícolas, ganaderas, silvícolas y pesqueras (régimen 622, artículo 74 de la Ley del ISR), coordinados del autotransporte (624, artículos 72 y 73) y cooperativas de producción (620, artículos 194 y 195). Ingresos cobrados menos deducciones pagadas, la PTU y las pérdidas de años anteriores dan taxable_profit. El sector primario lleva la exención por socio y la reducción del 30% del ISR (reglas 3.8.1 y 3.8.2 de la RMF 2026). Si cumple por cuenta de sus integrantes, el ISR sale por cada uno. En una cooperativa el ISR es de cada socio: income_tax_determined es false y no se calcula. balance es positivo a cargo y negativo a favor; due_date, el día en que vence. Otro emisor contesta regime_not_applicable. En el año en curso es una estimación de enero al mes actual (o through_month), con estimated en true. Es un papel de trabajo para revisar antes de presentar en el SAT. Como Estados financieros › Declaración anual en la app.
+
+        GET /v1/accounting/cash_flow_annual_returns/{year}
+        https://fiscalisto.com/docs/api/referencia/contabilidad/get-cash-flow-annual-return
+        """
+        result: CashFlowAnnualReturn = self._client.request(
+            "GET", f"/v1/accounting/cash_flow_annual_returns/{_path(year)}", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def save(
+        self,
+        year: str,
+        params: SaveCashFlowAnnualReturnParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> CashFlowAnnualReturn:
+        """Capturar lo que los CFDI no dicen de esa declaración anual
+
+        Reemplaza lo capturado para la anual de un emisor del 622, 624 o 620: socios, integrantes con su parte de la utilidad, ingresos y deducciones sin CFDI, pérdidas pendientes, los gastos sin requisitos fiscales de la Resolución de Facilidades Administrativas 2026 y los estímulos de diésel y peajes de la LIF 2026. Mande todo: lo que no mande se quita. Fiscalisto no decide si cumple los requisitos de cada facilidad. Contesta la declaración recalculada.
+
+        POST /v1/accounting/cash_flow_annual_returns/{year}
+        https://fiscalisto.com/docs/api/referencia/contabilidad/save-cash-flow-annual-return
+        """
+        result: CashFlowAnnualReturn = self._client.request(
+            "POST", f"/v1/accounting/cash_flow_annual_returns/{_path(year)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -15992,6 +16690,28 @@ class IndividualAnnualReturnsResource:
         """
         result: IndividualAnnualReturn = self._client.request(
             "POST", f"/v1/accounting/individual_annual_returns/{_path(year)}", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def carry_forward(
+        self,
+        year: str,
+        params: CarryForwardIndividualAnnualReturnParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> IndividualAnnualReturnCarryForward:
+        """Llevar las pérdidas de una persona física al año siguiente
+
+        Pasa a lo capturado del año siguiente (business_activity.prior_losses_by_year) las pérdidas que quedan después de este año, con la de este año si la hubo, actualizada de julio a diciembre (artículo 109, fracción I). Reemplaza las que tuviera y deja fuera las que ya vencen. Si los pagos provisionales del año siguiente no tienen pérdidas en Impuestos › ISR, les pone su total (artículo 106). Las demás capturas se quedan. Las pérdidas capturadas en un solo monto (prior_losses) no se pueden pasar: captúrelas por año.
+
+        POST /v1/accounting/individual_annual_returns/{year}/carry_forward
+        https://fiscalisto.com/docs/api/referencia/contabilidad/carry-forward-individual-annual-return
+        """
+        result: IndividualAnnualReturnCarryForward = self._client.request(
+            "POST", f"/v1/accounting/individual_annual_returns/{_path(year)}/carry_forward", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -16421,7 +17141,7 @@ class PayrollProvisionsResource:
     ) -> PayrollProvision:
         """Ver las cuotas patronales de un mes
 
-        Lo que la empresa debe al IMSS, al SAR y al Infonavit por los días del mes, calculado de sus recibos de nómina timbrados (su salario base de cotización y sus días, con faltas e incapacidades como dice la Ley del Seguro Social), el impuesto sobre nómina del mes y la póliza de provisión, si ya se registró. Como Cierre del mes › Cuotas patronales del mes en la app. Se calcula con las tasas de 2026; otro año contesta parameter_invalid en month.
+        Lo que la empresa debe al IMSS, al SAR y al Infonavit por los días del mes, calculado de sus recibos de nómina timbrados (su salario base de cotización y sus días, con faltas e incapacidades como dice la Ley del Seguro Social), el impuesto sobre nómina del mes y la póliza de provisión, si ya se registró. Como Cierre del mes › Cuotas patronales del mes en la app. Se calcula desde enero de 2026 y hasta el último mes con salario mínimo y UMA publicados (hoy, enero de 2027); otro mes contesta parameter_invalid en month.
 
         GET /v1/accounting/payroll_provisions/{month}
         https://fiscalisto.com/docs/api/referencia/contabilidad/get-payroll-provision
@@ -16536,7 +17256,7 @@ class TaxDeterminationsResource:
     ) -> TaxDetermination:
         """Registrar la determinación de impuestos de un mes
 
-        Registra (o reemplaza) la póliza del último día del mes: IVA trasladado cobrado contra IVA acreditable pagado y el IVA retenido por clientes, la diferencia a IVA por pagar o IVA a favor, e isr a Pagos provisionales de ISR contra ISR por pagar. Al pagarlos, registre el retiro del banco contra esas cuentas (POST /v1/accounting/bank_movements/{id}/post). Sin IVA ni ISR contesta parameter_invalid en month; en un mes cerrado, period_closed.
+        Registra (o reemplaza) la póliza del último día del mes: IVA trasladado cobrado contra IVA acreditable pagado y el IVA retenido por clientes, la diferencia a IVA por pagar o IVA a favor, e isr a Pagos provisionales de ISR contra ISR por pagar. Del IVA a cargo, lo que pagan saldos a favor de meses anteriores sale de IVA a favor: suggested_vat_balance, o el vat_balance_applied que mande. Con el IEPS, igual y por clase de bienes: el suggested_balance de cada una en ieps_by_class, o el balance_applied que mande. Al pagarlos, registre el retiro del banco contra esas cuentas (POST /v1/accounting/bank_movements/{id}/post). Sin IVA ni ISR contesta parameter_invalid en month; en un mes cerrado, period_closed.
 
         POST /v1/accounting/tax_determinations/{month}
         https://fiscalisto.com/docs/api/referencia/contabilidad/create-tax-determination
@@ -18660,6 +19380,16 @@ class FiscalistoApi(Core):
         return MaterialityInvoicesResource(self)
 
     @cached_property
+    def materiality_evidence_requests(self) -> MaterialityEvidenceRequestsResource:
+        """Cumplimiento SAT."""
+        return MaterialityEvidenceRequestsResource(self)
+
+    @cached_property
+    def materiality_dossiers(self) -> MaterialityDossiersResource:
+        """Cumplimiento SAT."""
+        return MaterialityDossiersResource(self)
+
+    @cached_property
     def sat_reviews(self) -> SatReviewsResource:
         """Cumplimiento SAT."""
         return SatReviewsResource(self)
@@ -18910,6 +19640,11 @@ class FiscalistoApi(Core):
         return TicketsResource(self)
 
     @cached_property
+    def global_invoices(self) -> GlobalInvoicesResource:
+        """Autofactura."""
+        return GlobalInvoicesResource(self)
+
+    @cached_property
     def pos(self) -> PosResource:
         """Punto de venta."""
         return PosResource(self)
@@ -18923,6 +19658,21 @@ class FiscalistoApi(Core):
     def vat_refund_requests(self) -> VatRefundRequestsResource:
         """Contabilidad."""
         return VatRefundRequestsResource(self)
+
+    @cached_property
+    def income_tax_settings(self) -> IncomeTaxSettingsResource:
+        """Contabilidad."""
+        return IncomeTaxSettingsResource(self)
+
+    @cached_property
+    def foreign_suppliers(self) -> ForeignSuppliersResource:
+        """Contabilidad."""
+        return ForeignSuppliersResource(self)
+
+    @cached_property
+    def foreign_operations(self) -> ForeignOperationsResource:
+        """Contabilidad."""
+        return ForeignOperationsResource(self)
 
     @cached_property
     def manual_entries(self) -> ManualEntriesResource:
@@ -18993,6 +19743,11 @@ class FiscalistoApi(Core):
     def resico_annual_returns(self) -> ResicoAnnualReturnsResource:
         """Contabilidad."""
         return ResicoAnnualReturnsResource(self)
+
+    @cached_property
+    def cash_flow_annual_returns(self) -> CashFlowAnnualReturnsResource:
+        """Contabilidad."""
+        return CashFlowAnnualReturnsResource(self)
 
     @cached_property
     def nonprofit_annual_returns(self) -> NonprofitAnnualReturnsResource:
