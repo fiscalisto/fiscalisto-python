@@ -16,6 +16,7 @@ __all__ = [
     "AcceptInpcAdjustmentParams",
     "AcceptSupplierInvoiceDifferencesParams",
     "Account",
+    "AccountGoLive",
     "AccountKey",
     "AccountLimits",
     "AccountRenumbering",
@@ -3472,6 +3473,15 @@ class AccountLimits(TypedDict):
     """Comprobantes que la cuenta timbra en pruebas por día de la Ciudad de México: 1,000, o más si Fiscalisto se lo subió."""
 
 
+class AccountGoLive(TypedDict):
+    ready: bool
+    """true si la cuenta ya puede timbrar facturas reales."""
+    missing: list[Literal["issuer", "certificate", "efirma", "tax_profile", "key", "timbres"]]
+    """Lo que falta, en orden: issuer (un emisor de producción), certificate (su CSD, o uno vigente), efirma (firmar el contrato con el PAC), tax_profile (su razón social o su código postal), key (una llave fk_live_ que pueda escribir en invoices) y timbres. Es del emisor más avanzado de la cuenta."""
+    url: str
+    """La página del panel donde se completa."""
+
+
 class Account(TypedDict):
     """La cuenta API de la llave que hizo la solicitud."""
     id: str
@@ -3490,6 +3500,8 @@ class Account(TypedDict):
     """La llave con que se hizo la solicitud: id, nombre y emisores a los que se limita."""
     limits: AccountLimits
     """Los límites que tiene la cuenta ahora, en el modo de la llave. Ver Límites de solicitudes."""
+    go_live: AccountGoLive | None
+    """Solo con una llave de pruebas: qué le falta a la cuenta para facturar en producción. null con una llave de producción, con una limitada a algunos emisores o de un entorno de prueba, o si no se pudo consultar en ese momento."""
 
 
 class ApiKey(TypedDict):
