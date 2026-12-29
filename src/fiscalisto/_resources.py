@@ -430,6 +430,7 @@ if TYPE_CHECKING:
         GetSatDeclarationCalendarParams,
         GetSatIncomeParams,
         GetSatInvoiceSummaryParams,
+        GetSatPayrollParams,
         GetSatRiskCheckParams,
         GetScheduleSettingsParams,
         GetSettlementWithholdingsParams,
@@ -837,6 +838,7 @@ if TYPE_CHECKING:
         SatListCheck,
         SatListCheckList,
         SatMailboxMessage,
+        SatPayroll,
         SatRefresh,
         SatRetention,
         SatReview,
@@ -16421,6 +16423,26 @@ class SatDeclarationsResource:
         )
         return result
 
+    def payroll(
+        self,
+        params: GetSatPayrollParams | None = None,
+        *,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> SatPayroll:
+        """Ver la nómina de un patrón según el SAT
+
+        Lo que el SAT suma de los recibos de nómina que el emisor timbró como patrón, mes por mes, de su visor de nómina: lo pagado, los trabajadores y el ISR retenido en los recibos junto al que enteró en sus declaraciones. Sueldos y asimilados van por separado. Solo las cifras del SAT, sin compararlas con los recibos guardados. Se lee con la e.firma en una consulta (POST /v1/sat_declarations/refresh), del ejercicio anterior y del actual, a lo más una vez cada 5 días; no usa timbres. En un RFC de su propia empresa se lee solo si Fiscalisto tiene recibos de nómina que emitió en esos años.
+
+        GET /v1/sat_declarations/payroll
+        https://fiscalisto.com/docs/api/referencia/declaraciones-del-sat/get-sat-payroll
+        """
+        result: SatPayroll = self._client.request(
+            "GET", "/v1/sat_declarations/payroll", query=params, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
     def get(
         self,
         id: str,
@@ -21492,7 +21514,7 @@ class EventsResource:
     ) -> ListObject[Event]:
         """Listar eventos
 
-        Los de los últimos 30 días, los más recientes primero. Para leer hacia adelante sin perder ninguno (lo que llegó después del último que procesó), mande ending_before con ese evento y repita con el primero de data mientras has_more sea true. Los eventos purchase_order.* incluyen importes y solo se muestran con lectura de órdenes y acceso a los costos de todas las sucursales del RFC.
+        Los de los últimos 30 días, los más recientes primero. Para leer hacia adelante sin perder ninguno (lo que llegó después del último que procesó), mande ending_before con ese evento y repita con el primero de data mientras has_more sea true. Los eventos purchase_order.* incluyen importes y solo se muestran con lectura de órdenes y acceso a los costos de todas las sucursales del RFC. Una llave limitada a algunos emisores ve solo los de sus emisores.
 
         GET /v1/events
         https://fiscalisto.com/docs/api/referencia/eventos/list-events

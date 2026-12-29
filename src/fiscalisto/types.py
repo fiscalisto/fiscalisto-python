@@ -1028,6 +1028,7 @@ __all__ = [
     "GetSatDeclarationCalendarParams",
     "GetSatIncomeParams",
     "GetSatInvoiceSummaryParams",
+    "GetSatPayrollParams",
     "GetSatRiskCheckParams",
     "GetScheduleSettingsParams",
     "GetSettlementWithholdingsParams",
@@ -2079,6 +2080,11 @@ __all__ = [
     "SatListCheckListsItem",
     "SatMailboxMessage",
     "SatMailboxMessageList",
+    "SatPayroll",
+    "SatPayrollAssimilatedSalariesItem",
+    "SatPayrollReceipts",
+    "SatPayrollSalariesItem",
+    "SatPayrollTotals",
     "SatRefresh",
     "SatRefreshCompletedEvent",
     "SatRefreshFailedEvent",
@@ -11521,6 +11527,90 @@ class SatIncome(TypedDict):
     """Cuándo dio el SAT esas cifras por última vez o, sin ellas, cuándo se le consultó. null si aún no se consulta."""
     months: list[SatIncomeMonthsItem]
     """Los meses que publica el SAT, según la fecha de emisión. Un mes que no viene no equivale a cero: el SAT no dio su cifra."""
+
+
+class SatPayrollTotals(TypedDict):
+    paid: float | None
+    """Lo pagado en los recibos, en pesos."""
+    isr_withheld: float | None
+    """El ISR retenido según los recibos, en pesos."""
+    isr_remitted: float | None
+    """El ISR enterado en sus declaraciones, en pesos. null si el SAT no muestra ninguno."""
+    isr_difference: float | None
+    """El ISR retenido menos el enterado, en pesos: positivo si retuvo más de lo que enteró. null si el SAT no lo da."""
+    employees: int | None
+    """Cuántos trabajadores cuenta el SAT."""
+    exempt: float | None
+    """La nómina exenta, en pesos."""
+    subsidy_caused: float | None
+    """El subsidio al empleo causado, en pesos."""
+    subsidy_paid: float | None
+    """El subsidio al empleo entregado, en pesos."""
+
+
+class SatPayrollSalariesItem(TypedDict):
+    month: int
+    """El mes (1 a 12)."""
+    paid: float | None
+    """Lo pagado en los recibos, en pesos."""
+    isr_withheld: float | None
+    """El ISR retenido según los recibos, en pesos."""
+    isr_remitted: float | None
+    """El ISR enterado en sus declaraciones, en pesos. null si el SAT no muestra ninguno."""
+    isr_difference: float | None
+    """El ISR retenido menos el enterado, en pesos: positivo si retuvo más de lo que enteró. null si el SAT no lo da."""
+    employees: int | None
+    """Cuántos trabajadores cuenta el SAT."""
+    exempt: float | None
+    """La nómina exenta, en pesos."""
+
+
+class SatPayrollAssimilatedSalariesItem(TypedDict):
+    month: int
+    """El mes (1 a 12)."""
+    paid: float | None
+    """Lo pagado en los recibos, en pesos."""
+    isr_withheld: float | None
+    """El ISR retenido según los recibos, en pesos."""
+    isr_remitted: float | None
+    """El ISR enterado en sus declaraciones, en pesos. null si el SAT no muestra ninguno."""
+    isr_difference: float | None
+    """El ISR retenido menos el enterado, en pesos: positivo si retuvo más de lo que enteró. null si el SAT no lo da."""
+    employees: int | None
+    """Cuántos trabajadores cuenta el SAT."""
+
+
+class SatPayrollReceipts(TypedDict):
+    active: int
+    """Los vigentes."""
+    canceled: int
+    """Los cancelados."""
+
+
+class SatPayroll(TypedDict):
+    """La nómina que un emisor pagó en un ejercicio, mes por mes, como la suma el SAT de sus recibos, con el ISR retenido y el enterado (visor de nómina del patrón)."""
+    object: Literal["sat_payroll"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    issuer: str
+    """El emisor."""
+    year: int
+    """El ejercicio."""
+    status: Literal["available", "no_figures", "not_read"]
+    """available si el SAT dio las cifras de ese ejercicio, no_figures si contestó que no tiene nómina de ese RFC o not_read si aún no se lee (POST /v1/sat_declarations/refresh) o el SAT no lo publica todavía."""
+    updated_on: str | None
+    """Hasta qué día tiene procesados el SAT los recibos (AAAA-MM-DD), o null si no lo dice."""
+    read_at: str | None
+    """Cuándo se leyó ese ejercicio en el SAT, o null si aún no se lee."""
+    totals: SatPayrollTotals | None
+    """Lo del ejercicio, sueldos y asimilados juntos, como lo da el SAT. null si no hay cifras."""
+    salaries: list[SatPayrollSalariesItem]
+    """Los sueldos y salarios de cada mes."""
+    assimilated_salaries: list[SatPayrollAssimilatedSalariesItem]
+    """Los asimilados a salarios de cada mes."""
+    receipts: SatPayrollReceipts | None
+    """Cuántos recibos de nómina del ejercicio cuenta el SAT. null si no lo dio."""
 
 
 class BranchAddress(TypedDict):
@@ -40842,6 +40932,14 @@ class GetSatAnnualPreloadParams(TypedDict):
 
 class GetSatIncomeParams(TypedDict):
     """Los parámetros de GET /v1/sat_declarations/income."""
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
+    year: NotRequired[int]
+    """El ejercicio, como 2025. Por omisión, el actual."""
+
+
+class GetSatPayrollParams(TypedDict):
+    """Los parámetros de GET /v1/sat_declarations/payroll."""
     issuer: NotRequired[str]
     """El emisor (iss_…). Puede omitirse si la llave o la cuenta tienen uno solo."""
     year: NotRequired[int]
