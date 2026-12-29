@@ -1456,6 +1456,7 @@ __all__ = [
     "ListRulesParams",
     "ListSalesOrdersParams",
     "ListSandboxesParams",
+    "ListSatCancellationsParams",
     "ListSatDeclarationsParams",
     "ListSatDownloadsParams",
     "ListSatFindingCounterpartiesParams",
@@ -1861,7 +1862,9 @@ __all__ = [
     "RecurringInvoiceList",
     "RecurringInvoiceSchedule",
     "ReferClimateTraumaticEventParams",
+    "RefreshSatCancellationsParams",
     "RefreshSatDeclarationsParams",
+    "RefreshSatViewersParams",
     "RejectApprovalRequestParams",
     "RejectPortalSupplierBankAccountParams",
     "RejectPortalSupplierRequirementParams",
@@ -2033,6 +2036,10 @@ __all__ = [
     "SatAnnualPreloadPersonalDeductionsInvoicesItem",
     "SatAnnualPreloadPersonalDeductionsPossibleItem",
     "SatAnnualPreloadPersonalDeductionsTakenItem",
+    "SatCancellation",
+    "SatCancellationIssuedBy",
+    "SatCancellationIssuedTo",
+    "SatCancellationList",
     "SatCatalogEntry",
     "SatCatalogEntryList",
     "SatDeclaration",
@@ -2091,6 +2098,7 @@ __all__ = [
     "SatRefreshList",
     "SatRefreshResult1",
     "SatRefreshResult2",
+    "SatRefreshResult3",
     "SatRetention",
     "SatRetentionIssuedBy",
     "SatRetentionIssuedTo",
@@ -11079,6 +11087,54 @@ ExpenseReview = TypedDict(
 )
 
 
+class SatCancellationIssuedBy(TypedDict):
+    """Quien lo emitió."""
+    tax_id: str | None
+    """RFC (Rfc), 12 caracteres una persona moral y 13 una física."""
+    legal_name: str | None
+    """Nombre o razón social tal como está en la constancia de situación fiscal, sin el régimen de capital (sin «S.A. de C.V.»)."""
+
+
+class SatCancellationIssuedTo(TypedDict):
+    """A quien se lo emitieron."""
+    tax_id: str | None
+    """RFC (Rfc), 12 caracteres una persona moral y 13 una física."""
+    legal_name: str | None
+    """Nombre o razón social tal como está en la constancia de situación fiscal, sin el régimen de capital (sin «S.A. de C.V.»)."""
+
+
+class SatCancellation(TypedDict):
+    """Un CFDI del emisor que el SAT reporta como cancelado, tenga o no su XML en Fiscalisto."""
+    id: str
+    """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
+    livemode: bool
+    """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
+    object: Literal["sat_cancellation"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    issuer: str
+    """El emisor de su cuenta (iss_…) que emitió o recibió este CFDI."""
+    uuid: str
+    """El folio fiscal (UUID del timbre)."""
+    direction: Literal["received", "issued"]
+    """received (se lo hicieron al emisor) o issued (lo emitió)."""
+    type: Literal["I", "E", "P", "T", "N"] | None
+    """Tipo de comprobante: I (ingreso), E (egreso), P (pago), T (traslado) o N (nómina). null si el SAT no lo dice."""
+    date: str | None
+    """La fecha de emisión, como la da el SAT."""
+    issued_by: SatCancellationIssuedBy
+    """Quien lo emitió."""
+    issued_to: SatCancellationIssuedTo
+    """A quien se lo emitieron."""
+    total: float | None
+    """El total, en la moneda del CFDI."""
+    canceled_at: str | None
+    """La fecha de cancelación, como la da el SAT. null si no la dice."""
+    detected_at: str | None
+    """Cuándo lo vio Fiscalisto en la lista del SAT."""
+    sat_invoice: str | None
+    """La factura (sat_…) si Fiscalisto tiene su XML; null si no lo tiene."""
+
+
 class SatRetentionIssuedBy(TypedDict):
     """Quien retuvo (Emisor)."""
     tax_id: str | None
@@ -11372,7 +11428,7 @@ class SatDeclarationCalendar(TypedDict):
 
 class SatAnnualPreloadPayrollConceptsItem(TypedDict):
     code: str
-    """La clave del SAT: PIRA1 ingresos por asimilados, PISR1 ISR retenido, y las de sueldos y salarios."""
+    """La clave del SAT: PIRA1 ingresos por asimilados, PISR1 ISR retenido, y las de sueldos y salarios. Vacía si el SAT no la muestra: guíese por `title`."""
     group: str
     """El grupo en que el SAT la muestra."""
     title: str
@@ -11520,7 +11576,7 @@ class SatIncome(TypedDict):
     year: int
     """El ejercicio."""
     status: Literal["available", "no_figures", "not_read"]
-    """available si el SAT dio las cifras de ese ejercicio, no_figures si contestó sin ellas (hoy solo ofrece este visor al régimen 601) o not_read si aún no se consulta (POST /v1/sat_declarations/refresh). Solo available trae meses."""
+    """available si el SAT dio las cifras de ese ejercicio, no_figures si contestó sin ellas (hoy solo ofrece este visor al régimen 601) o not_read si aún no se consulta (POST /v1/sat_viewers/refresh). Solo available trae meses."""
     updated_on: str | None
     """Hasta qué día tiene procesados el SAT los CFDI (AAAA-MM-DD), o null si no lo dice."""
     read_at: str | None
@@ -11598,7 +11654,7 @@ class SatPayroll(TypedDict):
     year: int
     """El ejercicio."""
     status: Literal["available", "no_figures", "not_read"]
-    """available si el SAT dio las cifras de ese ejercicio, no_figures si contestó que no tiene nómina de ese RFC o not_read si aún no se lee (POST /v1/sat_declarations/refresh) o el SAT no lo publica todavía."""
+    """available si el SAT dio las cifras de ese ejercicio, no_figures si contestó que no tiene nómina de ese RFC o not_read si aún no se lee (POST /v1/sat_viewers/refresh) o el SAT no lo publica todavía."""
     updated_on: str | None
     """Hasta qué día tiene procesados el SAT los recibos (AAAA-MM-DD), o null si no lo dice."""
     read_at: str | None
@@ -13819,11 +13875,18 @@ class SatRefreshResult1(TypedDict):
 
 class SatRefreshResult2(TypedDict):
     url: str
+    """Dónde leer el primero de los visores con cifras."""
+    viewers: list[Literal["income", "payroll", "annual_preload"]]
+    """Los visores que trajeron cifras. Cada uno se lee en GET /v1/sat_declarations/{visor}."""
+
+
+class SatRefreshResult3(TypedDict):
+    url: str
     """Dónde leer el documento."""
 
 
 class SatRefresh(TypedDict):
-    """Una consulta al SAT de las declaraciones o de un documento del emisor (opinión de cumplimiento, constancia o buzón): se contesta al aceptarla (status processing) y termina sola; sat_refresh.completed o sat_refresh.failed dicen cómo."""
+    """Una consulta al SAT de las declaraciones o de otro dato del emisor (opinión de cumplimiento, constancia, buzón, CFDI cancelados o visores): se contesta al aceptarla (status processing) y termina sola; sat_refresh.completed o sat_refresh.failed dicen cómo."""
     object: Literal["sat_refresh"]
     """Qué tipo de objeto es («invoice», «customer»…)."""
     id: str
@@ -13832,11 +13895,11 @@ class SatRefresh(TypedDict):
     """true en producción (llaves fk_live_), false en pruebas (fk_test_). Lo de pruebas no vale ante el SAT."""
     issuer: str
     """El emisor."""
-    document: Literal["declarations", "compliance_opinion", "tax_status_certificate", "sat_mailbox"]
-    """Qué se consultó: declarations, compliance_opinion, tax_status_certificate o sat_mailbox."""
+    document: Literal["declarations", "compliance_opinion", "tax_status_certificate", "sat_mailbox", "cancellations", "viewers"]
+    """Qué se consultó: declarations, compliance_opinion, tax_status_certificate, sat_mailbox, cancellations (los CFDI cancelados) o viewers (los visores del SAT)."""
     status: Literal["processing", "completed", "failed"]
     """processing (el SAT se está consultando), completed (lo que trajo está en url) o failed (el SAT no contestó: motivo en error, el timbre regresó)."""
-    result: SatRefreshResult1 | SatRefreshResult2 | None
+    result: SatRefreshResult1 | SatRefreshResult2 | SatRefreshResult3 | None
     """Lo que trajo, con status completed: en declarations cuántas listó y bajó; en los demás, dónde leer el documento. null mientras sigue o si falló."""
     error: str | None
     """Con status failed: lo que dijo el SAT. null en los demás."""
@@ -27812,6 +27875,17 @@ class SatInvoicePaymentList(TypedDict):
     """La ruta de esta lista."""
 
 
+class SatCancellationList(TypedDict):
+    object: Literal["list"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    data: list[SatCancellation]
+    """Los objetos de esta página."""
+    has_more: bool
+    """true si hay más: pida la siguiente con starting_after igual al id del último."""
+    url: str
+    """La ruta de esta lista."""
+
+
 class SatRetentionList(TypedDict):
     object: Literal["list"]
     """Qué tipo de objeto es («invoice», «customer»…)."""
@@ -40521,6 +40595,31 @@ class ReopenSatInvoiceFindingsParams(TypedDict):
     """Los hallazgos (code) de findings de la factura. Sin codes, todos los que tiene."""
 
 
+class RefreshSatCancellationsParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+
+
+# Los parámetros de GET /v1/sat_cancellations.
+ListSatCancellationsParams = TypedDict(
+    "ListSatCancellationsParams",
+    {
+        "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
+        "issuer": "NotRequired[str]",
+        "direction": "NotRequired[Literal[\"received\", \"issued\"]]",
+        "detected_at[gte]": "NotRequired[str]",
+        "detected_at[gt]": "NotRequired[str]",
+        "detected_at[lte]": "NotRequired[str]",
+        "detected_at[lt]": "NotRequired[str]",
+        "canceled_at[gte]": "NotRequired[str]",
+        "canceled_at[gt]": "NotRequired[str]",
+        "canceled_at[lte]": "NotRequired[str]",
+        "canceled_at[lt]": "NotRequired[str]",
+    },
+)
+
+
 class ListSatRetentionsParams(TypedDict):
     """Los parámetros de GET /v1/sat_retentions."""
     limit: NotRequired[int]
@@ -40879,6 +40978,11 @@ class RefreshSatDeclarationsParams(TypedDict):
     """El emisor (iss_…). Por omisión, su único emisor."""
 
 
+class RefreshSatViewersParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Por omisión, su único emisor."""
+
+
 # Los parámetros de GET /v1/sat_refreshes.
 ListSatRefreshesParams = TypedDict(
     "ListSatRefreshesParams",
@@ -40886,7 +40990,7 @@ ListSatRefreshesParams = TypedDict(
         "limit": "NotRequired[int]",
         "starting_after": "NotRequired[str]",
         "issuer": "NotRequired[str]",
-        "document": "NotRequired[Literal[\"declarations\", \"compliance_opinion\", \"tax_status_certificate\", \"sat_mailbox\"]]",
+        "document": "NotRequired[Literal[\"declarations\", \"compliance_opinion\", \"tax_status_certificate\", \"sat_mailbox\", \"cancellations\", \"viewers\"]]",
         "created[gte]": "NotRequired[str]",
         "created[gt]": "NotRequired[str]",
         "created[lte]": "NotRequired[str]",
