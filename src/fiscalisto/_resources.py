@@ -73,6 +73,7 @@ if TYPE_CHECKING:
         Branch,
         Budget,
         BulkPurchaseOrdersParams,
+        BulkSatInvoicesParams,
         CalibrateReviewParams,
         CancelInvoiceParams,
         CancelPayoutParams,
@@ -835,6 +836,7 @@ if TYPE_CHECKING:
         SatFindingList,
         SatIncome,
         SatInvoice,
+        SatInvoiceBulkResult,
         SatInvoicePayment,
         SatInvoiceSummary,
         SatListCheck,
@@ -15485,6 +15487,27 @@ class SatInvoicesResource:
         """
         result: SatInvoice = self._client.request(
             "POST", f"/v1/sat_invoices/{_path(id)}/mark_unpaid", idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def bulk(
+        self,
+        params: BulkSatInvoicesParams,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> SatInvoiceBulkResult:
+        """Marcar varias facturas como pagadas o incobrables
+
+        Lo mismo que mark_paid, mark_uncollectible y mark_unpaid, en hasta 1,000 facturas PPD por llamada: las de ids, o todas las abiertas hasta date_lte, de la más antigua a la más reciente. Con dry_run: true responde cuáles serían y cuánto suman, sin cambiar nada. Las de ids que no se pueden marcar quedan como estaban y vuelven en skipped con su motivo. Si has_more es true, repita la misma llamada hasta que sea false.
+
+        POST /v1/sat_invoices/bulk
+        https://fiscalisto.com/docs/api/referencia/descargas-del-sat/bulk-sat-invoices
+        """
+        result: SatInvoiceBulkResult = self._client.request(
+            "POST", "/v1/sat_invoices/bulk", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 

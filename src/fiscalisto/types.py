@@ -202,6 +202,7 @@ __all__ = [
     "BudgetIncomeBeforeTaxesYearToDate",
     "BudgetLinesItem",
     "BulkPurchaseOrdersParams",
+    "BulkSatInvoicesParams",
     "CalibrateReviewParams",
     "CancelInvoiceParams",
     "CancelPayoutParams",
@@ -2073,6 +2074,8 @@ __all__ = [
     "SatIncome",
     "SatIncomeMonthsItem",
     "SatInvoice",
+    "SatInvoiceBulkResult",
+    "SatInvoiceBulkResultSkippedItem",
     "SatInvoiceCancellation",
     "SatInvoiceFindingsItem",
     "SatInvoiceIssuedBy",
@@ -10607,6 +10610,37 @@ class SatInvoicePayment(TypedDict):
     """Estado del complemento. Un complemento cancelado se conserva como antecedente. null indica que aún se desconoce el estado."""
     cancellation_pending: bool
     """La cancelación del complemento sigue en trámite."""
+
+
+class SatInvoiceBulkResultSkippedItem(TypedDict):
+    id: str
+    """La factura (sat_…)."""
+    reason: Literal["already_marked", "marked_otherwise", "not_marked", "other_direction", "not_income", "not_ppd", "canceled", "paid", "not_open"]
+    """already_marked: ya tenía esa marca. marked_otherwise: tiene la otra marca, quítesela antes con mark_unpaid. not_marked: no tenía marca que quitar. other_direction: es del otro lado. not_income: no es de ingreso. not_ppd: es PUE. canceled: está cancelada en el SAT. paid: ya la pagó su complemento. not_open: ya no estaba abierta."""
+
+
+class SatInvoiceBulkResult(TypedDict):
+    """Lo que pasó con cada factura al marcar varias."""
+    object: Literal["sat_invoice_bulk_result"]
+    """Qué tipo de objeto es («invoice», «customer»…)."""
+    action: Literal["mark_paid", "mark_uncollectible", "mark_unpaid"]
+    """La acción."""
+    direction: Literal["issued", "received"]
+    """De qué lado son las facturas."""
+    dry_run: bool
+    """true: es lo que cambiaría; no se cambió nada."""
+    done: int
+    """Cuántas facturas cambió esta llamada (o cambiaría)."""
+    amount_due: float
+    """Lo que se debe de esas facturas, en pesos."""
+    missing_exchange_rate_count: int
+    """Cuántas de esas facturas están en otra moneda sin tipo de cambio: no suman en amount_due."""
+    ids: list[str]
+    """Las facturas que cambió (sat_…). Guárdelas: con mark_unpaid se deshace."""
+    skipped: list[SatInvoiceBulkResultSkippedItem]
+    """Las de ids que se quedaron como estaban, cada una con su motivo."""
+    has_more: bool
+    """true: con date_lte quedan más facturas; repita la misma llamada."""
 
 
 class PurchaseSpendSummaryMonthlyItem(TypedDict):
@@ -40633,6 +40667,31 @@ class MarkSatInvoicePaidParams(TypedDict):
 class MarkSatInvoiceUncollectibleParams(TypedDict):
     note: NotRequired[str]
     """Una nota, hasta 500 caracteres."""
+
+
+class BulkSatInvoicesParams(TypedDict):
+    issuer: NotRequired[str]
+    """El emisor (iss_…). Obligatorio si su cuenta tiene varios."""
+    direction: Literal["issued", "received"]
+    """issued: facturas emitidas (Por cobrar). received: recibidas (Por pagar)."""
+    action: Literal["mark_paid", "mark_uncollectible", "mark_unpaid"]
+    """mark_paid: ya se pagaron, sin complemento. mark_uncollectible: no se las van a pagar (solo emitidas). mark_unpaid: quita cualquiera de las dos marcas (solo con ids)."""
+    ids: NotRequired[list[str]]
+    """Las facturas (sat_…), hasta 1,000 y de un mismo emisor. Va sin date_lte ni counterparty_tax_id."""
+    date_lte: NotRequired[str]
+    """En vez de ids: todas las PPD abiertas con fecha de ese día o anterior (AAAA-MM-DD)."""
+    counterparty_tax_id: NotRequired[str]
+    """Con date_lte: solo las de este cliente o proveedor, por su RFC."""
+    dry_run: NotRequired[bool]
+    """true: responde lo que cambiaría, sin cambiar nada."""
+    paid_on: NotRequired[str]
+    """mark_paid: el día en que se pagaron (AAAA-MM-DD, no después de hoy), el mismo para todas. Las emitidas cuentan como cobradas ese día donde Fiscalisto suma lo cobrado. Sin él, quedan sin fecha."""
+    payment_form: NotRequired[Literal["12", "13", "14", "15", "17", "23", "24", "25", "26", "27", "28", "29", "30", "31", "01", "02", "03", "04", "05", "06", "08"]]
+    """mark_paid: con qué se pagaron, clave c_FormaPago (03 transferencia…)."""
+    money_source: NotRequired[Literal["petty_cash", "reimbursement", "bank", "other"]]
+    """mark_paid, solo recibidas: de dónde salió el dinero: petty_cash, reimbursement, bank u other."""
+    note: NotRequired[str]
+    """mark_paid y mark_uncollectible: una nota para todas, hasta 500 caracteres."""
 
 
 class ReviewSatInvoiceFindingsParams(TypedDict):
