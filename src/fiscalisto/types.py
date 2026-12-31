@@ -3444,7 +3444,7 @@ class CancellationRequest(TypedDict):
     requested_at: str | None
     """Cuándo vio Fiscalisto la solicitud por primera vez (el SAT no dice cuándo se hizo), o null."""
     answer_by: str | None
-    """El último día para responder (AAAA-MM-DD), 3 días hábiles después de requested_at: sin respuesta, el SAT la da por aceptada. null si ya no está pendiente."""
+    """El último día para responder (AAAA-MM-DD), 3 días hábiles después de requested_at: sin respuesta, el SAT la da por aceptada, salvo hidrocarburos y petrolíferos. null si ya no está pendiente."""
     answering: Literal["accept", "reject"] | None
     """La respuesta que se está mandando en el portal del SAT en este momento (un CFDI que timbró otro PAC tarda uno o dos minutos), o null."""
 
@@ -14371,7 +14371,7 @@ class SatReviewNoticesItem(TypedDict):
     effective_on: str
     """El día en que surte efectos (el hábil siguiente)."""
     business_days: int | None
-    """Los días hábiles que da, con la prórroga si la pidió; null si la ley no da plazo."""
+    """Los días hábiles que da, con la prórroga si la pidió; null si la ley no da plazo o lo da en días naturales (entonces vea due_on y law)."""
     extension: bool
     """Si pidió la prórroga o presentó el aviso."""
     due_on: str | None
@@ -14513,7 +14513,7 @@ class CompanyFileBeneficialOwnersItemMissingItem(TypedDict):
     name: str
     """Cómo se llama en la app."""
     law: str
-    """La fracción de la regla 2.8.1.22 de la RMF que lo pide."""
+    """La fracción de la regla 2.8.1.21 de la RMF 2027 que lo pide."""
 
 
 class CompanyFileBeneficialOwnersItem(TypedDict):
@@ -14536,7 +14536,7 @@ class CompanyFileBeneficialOwnersItem(TypedDict):
     chains: list[list[str]]
     """Por medio de quién, cada cadena por nombres."""
     missing: list[CompanyFileBeneficialOwnersItemMissingItem]
-    """Los datos que pide la regla 2.8.1.22 y todavía no tiene."""
+    """Los datos que pide la regla 2.8.1.21 y todavía no tiene."""
 
 
 class CompanyFileAdministratorsItemMissingItem(TypedDict):
@@ -14545,7 +14545,7 @@ class CompanyFileAdministratorsItemMissingItem(TypedDict):
     name: str
     """Cómo se llama en la app."""
     law: str
-    """La fracción de la regla 2.8.1.22 de la RMF que lo pide."""
+    """La fracción de la regla 2.8.1.21 de la RMF 2027 que lo pide."""
 
 
 class CompanyFileAdministratorsItem(TypedDict):
@@ -14556,7 +14556,7 @@ class CompanyFileAdministratorsItem(TypedDict):
     roles: list[Literal["administrator", "director", "secretary", "examiner", "legal_representative"]]
     """Sus cargos."""
     missing: list[CompanyFileAdministratorsItemMissingItem]
-    """Los datos que pide la regla 2.8.1.22 y todavía no tiene."""
+    """Los datos que pide la regla 2.8.1.21 y todavía no tiene."""
 
 
 class CompanyFileEntitiesItemMissingItem(TypedDict):
@@ -14565,7 +14565,7 @@ class CompanyFileEntitiesItemMissingItem(TypedDict):
     name: str
     """Cómo se llama en la app."""
     law: str
-    """La fracción de la regla 2.8.1.22 de la RMF que lo pide."""
+    """La fracción de la regla 2.8.1.21 de la RMF 2027 que lo pide."""
 
 
 class CompanyFileEntitiesItem(TypedDict):
@@ -14574,7 +14574,7 @@ class CompanyFileEntitiesItem(TypedDict):
     name: str
     """Su nombre."""
     missing: list[CompanyFileEntitiesItemMissingItem]
-    """Los datos que pide la regla 2.8.1.22 y todavía no tiene."""
+    """Los datos que pide la regla 2.8.1.21 y todavía no tiene."""
 
 
 class CompanyFileOpenChainsItem(TypedDict):
@@ -14654,15 +14654,15 @@ class CompanyFile(TypedDict):
     written_resolutions: bool
     """Si sus estatutos permiten resoluciones unánimes fuera de asamblea."""
     procedure: str | None
-    """Cómo identifica a sus beneficiarios controladores (regla 2.8.1.21); null: el modelo de Fiscalisto."""
+    """Cómo identifica a sus beneficiarios controladores (regla 2.8.1.20); null: el modelo de Fiscalisto."""
     share_capital: float
     """Capital social hoy, en pesos."""
     shareholders: list[CompanyFileShareholdersItem]
     """Quiénes son los socios hoy, según los movimientos de capital."""
     beneficial_owners: list[CompanyFileBeneficialOwnersItem]
-    """Sus beneficiarios controladores hoy (CFF 32-B Quáter y regla 2.8.1.20)."""
+    """Sus beneficiarios controladores hoy (CFF 32-B Quáter y regla 2.8.1.19)."""
     administrators: list[CompanyFileAdministratorsItem]
-    """Quién la administra, cuyos datos también pide la regla 2.8.1.22."""
+    """Quién la administra, cuyos datos también pide la regla 2.8.1.21."""
     entities: list[CompanyFileEntitiesItem]
     """Las empresas y fideicomisos de la cadena, cuyos datos pide el último párrafo de la regla."""
     open_chains: list[CompanyFileOpenChainsItem]
@@ -14714,7 +14714,7 @@ class LegalReserve(TypedDict):
 
 
 class LegalParty(TypedDict):
-    """Una persona, empresa o fideicomiso del expediente, con los datos de la regla 2.8.1.22 de la RMF."""
+    """Una persona, empresa o fideicomiso del expediente, con los datos de la regla 2.8.1.21 de la RMF 2027."""
     id: str
     """Identificador del objeto, con su prefijo (iss_, inv_, ret_, cus_, prd_, emp_, bat_, brn_, whs_, stm_, adj_, evt_, whe_)."""
     livemode: bool
@@ -15942,6 +15942,10 @@ class IncomeTaxSettings(TypedDict):
     """El porcentaje de ingresos en la región fronteriza, o null sin el estímulo."""
     deductions_limit: Literal["up_to_limit", "over_limit"] | None
     """Si las deducciones de su última declaración anual pasaron de 96.67% de sus ingresos, o null."""
+    small_annual_return_month: int | None
+    """En 2027, el mes en que presentó su declaración anual de 2026 con ingresos de hasta 50 millones de pesos, o null."""
+    quarterly_payments: bool
+    """RESICO desde 2027: declara su ISR por trimestre."""
     ieps_creditable: bool | None
     """Si acredita el IEPS que le trasladan; null: se presume."""
     ieps_creditable_classes: dict[str, bool]
@@ -18603,7 +18607,7 @@ class IndividualAnnualReturnResico(TypedDict):
     exit_month: int | None
     """Mes (2 a 12) a partir del cual dejó RESICO durante el año, o null si siguió en RESICO (artículo 113-E, tercer párrafo; artículo 113-I)."""
     prior_months_final: bool
-    """Al salir de RESICO: true si los pagos de los meses en RESICO quedan definitivos (regla 3.13.5, fr. I; ley desde 2027); false si se recalcula el año completo acreditando lo pagado (fr. II)."""
+    """Al salir de RESICO: true si los pagos de los meses en RESICO quedan definitivos (desde 2027, por ley: artículo 113-E, tercer párrafo; hasta 2026, regla 3.13.5, fr. I); false si se recalcula el año completo acreditando lo pagado (hasta 2026, fr. II)."""
     late_payment: IndividualAnnualReturnResicoLatePayment | None
     """Lo que se paga el día payment_date si la anual ya venció; null sin payment_date, a tiempo o sin saldo a cargo. Es un estimado: el portal del SAT da la cifra final."""
     sources: list[IndividualAnnualReturnResicoSourcesItem]
@@ -18745,7 +18749,7 @@ class IndividualAnnualReturnCarryForward(TypedDict):
 
 
 class ResicoAnnualReturnGeneralRegimeInventory(TypedDict):
-    """El inventario que traía del régimen general y se deduce conforme se vende (transitorio 2022, fracción V, y regla 3.13.35 de la RMF 2026)."""
+    """El inventario que traía del régimen general y se deduce conforme se vende (transitorio 2022, fracción V, y regla 3.13.34 de la RMF 2027)."""
     pending: float
     """Lo pendiente de deducir al empezar el año."""
     deducted: float
@@ -19064,7 +19068,7 @@ class ResicoAnnualReturn(TypedDict):
     deductions: float
     """Las deducciones autorizadas pagadas en el año, las inversiones con los porcientos del artículo 209 (artículos 208 a 210)."""
     general_regime_inventory: ResicoAnnualReturnGeneralRegimeInventory
-    """El inventario que traía del régimen general y se deduce conforme se vende (transitorio 2022, fracción V, y regla 3.13.35 de la RMF 2026)."""
+    """El inventario que traía del régimen general y se deduce conforme se vende (transitorio 2022, fracción V, y regla 3.13.34 de la RMF 2027)."""
     profit_sharing_paid: float
     """La PTU pagada en el año (artículos 9 y 211)."""
     tax_profit: float
@@ -19302,7 +19306,7 @@ class CashFlowAnnualReturn(TypedDict):
     deductions: float
     """Las deducciones autorizadas pagadas en el año, con las inversiones."""
     exempt_income_deductions: float
-    """622: la parte de las deducciones de los ingresos exentos, que no se resta (reglas 3.8.1 y 3.8.2 de la RMF)."""
+    """622: la parte de las deducciones de los ingresos exentos, que no se resta (reglas 3.7.1 y 3.7.2 de la RMF 2027)."""
     investments: CashFlowAnnualReturnInvestments
     """La deducción de inversiones."""
     unreceipted_deduction: float
@@ -19738,7 +19742,7 @@ class IndividualAnnualReturnCapturePlatforms(TypedDict):
 class IndividualAnnualReturnCaptureInterest(TypedDict):
     """Intereses (capítulo VI)."""
     nominal: NotRequired[float]
-    """Intereses nominales."""
+    """Intereses nominales, con su parte exenta. No incluya las constancias totalmente exentas que Fiscalisto ya leyó: se suman aparte para el tope de 20,000 de la regla 3.17.11."""
     real: NotRequired[float]
     """Intereses reales."""
     exempt: NotRequired[float]
@@ -19807,7 +19811,7 @@ class IndividualAnnualReturnCaptureResico(TypedDict):
     exit_month: NotRequired[int]
     """Mes (2 a 12) a partir del cual dejó RESICO y pasó a actividad empresarial o arrendamiento (artículo 113-E, tercer párrafo; artículo 113-I; regla 3.13.5 de la RMF)."""
     prior_months_final: NotRequired[bool]
-    """Al salir de RESICO a mitad de año: true deja definitivos los pagos de los meses en RESICO y la anual cubre desde exit_month (regla 3.13.5, fr. I, solo si el ejercicio anterior tributó en RESICO); false recalcula todo el año desde enero acreditando lo pagado en RESICO (fr. II). Por omisión: hasta 2026, true solo si Impuestos › ISR del año anterior dice RESICO; desde 2027, true (artículo 113-E, tercer párrafo)."""
+    """Al salir de RESICO a mitad de año: true deja definitivos los pagos de los meses en RESICO y la anual cubre desde exit_month; false recalcula todo el año desde enero acreditando lo pagado en RESICO. Desde 2027 la ley los deja definitivos (artículo 113-E, tercer párrafo): por omisión, true, y con false el borrador lo advierte. Hasta 2026, true es solo para quien tributó en RESICO el ejercicio anterior (regla 3.13.5, fr. I) y es lo que se usa por omisión si Impuestos › ISR de ese año dice RESICO; si no, false (fr. II)."""
 
 
 class IndividualAnnualReturnCapturePersonalDeductionsTuitionItem(TypedDict):
@@ -21883,7 +21887,7 @@ class TaxDeadlinesDeadlinesItemSatRecord(TypedDict):
 
 class TaxDeadlinesDeadlinesItem(TypedDict):
     obligation: str
-    """mensual, diot, balanza, cobros_efectivo, anual, informativa, partes_relacionadas, constancias_retenciones…"""
+    """mensual, isr_trimestral (RESICO por trimestre), diot, balanza, cobros_efectivo, anual, informativa, partes_relacionadas, constancias_retenciones…"""
     step: str
     """El paso que la marca en POST /v1/accounting/close_steps."""
     period: str
@@ -38357,13 +38361,13 @@ class UpdateCompanyFileParams(TypedDict):
     share_classes: NotRequired[list[UpdateCompanyFileParamsShareClassesItem]]
     """Las series de acciones: reemplaza la lista. Una con movimientos no se puede quitar."""
     share_custody: NotRequired[str | None]
-    """Dónde se guardan los títulos (regla 2.8.1.22, fracción XVII)."""
+    """Dónde se guardan los títulos (regla 2.8.1.21, fracción XVII)."""
     notice_days: NotRequired[int | None]
     """Días antes de la asamblea que piden sus estatutos para convocar; null: los de la ley."""
     written_resolutions: NotRequired[bool]
     """true si sus estatutos permiten resoluciones unánimes fuera de asamblea (LGSM 178)."""
     procedure: NotRequired[str | None]
-    """Cómo identifica la empresa a sus beneficiarios controladores (regla 2.8.1.21); null: el modelo de Fiscalisto."""
+    """Cómo identifica la empresa a sus beneficiarios controladores (regla 2.8.1.20); null: el modelo de Fiscalisto."""
 
 
 class StartCompanyFileParamsPeopleItem(TypedDict):
@@ -42478,7 +42482,11 @@ class UpdateIncomeTaxSettingsParams(TypedDict):
     border_region_percent: NotRequired[float]
     """corporation o business_activity inscrita en el estímulo de la región fronteriza: el porcentaje de sus ingresos que obtiene ahí, de 0 a 100."""
     deductions_limit: NotRequired[Literal["up_to_limit", "over_limit"]]
-    """corporation, desde 2027, si su última declaración anual tuvo ingresos de más de 50 millones de pesos: up_to_limit si sus deducciones autorizadas fueron hasta 96.67% de ellos, over_limit si fueron más."""
+    """corporation, desde 2027, si su última declaración anual tuvo ingresos de más de 50 millones de pesos: up_to_limit si sus deducciones autorizadas fueron hasta 96.67% de ellos, over_limit si fueron más. Al presentar la anual de 2026 con más de 50 millones, mande el de esa anual: el borrador también puede recalcular los meses anteriores. Si fue de hasta 50 millones, no lo cambie y use small_annual_return_month."""
+    small_annual_return_month: NotRequired[int | None]
+    """corporation con deductions_limit, solo en 2027: el mes (1 a 12) en que presentó su declaración anual de 2026 con ingresos de hasta 50 millones de pesos. Desde el pago de ese mes ya no se aplican el factor al coeficiente ni el tope a las pérdidas (regla 3.9.3 de la Resolución Miscelánea Fiscal 2027). null lo quita."""
+    quarterly_payments: NotRequired[bool]
+    """resico o resico_corporation, desde 2027: true si declara su ISR por trimestre, a más tardar el 17 de abril, julio, octubre y enero (reglas 3.13.35 y 3.13.36 de la Resolución Miscelánea Fiscal 2027). El IVA y las retenciones siguen siendo mensuales. No aplica con agricultural_only: al pasar de la exención, paga cada mes (regla 3.13.11). En rental, use rental.quarterly."""
     ieps_creditable: NotRequired[bool]
     """true: acredita el IEPS que le trasladan, así que no es gasto (artículo 28, fracción XV). Sin decirlo, se presume si cobró IEPS en el año."""
     ieps_creditable_classes: NotRequired[dict[str, bool]]
@@ -43321,7 +43329,7 @@ class SaveResicoAnnualReturnParams(TypedDict):
     losses: NotRequired[list[SaveResicoAnnualReturnParamsLossesItem]]
     """Las pérdidas fiscales de ejercicios anteriores pendientes de aplicar (artículo 57), una por ejercicio: se actualizan a junio del año, se aplica primero la más antigua y se pierden a los diez años. Reemplaza las capturadas; si no lo manda, se quedan."""
     pending_inventory: NotRequired[float]
-    """El inventario del régimen general que tenía pendiente de deducir al empezar el año (transitorio 2022, fracción V, y regla 3.13.35 de la RMF 2026). Si no lo manda, se queda el guardado."""
+    """El inventario del régimen general que tenía pendiente de deducir al empezar el año (transitorio 2022, fracción V, y regla 3.13.34 de la RMF 2027). Si no lo manda, se queda el guardado."""
     inventory_sold: NotRequired[float]
     """El costo de lo que vendió este año de ese inventario: se deduce hasta pending_inventory y lo demás pasa al año siguiente. Si no lo manda, se queda el guardado."""
     non_deductible_expenses: NotRequired[float]
@@ -43595,7 +43603,7 @@ class SaveIndividualAnnualReturnParamsPlatforms(TypedDict):
 class SaveIndividualAnnualReturnParamsInterest(TypedDict):
     """Intereses (capítulo VI)."""
     nominal: NotRequired[float]
-    """Intereses nominales."""
+    """Intereses nominales, con su parte exenta. No incluya las constancias totalmente exentas que Fiscalisto ya leyó: se suman aparte para el tope de 20,000 de la regla 3.17.11."""
     real: NotRequired[float]
     """Intereses reales."""
     exempt: NotRequired[float]
@@ -43664,7 +43672,7 @@ class SaveIndividualAnnualReturnParamsResico(TypedDict):
     exit_month: NotRequired[int]
     """Mes (2 a 12) a partir del cual dejó RESICO y pasó a actividad empresarial o arrendamiento (artículo 113-E, tercer párrafo; artículo 113-I; regla 3.13.5 de la RMF)."""
     prior_months_final: NotRequired[bool]
-    """Al salir de RESICO a mitad de año: true deja definitivos los pagos de los meses en RESICO y la anual cubre desde exit_month (regla 3.13.5, fr. I, solo si el ejercicio anterior tributó en RESICO); false recalcula todo el año desde enero acreditando lo pagado en RESICO (fr. II). Por omisión: hasta 2026, true solo si Impuestos › ISR del año anterior dice RESICO; desde 2027, true (artículo 113-E, tercer párrafo)."""
+    """Al salir de RESICO a mitad de año: true deja definitivos los pagos de los meses en RESICO y la anual cubre desde exit_month; false recalcula todo el año desde enero acreditando lo pagado en RESICO. Desde 2027 la ley los deja definitivos (artículo 113-E, tercer párrafo): por omisión, true, y con false el borrador lo advierte. Hasta 2026, true es solo para quien tributó en RESICO el ejercicio anterior (regla 3.13.5, fr. I) y es lo que se usa por omisión si Impuestos › ISR de ese año dice RESICO; si no, false (fr. II)."""
 
 
 class SaveIndividualAnnualReturnParamsPersonalDeductionsTuitionItem(TypedDict):
