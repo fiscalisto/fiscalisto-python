@@ -660,6 +660,7 @@ if TYPE_CHECKING:
         MarkPayrollCalendarEventParams,
         MarkPurchaseReceiptInvoicedParams,
         MarkSatInvoicePaidParams,
+        MarkSatInvoiceUncollectibleParams,
         MarkSupplierInvoicePaidParams,
         MatchBankTransactionParams,
         MaterialityEvidenceRequest,
@@ -711,18 +712,13 @@ if TYPE_CHECKING:
         PortalSupplierRequirementList,
         PosCashMovement,
         PosGiftCard,
-        PosGiftCardList,
         PosKdsOrder,
-        PosKdsOrderList,
         PosLoyaltyAccount,
-        PosLoyaltyAccountList,
         PosRegister,
-        PosRegisterList,
         PosReport,
         PosReturn,
         PosSale,
         PosSession,
-        PosSessionList,
         PostBankMovementParams,
         PostSettlementParams,
         PrepaidExpense,
@@ -15437,15 +15433,37 @@ class SatInvoicesResource:
         max_retries: int | None = None,
         expand: Sequence[str] | None = None,
     ) -> SatInvoice:
-        """Marcar como pagada una factura recibida
+        """Marcar como pagada una factura PPD
 
-        Una factura PPD recibida que la empresa pagó (en efectivo, de caja chica, con un reembolso…) y cuyo proveedor no emitió el complemento de pago: sale de Por pagar como pagada sin complemento, con cuándo, cómo y de dónde se pagó. El SAT la sigue viendo sin pagar: hasta que llegue el complemento, el IVA no se acredita, ni el gasto se deduce si es de los que se deducen al pagarse. En una PUE recibida, que ya está pagada, solo anota de dónde salió el dinero (money_source). Lo marcado se ve en paid_otherwise.
+        Una factura PPD que ya se pagó y nunca tuvo complemento de pago. Emitida: la que su cliente le pagó hace años sin que usted emitiera el complemento; sale de Por cobrar. Recibida: la que la empresa pagó (en efectivo, de caja chica, con un reembolso…) y cuyo proveedor no lo emitió; sale de Por pagar. Queda como pagada sin complemento, con cuándo y cómo se pagó. El SAT la sigue viendo sin pagar: hasta que haya complemento, el IVA de una recibida no se acredita, ni el gasto se deduce si es de los que se deducen al pagarse. En una PUE recibida, que ya está pagada, solo anota de dónde salió el dinero (money_source). Lo marcado se ve en paid_otherwise.
 
         POST /v1/sat_invoices/{id}/mark_paid
         https://fiscalisto.com/docs/api/referencia/descargas-del-sat/mark-sat-invoice-paid
         """
         result: SatInvoice = self._client.request(
             "POST", f"/v1/sat_invoices/{_path(id)}/mark_paid", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
+        )
+        return result
+
+    def mark_uncollectible(
+        self,
+        id: str,
+        params: MarkSatInvoiceUncollectibleParams | None = None,
+        *,
+        idempotency_key: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+        expand: Sequence[str] | None = None,
+    ) -> SatInvoice:
+        """Marcar como incobrable una factura emitida
+
+        Una factura PPD emitida que el cliente no va a pagar: sale de Por cobrar, de Inicio y de la cobranza automática, y uncollectible queda en true. El SAT la sigue viendo sin pagar y la marca no la hace deducible. Si después llega su complemento de pago, queda pagada.
+
+        POST /v1/sat_invoices/{id}/mark_uncollectible
+        https://fiscalisto.com/docs/api/referencia/descargas-del-sat/mark-sat-invoice-uncollectible
+        """
+        result: SatInvoice = self._client.request(
+            "POST", f"/v1/sat_invoices/{_path(id)}/mark_uncollectible", body=params, idempotent=True, idempotency_key=idempotency_key, timeout=timeout, max_retries=max_retries, expand=expand
         )
         return result
 
@@ -15458,9 +15476,9 @@ class SatInvoicesResource:
         max_retries: int | None = None,
         expand: Sequence[str] | None = None,
     ) -> SatInvoice:
-        """Quitar la marca de pagada
+        """Quitar la marca de pagada o incobrable
 
-        Deshace mark_paid (o lo que marcó una regla de Pagos de facturas recibidas): una PPD vuelve a Por pagar y una PUE pierde su origen del dinero. Una regla ya no la vuelve a marcar.
+        Deshace mark_paid y mark_uncollectible (o lo que marcó una regla de Pagos de facturas recibidas): una PPD vuelve a Por cobrar o a Por pagar y una PUE pierde su origen del dinero. Una regla ya no la vuelve a marcar.
 
         POST /v1/sat_invoices/{id}/mark_unpaid
         https://fiscalisto.com/docs/api/referencia/descargas-del-sat/mark-sat-invoice-unpaid
@@ -16953,7 +16971,7 @@ class PosResource:
         timeout: float | None = None,
         max_retries: int | None = None,
         expand: Sequence[str] | None = None,
-    ) -> PosRegisterList:
+    ) -> ListObject[PosRegister]:
         """Listar cajas de Punto de venta
 
         Las cajas registradoras configuradas del emisor, con su giro, modo de corte y banderas de KDS y lealtad.
@@ -16961,10 +16979,7 @@ class PosResource:
         GET /v1/pos/registers
         https://fiscalisto.com/docs/api/referencia/punto-de-venta/list-pos-registers
         """
-        result: PosRegisterList = self._client.request(
-            "GET", "/v1/pos/registers", query=params, timeout=timeout, max_retries=max_retries, expand=expand
-        )
-        return result
+        return self._client.list("/v1/pos/registers", params, timeout=timeout, max_retries=max_retries, expand=expand)
 
     def create_register(
         self,
@@ -17016,7 +17031,7 @@ class PosResource:
         timeout: float | None = None,
         max_retries: int | None = None,
         expand: Sequence[str] | None = None,
-    ) -> PosSessionList:
+    ) -> ListObject[PosSession]:
         """Listar turnos y cortes de caja
 
         Los turnos abiertos y cerrados de las cajas del emisor, con ventas brutas, fondo inicial y diferencias de Corte Z. En una empresa, como los ve en la caja la persona que creó la llave: pide su permiso «Ver tickets de autofactura», y en una caja con corte a ciegas, a quien no es supervisor no le muestra lo esperado ni la diferencia (`null`).
@@ -17024,10 +17039,7 @@ class PosResource:
         GET /v1/pos/sessions
         https://fiscalisto.com/docs/api/referencia/punto-de-venta/list-pos-sessions
         """
-        result: PosSessionList = self._client.request(
-            "GET", "/v1/pos/sessions", query=params, timeout=timeout, max_retries=max_retries, expand=expand
-        )
-        return result
+        return self._client.list("/v1/pos/sessions", params, timeout=timeout, max_retries=max_retries, expand=expand)
 
     def open_session(
         self,
@@ -17165,7 +17177,7 @@ class PosResource:
         timeout: float | None = None,
         max_retries: int | None = None,
         expand: Sequence[str] | None = None,
-    ) -> PosKdsOrderList:
+    ) -> ListObject[PosKdsOrder]:
         """Listar comandas activas en cocina y barra (KDS)
 
         Las comandas pendientes, en preparación o listas en la pantalla de cocina y barra (KDS), filtrables por estación.
@@ -17173,10 +17185,7 @@ class PosResource:
         GET /v1/pos/kds
         https://fiscalisto.com/docs/api/referencia/punto-de-venta/list-pos-kds-orders
         """
-        result: PosKdsOrderList = self._client.request(
-            "GET", "/v1/pos/kds", query=params, timeout=timeout, max_retries=max_retries, expand=expand
-        )
-        return result
+        return self._client.list("/v1/pos/kds", params, timeout=timeout, max_retries=max_retries, expand=expand)
 
     def create_kds_order(
         self,
@@ -17228,7 +17237,7 @@ class PosResource:
         timeout: float | None = None,
         max_retries: int | None = None,
         expand: Sequence[str] | None = None,
-    ) -> PosGiftCardList:
+    ) -> ListObject[PosGiftCard]:
         """Listar tarjetas de regalo y monederos
 
         Devuelve las tarjetas de regalo recargables (`GC-…`) o monederos de tienda (`SC-…`) del emisor con su saldo e historial.
@@ -17236,10 +17245,7 @@ class PosResource:
         GET /v1/pos/gift_cards
         https://fiscalisto.com/docs/api/referencia/punto-de-venta/list-pos-gift-cards
         """
-        result: PosGiftCardList = self._client.request(
-            "GET", "/v1/pos/gift_cards", query=params, timeout=timeout, max_retries=max_retries, expand=expand
-        )
-        return result
+        return self._client.list("/v1/pos/gift_cards", params, timeout=timeout, max_retries=max_retries, expand=expand)
 
     def create_gift_card(
         self,
@@ -17291,7 +17297,7 @@ class PosResource:
         timeout: float | None = None,
         max_retries: int | None = None,
         expand: Sequence[str] | None = None,
-    ) -> PosLoyaltyAccountList:
+    ) -> ListObject[PosLoyaltyAccount]:
         """Listar cuentas de puntos de lealtad
 
         Consulta los clientes frecuentes inscritos al programa de puntos de Punto de venta (`LY-XXXXXX`).
@@ -17299,10 +17305,7 @@ class PosResource:
         GET /v1/pos/loyalty
         https://fiscalisto.com/docs/api/referencia/punto-de-venta/list-pos-loyalty-accounts
         """
-        result: PosLoyaltyAccountList = self._client.request(
-            "GET", "/v1/pos/loyalty", query=params, timeout=timeout, max_retries=max_retries, expand=expand
-        )
-        return result
+        return self._client.list("/v1/pos/loyalty", params, timeout=timeout, max_retries=max_retries, expand=expand)
 
     def create_loyalty_account(
         self,

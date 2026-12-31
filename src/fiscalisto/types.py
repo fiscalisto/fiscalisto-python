@@ -1509,6 +1509,7 @@ __all__ = [
     "MarkPayrollCalendarEventParams",
     "MarkPurchaseReceiptInvoicedParams",
     "MarkSatInvoicePaidParams",
+    "MarkSatInvoiceUncollectibleParams",
     "MarkSupplierInvoicePaidParams",
     "MatchBankTransactionParams",
     "MaterialityEvidenceRequest",
@@ -10412,7 +10413,7 @@ class SatInvoiceCancellation(TypedDict):
 
 class SatInvoicePaidOtherwise(TypedDict):
     without_complement: bool
-    """true: una PPD pagada sin complemento, fuera de Por pagar. false: una PUE, ya pagada, con su origen del dinero."""
+    """true: una PPD pagada sin complemento, fuera de Por cobrar o de Por pagar. false: una PUE, ya pagada, con su origen del dinero."""
     paid_on: str | None
     """El día en que se pagó (AAAA-MM-DD), si se dijo."""
     payment_form: str | None
@@ -10488,7 +10489,9 @@ class SatInvoice(TypedDict):
     cancellation: SatInvoiceCancellation | None
     """Solo emitidas: cómo va su cancelación. Null si nadie la ha pedido o si ya se canceló (sat_status canceled)."""
     paid_otherwise: SatInvoicePaidOtherwise | None
-    """Solo recibidas, marcadas con mark_paid, en la app o por una regla: without_complement true en una PPD pagada sin complemento de pago (el SAT la sigue viendo sin pagar); false en una PUE, donde solo se anotó de dónde salió el dinero."""
+    """Marcadas con mark_paid, en la app o por una regla: without_complement true en una PPD, emitida o recibida, pagada sin complemento de pago (el SAT la sigue viendo sin pagar); false en una PUE recibida, donde solo se anotó de dónde salió el dinero. Null en las demás."""
+    uncollectible: bool
+    """true: una PPD marcada como incobrable, con mark_uncollectible o en la app. No cuenta en Por cobrar, pero el SAT la sigue viendo sin pagar."""
     cash_confirmation: Literal["pending", "confirmed"] | None
     """Solo en una PUE recibida pagada en efectivo cuando la empresa pide confirmar estos pagos (Ajustes › Pagos de facturas recibidas › Efectivo (PUE)): pending hasta que alguien anote de dónde salió el dinero (mark_paid con money_source), confirmed después. Null en las demás. Sus impuestos no cambian."""
     cash_confirmed_at: str | None
@@ -31485,6 +31488,8 @@ class ListReceivablesParams(TypedDict):
     """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
     customer: NotRequired[str]
     """El RFC incluye todos los nombres que lo comparten. Para elegir uno con RFC genérico, use su id de cliente (cus_…)."""
+    exclude_set_aside: NotRequired[bool]
+    """Deje fuera las PPD marcadas como pagadas sin complemento o incobrables (mark_paid y mark_uncollectible de /v1/sat_invoices, o Sacar de por cobrar en la app). Sin él, cuentan: el SAT las sigue viendo sin pagar."""
 
 
 class GetCollectionSettingsParams(TypedDict):
@@ -40526,6 +40531,7 @@ ListSatInvoicesParams = TypedDict(
         "date[gt]": "NotRequired[str]",
         "date[lte]": "NotRequired[str]",
         "date[lt]": "NotRequired[str]",
+        "only_outstanding": "NotRequired[bool]",
         "cost_center": "NotRequired[str]",
         "tag": "NotRequired[str]",
         "cash_confirmation": "NotRequired[Literal[\"pending\", \"confirmed\"]]",
@@ -40615,11 +40621,16 @@ class ListSatInvoicePaymentsParams(TypedDict):
 
 class MarkSatInvoicePaidParams(TypedDict):
     paid_on: NotRequired[str]
-    """El día en que se pagó (AAAA-MM-DD, no después de hoy). En una PPD, si no se indica, queda sin fecha; en una PUE, la fecha de la factura."""
+    """El día en que se pagó (AAAA-MM-DD, no después de hoy). En una PPD, si no se indica, queda sin fecha; en una PUE, la fecha de la factura. Una emitida con fecha cuenta como cobrada ese día donde Fiscalisto suma lo cobrado."""
     payment_form: NotRequired[Literal["12", "13", "14", "15", "17", "23", "24", "25", "26", "27", "28", "29", "30", "31", "01", "02", "03", "04", "05", "06", "08"]]
     """Solo PPD: con qué se pagó, clave c_FormaPago (01 efectivo, 02 cheque nominativo, 03 transferencia…). Una PUE ya dice la suya."""
     money_source: NotRequired[Literal["petty_cash", "reimbursement", "bank", "other"]]
-    """De dónde salió el dinero: petty_cash (caja chica), reimbursement (lo pagó una persona y se le reembolsó), bank u other. Obligatorio en una PUE."""
+    """De dónde salió el dinero: petty_cash (caja chica), reimbursement (lo pagó una persona y se le reembolsó), bank u other. Solo recibidas; obligatorio en una PUE."""
+    note: NotRequired[str]
+    """Una nota, hasta 500 caracteres."""
+
+
+class MarkSatInvoiceUncollectibleParams(TypedDict):
     note: NotRequired[str]
     """Una nota, hasta 500 caracteres."""
 
@@ -41763,6 +41774,7 @@ ListPosRegistersParams = TypedDict(
     {
         "issuer": "NotRequired[str]",
         "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
         "created[gte]": "NotRequired[str]",
         "created[gt]": "NotRequired[str]",
         "created[lte]": "NotRequired[str]",
@@ -41866,7 +41878,9 @@ class ListPosSessionsParams(TypedDict):
     issuer: NotRequired[str]
     """Solo los de este emisor (iss_…). Sin él, los de todos los emisores que la llave puede usar, emisor por emisor (cada objeto dice el suyo en issuer); con más de 25, mándelo."""
     limit: NotRequired[int]
-    """Cuántos turnos devolver, de 1 a 100. Por omisión 25."""
+    """Cuántos registros devolver, de 1 a 100. Por omisión 25."""
+    starting_after: NotRequired[str]
+    """El id del último de la página anterior, para la siguiente."""
 
 
 class OpenPosSessionParams(TypedDict):
@@ -42044,6 +42058,7 @@ ListPosKdsOrdersParams = TypedDict(
         "station": "NotRequired[Literal[\"all\", \"cocina\", \"barra\"]]",
         "include_bumped": "NotRequired[bool]",
         "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
         "created[gte]": "NotRequired[str]",
         "created[gt]": "NotRequired[str]",
         "created[lte]": "NotRequired[str]",
@@ -42098,6 +42113,7 @@ ListPosGiftCardsParams = TypedDict(
         "issuer": "NotRequired[str]",
         "kind": "NotRequired[Literal[\"gift_card\", \"store_credit\", \"all\"]]",
         "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
         "created[gte]": "NotRequired[str]",
         "created[gt]": "NotRequired[str]",
         "created[lte]": "NotRequired[str]",
@@ -42141,6 +42157,7 @@ ListPosLoyaltyAccountsParams = TypedDict(
         "issuer": "NotRequired[str]",
         "search": "NotRequired[str]",
         "limit": "NotRequired[int]",
+        "starting_after": "NotRequired[str]",
         "created[gte]": "NotRequired[str]",
         "created[gt]": "NotRequired[str]",
         "created[lte]": "NotRequired[str]",
